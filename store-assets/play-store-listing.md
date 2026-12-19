@@ -3,7 +3,7 @@
 ## Assets Ready in `store-assets/`
 - **App Icon (512 × 512 PNG):** `store-assets/play_icon_512x512.png`
 - **Feature Graphic (1024 × 500 PNG):** `store-assets/feature_graphic_1024x500.png`
-- **Privacy Policy (Hostable HTML):** `store-assets/privacy-policy.html`
+- **Privacy Policy (Hostable HTML):** `store-assets/privacy-policy.html` (live via GitHub Pages: `https://tau-topi.github.io/codex-seraphim/privacy-policy.html`)
 
 ---
 
@@ -76,4 +76,4 @@ Pre-submission status:
 - [x] `06_seksstjerne_666hz.png` showing the **111–666 Hz Seksstjerne-Instrumentet** (`1080×2400`, verified on `v1.1.0` release build)
 - [x] `07_angel_geometry.png` showing an **attached Angel halo (`222 Hz`) in Geometrimotoren** (`1080×2400`, verified on `v1.1.0` release build)
 - [ ] *(Optional)* Re-snap `06_seksstjerne_666hz.png` via Android Studio Running Devices camera icon if you also want the new `#eye-synthesis-panel` (`388.5 Hz · 7:2`) featured on the Play Store card
-- [ ] Host `store-assets/privacy-policy.html` on a public HTTPS URL and paste into Play Console
+- [x] Host `privacy-policy.html` on a public HTTPS URL (`https://tau-topi.github.io/codex-seraphim/privacy-policy.html` via GitHub Pages `/docs`) and paste into Play Console
