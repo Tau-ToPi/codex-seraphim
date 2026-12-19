@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Jordskælv">
+  <defs>
+    <radialGradient id="bgk03" cx="50%" cy="50%" r="64%">
+      <stop offset="0%" stop-color="#382c1f"/><stop offset="56%" stop-color="#141720"/><stop offset="100%" stop-color="#07090f"/>
+    </radialGradient>
+    <linearGradient id="bk03" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d699"/><stop offset="55%" stop-color="#b89254"/><stop offset="100%" stop-color="#6b4e24"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgk03)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bk03)" stroke-width="1.2"/>
+  <!-- Seismic Waveform Above -->
+  <polyline points="28,44 64,44 74,30 84,58 96,24 108,64 120,22 132,62 144,28 156,54 168,44 212,44" fill="none" stroke="#f2d699" stroke-width="1.35" stroke-linejoin="round"/>
+  <!-- Tectonic Split Basalt Plates -->
+  <polygon points="28,74 114,74 102,92 118,112 28,112" fill="#161412" stroke="#b59a74" stroke-width="1.4"/>
+  <polygon points="212,74 128,74 116,92 132,112 212,112" fill="#161412" stroke="#b59a74" stroke-width="1.4"/>
+  <!-- Glowing Fault Rift -->
+  <polyline points="120,70 108,92 125,114" fill="none" stroke="#e3743b" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.0">V.03 · JORDSKÆLV · JORD</text>
+</svg>

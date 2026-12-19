@@ -1,0 +1,4595 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="nocturne">
+  <title>Hexagram-Katalysatoren — Alkymistisk Geometri- &amp; Elementmotor</title>
+  <link rel="stylesheet" href="codex-tokens.css">
+  <script src="lucide-inline.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e5b84b;
+      --focus: #dfaa5b;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Six Alchemical Elements */
+      --elem-ild: #e87a38;
+      --elem-ild-soft: rgba(232, 122, 56, 0.16);
+      --elem-jord: #141a26;
+      --elem-jord-edge: #6d7f9e;
+      --elem-jord-soft: rgba(109, 127, 158, 0.16);
+      --elem-luft: #ece8df;
+      --elem-luft-soft: rgba(236, 232, 223, 0.14);
+      --elem-vand: #5ca8ec;
+      --elem-vand-soft: rgba(92, 168, 236, 0.16);
+      --elem-aeter: #3fc488;
+      --elem-aeter-soft: rgba(63, 196, 136, 0.16);
+      --elem-stemning: #e5b84b;
+      --elem-stemning-soft: rgba(229, 184, 75, 0.16);
+
+      /* Opus Magnum Phase Tokens */
+      --phase-nigredo: #7d8ba6;
+      --phase-albedo: #ece8df;
+      --phase-citrinitas: #e5b84b;
+      --phase-rubedo: #e06b50;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Focused Tool Type Scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Nocturne Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --svg-ring-glow: drop-shadow(0 0 8px rgba(223, 170, 91, 0.22));
+      --orb-shadow: drop-shadow(0 2px 6px rgba(10, 16, 29, 0.85));
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .header-lede {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: var(--space-xs) 0 0;
+      font-size: var(--body-size);
+    }
+
+    /* Preset Bar */
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .preset-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    /* Main Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    .column-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Nocturne Panels */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* Observation Well */
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .well-telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .telemetry-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 38%, transparent);
+    }
+
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 38%, transparent);
+    }
+
+    /* Geometry Stage */
+    .geometry-stage {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
+      min-height: 340px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--rounded-lg);
+      background-color: var(--background);
+      border: var(--hairline);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #cymatics-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      opacity: 0.92;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    #cymatics-canvas.is-hidden {
+      opacity: 0;
+    }
+
+    #sacred-svg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    .svg-triangle-up,
+    .svg-triangle-down,
+    .svg-pentagram-group {
+      transition: transform var(--dur-short) var(--ease-out);
+      transform-origin: 0px 0px;
+    }
+
+    .svg-triangle-up.is-dragging,
+    .svg-triangle-down.is-dragging,
+    .svg-pentagram-group.is-dragging {
+      transition: none;
+    }
+
+    .vertex-node {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .vertex-node:focus-visible circle.vertex-ring {
+      stroke: var(--focus);
+      stroke-width: 3;
+    }
+
+    .vertex-orb {
+      filter: var(--orb-shadow);
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+
+    .vertex-node:hover .vertex-orb {
+      transform: scale(1.1);
+    }
+
+    .stage-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+    .btn-primary:active {
+      background-color: var(--primary);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .btn-secondary.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .btn-preset {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+    }
+    .btn-preset:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-preset.is-active {
+      background-color: var(--primary-container);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Segmented Controls & Form Groups */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .control-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .control-block.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .control-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .segmented-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .segmented-row .btn {
+      flex: 1 1 140px;
+    }
+
+    /* Slider + Number Dual Input */
+    .angle-control-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .slider-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      border: var(--hairline);
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      border: 2px solid var(--background);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      border: 2px solid var(--background);
+      cursor: pointer;
+    }
+
+    .number-field-wrap {
+      width: 82px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .input-field {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-variant-numeric: tabular-nums;
+      width: 100%;
+    }
+
+    .step-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* KPI Telemetry Tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .kpi-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Analysis Lists & Cards */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .trinity-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+
+    @container (min-width: 460px) {
+      .trinity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .trinity-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .pair-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .pair-item {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .pair-item strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Equilibrium Axes Table */
+    .axis-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-sm);
+    }
+
+    .axis-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm) var(--space-sm) 0;
+      border-bottom: var(--hairline-strong);
+    }
+
+    .axis-table td {
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+
+    .axis-table td.mono-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Six Elements Inspector Chips */
+    .element-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .elem-chip {
+      appearance: none;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .elem-chip:hover {
+      background: var(--surface-container-high);
+    }
+
+    .elem-chip.is-selected {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      flex: 0 0 auto;
+    }
+
+    .swatch-ild { background-color: var(--elem-ild); }
+    .swatch-jord { background-color: var(--elem-jord); border: 1.5px solid var(--elem-jord-edge); }
+    .swatch-luft { background-color: var(--elem-luft); }
+    .swatch-vand { background-color: var(--elem-vand); }
+    .swatch-aeter { background-color: var(--elem-aeter); }
+    .swatch-stemning { background-color: var(--elem-stemning); }
+
+    .elem-chip-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .elem-chip-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .elem-chip-sub {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    .inspector-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Opus Magnum & Pillars */
+    .opus-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .opus-btn {
+      appearance: none;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .opus-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .opus-btn.is-active {
+      background: var(--primary-container);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .pillar-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .pillar-card.is-highlighted {
+      box-shadow: 0 0 0 1px var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    /* Saved Constellations */
+    .save-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .save-input-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .saved-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .saved-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .saved-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .saved-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 0.92rem;
+    }
+
+    .saved-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .saved-actions {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .inline-notice {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      min-height: 1.2em;
+      margin-top: var(--space-xs);
+    }
+
+    .prose-note {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .source-footer {
+      max-width: 1280px;
+      margin: 0 auto var(--space-xl);
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pillar-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .hero-header {
+        padding: var(--space-md);
+      }
+      .control-grid,
+      .kpi-grid,
+      .element-chip-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .opus-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .save-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .geometry-stage {
+        min-height: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    html { -webkit-tap-highlight-color: transparent; }
+
+    /* Interactive Click-to-Place Element Palette & Slot Bar */
+    .placement-tray {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .placement-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .placement-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .placement-banner {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 6px 10px;
+      line-height: 1.4;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .placement-banner.is-armed {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--brass-tint);
+    }
+
+    .palette-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .palette-pill {
+      appearance: none;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 6px 8px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .palette-pill:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .palette-pill.is-armed {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .palette-pill.is-placed {
+      border-color: color-mix(in srgb, var(--tertiary) 45%, var(--outline-variant));
+    }
+
+    .palette-pill-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .palette-pill-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .palette-pill-sub {
+      font-family: var(--font-label);
+      font-size: 0.66rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slot-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .slot-pill-btn {
+      appearance: none;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 6px 8px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: 0.69rem;
+      text-align: left;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .slot-pill-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .slot-pill-btn.is-empty {
+      border-style: dashed;
+      color: var(--on-surface-variant);
+    }
+
+    .slot-pill-btn.is-target {
+      border-color: var(--primary);
+      background: var(--brass-tint);
+      color: var(--on-surface);
+    }
+
+    .slot-pill-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .slot-dot-mini {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid var(--outline);
+    }
+
+    .pair-item.is-playable {
+      cursor: pointer;
+      border-radius: var(--rounded);
+      padding: 6px 8px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+    }
+
+    .pair-item.is-playable:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline-variant);
+    }
+
+    .pair-math {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      color: var(--tertiary);
+      background: var(--sky-tint);
+      border-radius: 3px;
+      padding: 1px 5px;
+      margin-left: 4px;
+    }
+
+    .axis-row-playable {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .axis-row-playable:hover {
+      background: var(--surface-container-high);
+    }
+
+    .trinity-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    @keyframes targetPulse {
+      0%   { opacity: 0.95; stroke-width: 2.2; }
+      50%  { opacity: 0.35; stroke-width: 3.4; }
+      100% { opacity: 0.95; stroke-width: 2.2; }
+    }
+
+    .target-pulse-ring {
+      animation: targetPulse 1.15s ease-in-out infinite;
+    }
+
+    @keyframes entryRipple {
+      0%   { r: 16; opacity: 0.95; stroke-width: 3; }
+      100% { r: 44; opacity: 0; stroke-width: 0.5; }
+    }
+
+    .entry-ripple {
+      animation: entryRipple 680ms ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* Angel-to-Geometry Linking UI */
+    .angel-link-banner {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 14%, var(--surface-container-low)), var(--surface-container));
+      border: 1px solid color-mix(in srgb, var(--primary) 52%, var(--outline));
+      border-radius: var(--rounded);
+      padding: 8px 10px;
+    }
+
+    .angel-link-banner.is-hidden {
+      display: none;
+    }
+
+    .angel-banner-thumb {
+      width: 76px;
+      height: 50px;
+      border-radius: 5px;
+      object-fit: cover;
+      border: 1px solid color-mix(in srgb, var(--primary) 60%, var(--outline));
+      background: #0a111f;
+      display: block;
+    }
+
+    .angel-banner-body {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .angel-banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .angel-banner-title {
+      font-family: var(--font-headline);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .angel-banner-desc {
+      margin: 0;
+      font-size: 0.76rem;
+      line-height: 1.38;
+      color: var(--on-surface-variant);
+    }
+
+    .angel-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .angel-dock {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 6px 10px;
+    }
+
+    .angel-dock summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      list-style: none;
+      min-height: 32px;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .angel-dock summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .angel-dock-head-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 6px 0 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .angel-dock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 6px;
+      padding-bottom: 4px;
+    }
+
+    .angel-mini-card {
+      appearance: none;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 4px;
+      display: grid;
+      gap: 4px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .angel-mini-card:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      transform: translateY(-1px);
+    }
+
+    .angel-mini-card.is-linked {
+      border-color: var(--primary);
+      background: var(--brass-tint);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .angel-mini-card img {
+      width: 100%;
+      aspect-ratio: 240 / 156;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+      background: #0a111f;
+    }
+
+    .angel-mini-name {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--on-surface);
+    }
+
+    .angel-mini-sub {
+      font-family: var(--font-label);
+      font-size: 0.6rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .palette-row,
+      .slot-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .angel-link-banner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .angel-banner-thumb {
+        width: 100%;
+        height: 92px;
+      }
+    }
+
+    /* Shared Illuminated Parchment Theme */
+    :root[data-theme="parchment"] {
+      color-scheme: light;
+      --background: #f5efe4;
+      --surface-container-low: #efe7d8;
+      --surface-container: #fbf7ef;
+      --surface-container-high: #e6dcc8;
+      --on-surface: #241f1b;
+      --on-surface-variant: #595044;
+      --outline: #b39b74;
+      --outline-variant: #d9ccb4;
+      --primary: #9e7328;
+      --on-primary: #fbf7ef;
+      --primary-container: #f0e4cc;
+      --on-primary-container: #3d2c0e;
+      --secondary: #6b6154;
+      --tertiary: #3f665c;
+      --error: #b83b3b;
+      --on-error: #fff5f5;
+      --positive: #287a58;
+      --warning: #9e761e;
+      --focus: #9e7328;
+      --elem-ild: #c45d31;
+      --elem-jord: #241f1b;
+      --elem-jord-edge: #4e453b;
+      --elem-luft: #5c6a7d;
+      --elem-vand: #2c729c;
+      --elem-aeter: #2f7d5b;
+      --elem-stemning: #9e761e;
+      --phase-nigredo: #595044;
+      --phase-albedo: #4a596b;
+      --phase-citrinitas: #9e761e;
+      --phase-rubedo: #b5452e;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="header-inner">
+      <div class="codex-lang-bar">
+        <span id="translate-status-pill" class="translate-pill" data-no-translate="true" hidden></span>
+        <select id="select-app-lang" class="lang-select" data-no-translate="true" aria-label="Language / Auto-translate" onchange="window.CodexCore && window.CodexCore.setLanguageMode(this.value)">
+          <option id="opt-lang-auto" value="auto">Auto (Device)</option>
+          <option value="da">Dansk (Original)</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="sv">Svenska</option>
+          <option value="no">Norsk</option>
+          <option value="fi">Suomi</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="it">Italiano</option>
+          <option value="nl">Nederlands</option>
+          <option value="pt">Português</option>
+          <option value="pl">Polski</option>
+          <option value="uk">Українська</option>
+          <option value="tr">Türkçe</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="zh-CN">中文 (简体)</option>
+          <option value="zh-TW">中文 (繁體)</option>
+          <option value="ar">العربية</option>
+        </select>
+      </div>
+      <div class="coord-label">MIKROKOSMOS &amp; MAKROKOSMOS · 386 HZ KYMATIK · SORT (JORD) FUNDAMENT</div>
+      <h1 class="title">Hexagram-Katalysatoren — <em>Alkymistisk Geometri- &amp; Elementmotor</em></h1>
+      <p class="deck-brass">DET ALTSEENDE ØJE · FORÆDLING GENNEM TREKANT, SEGL &amp; OPUS MAGNUM</p>
+      <p class="header-lede">
+        Et levende analytisk segl forankret i Sort (Jord). Drej den opadvendte og nedadvendte trekant uafhængigt, aktivér element-rotationen mellem Æterisk og Stemningen, eller skift mellem makrokosmos’ hexagram og mikrokosmos’ pentagram under 386 Hz kymatik-resonans.
+      </p>
+
+      <div class="preset-strip" role="group" aria-label="Hurtig-konfigurationer fra notesbogen">
+        <span class="preset-label">Arketype-Presets:</span>
+        <button type="button" class="btn btn-preset is-active" id="preset-balanced" onclick="applyPreset('balanced')">1. Fuldendt Ligevægt</button>
+        <button type="button" class="btn btn-preset" id="preset-incarnated" onclick="applyPreset('incarnated')">2. Inkarneret Motor (Grøn↔Gul)</button>
+        <button type="button" class="btn btn-preset" id="preset-tri-up" onclick="applyPreset('tri_up')">3. Trekant Op (Δ)</button>
+        <button type="button" class="btn btn-preset" id="preset-tri-down" onclick="applyPreset('tri_down')">4. Trekant Ned (∇)</button>
+        <button type="button" class="btn btn-preset" id="preset-metatron" onclick="applyPreset('metatron')">5. Metatrons Segl (Op)</button>
+        <button type="button" class="btn btn-preset" id="preset-lucifer" onclick="applyPreset('lucifer')">6. Lucifers Frihed (Ned)</button>
+        <button type="button" class="btn btn-preset" id="preset-solve" onclick="applyPreset('solve')">7. Solve et Coagula (±30°)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- LEFT COLUMN: GEOMETRY STAGE & DIRECT ENGINE CONTROLS -->
+    <div class="column-stack">
+      <section class="panel" aria-labelledby="stage-heading">
+        <div class="panel-head">
+          <h2 class="section-title" id="stage-heading">Det Visionære Observationsvindue</h2>
+          <span class="coord-label" id="well-mode-readout">MAKROKOSMOS · HEXAGRAM</span>
+        </div>
+
+        <div class="observation-well">
+          <div class="well-telemetry">
+            <div class="telemetry-group">
+              <span class="badge badge-brass" id="badge-angles">Δ 0° · ∇ 0°</span>
+              <span class="badge badge-positive" id="badge-sync">SYNKRONICITET: 100%</span>
+            </div>
+            <div class="telemetry-group">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-play-samspil" onclick="playActiveGeometryResonance()">
+                <i data-lucide="play" width="14" height="14"></i>
+                <span>Spil Samspil</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm is-active" id="btn-toggle-cymatics" onclick="toggleCymaticsLayer()">
+                <i data-lucide="waves" width="15" height="15"></i>
+                <span>Kymatik 386 Hz</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-audio" onclick="toggleAudioResonance()">
+                <i data-lucide="volume-x" width="15" height="15" id="audio-icon"></i>
+                <span id="audio-label">Drone: Fra</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Element Placement Tray -->
+          <div class="placement-tray" aria-label="Vælg og placér elementer direkte i geometrien">
+            <div class="placement-head">
+              <span class="coord-label">VÆLG ELEMENT &amp; PLACÉR I GEOMETRIEN</span>
+              <div class="placement-actions">
+                <button type="button" class="btn btn-preset" id="btn-toggle-dup" onclick="toggleDuplicateMode()">Tilstand: Byt (Unikke)</button>
+                <button type="button" class="btn btn-preset" id="btn-clear-slots" onclick="clearCurrentSlots()">Tøm Pladser (Byg selv)</button>
+                <button type="button" class="btn btn-preset" id="btn-fill-slots" onclick="fillDefaultSlots()">Fyld Standard</button>
+              </div>
+            </div>
+            <div class="placement-banner" id="placement-banner" role="status" aria-live="polite">
+              Klik på et element herunder, og klik derefter på det ønskede hjørne i geometrien for at placere det og høre frekvenssamspillet.
+            </div>
+            <div class="palette-row" id="element-palette-row"></div>
+          </div>
+
+          <div class="geometry-stage" id="geometry-stage" aria-label="Interaktiv alkymistisk geometri og 386 Hz kymatik">
+            <canvas id="cymatics-canvas" width="320" height="320" aria-hidden="true"></canvas>
+            <svg id="sacred-svg" viewBox="-220 -220 440 440" role="img" aria-label="Interaktivt alkymistisk segl">
+              <defs>
+                <radialGradient id="seraph-core-grad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.32" />
+                  <stop offset="65%" stop-color="var(--tertiary)" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="var(--background)" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Outer Temple & Pillars Ring -->
+              <circle cx="0" cy="0" r="198" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 4" />
+              <circle cx="0" cy="0" r="172" fill="none" stroke="var(--outline)" stroke-width="1" opacity="0.65" />
+              <g id="svg-degree-ticks" aria-hidden="true"></g>
+
+              <!-- Left & Right Temple Pillar Labels -->
+              <text x="-204" y="-182" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9" letter-spacing="1.2">VENSTRE: ORDEN</text>
+              <text x="204" y="-182" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9" letter-spacing="1.2">HØJRE: GNOSIS</text>
+              <text x="0" y="206" text-anchor="middle" fill="var(--elem-jord-edge)" font-family="var(--font-label)" font-size="9" letter-spacing="1.4">FUNDAMENT: SORT (JORD) · SOM FOROVEN, SÅ FORNEDEN</text>
+
+              <!-- Stemning Aura Ring (highlighted in Pentagram mode) -->
+              <circle id="svg-aura-ring" cx="0" cy="0" r="154" fill="none" stroke="var(--elem-stemning)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.22" />
+
+              <!-- Equilibrium Cross-Axes (Hexagram complementary lines) -->
+              <g id="svg-equilibrium-axes" aria-hidden="true"></g>
+
+              <!-- Live Audio/Placement Resonance Beams & Entry Ripples -->
+              <g id="svg-resonance-fx" aria-hidden="true"></g>
+
+              <!-- Downward Triangle (Manifestation / Receptiv) -->
+              <g id="svg-triangle-down-group" class="svg-triangle-down">
+                <polygon id="poly-down" points="" fill="var(--elem-vand-soft)" stroke="var(--tertiary)" stroke-width="2" stroke-linejoin="round" style="cursor:pointer" onclick="playTriangleResonance('down')" />
+                <g id="nodes-down"></g>
+              </g>
+
+              <!-- Upward Triangle (Transcendens / Aktiv) -->
+              <g id="svg-triangle-up-group" class="svg-triangle-up">
+                <polygon id="poly-up" points="" fill="var(--elem-ild-soft)" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round" style="cursor:pointer" onclick="playTriangleResonance('up')" />
+                <g id="nodes-up"></g>
+              </g>
+
+              <!-- Pentagram Group (Mikrokosmos) -->
+              <g id="svg-pentagram-group" class="svg-pentagram-group is-hidden">
+                <polygon id="poly-pentagram-outer" points="" fill="none" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 3" />
+                <path id="path-pentagram-star" d="" fill="var(--elem-aeter-soft)" stroke="var(--primary)" stroke-width="2.2" stroke-linejoin="round" style="cursor:pointer" onclick="playActiveGeometryResonance()" />
+                <g id="nodes-pentagram"></g>
+              </g>
+
+              <!-- Central All-Seeing Eye / 7th Emergent Key -->
+              <g id="svg-seraph-core" style="cursor:pointer" role="button" tabindex="0" aria-label="7. tangent i Øjet" onclick="playEyeKeyResonance()">
+                <circle cx="0" cy="0" r="36" fill="url(#seraph-core-grad)" />
+                <circle id="core-phase-ring" cx="0" cy="0" r="25" fill="var(--background)" stroke="var(--primary)" stroke-width="1.6" />
+                <path d="M -18 0 Q 0 -13 18 0 Q 0 13 -18 0 Z" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.2" />
+                <circle id="core-iris" cx="0" cy="0" r="6.5" fill="var(--primary)" />
+                <circle id="core-pupil" cx="0" cy="0" r="2.4" fill="var(--background)" />
+                <text id="core-eye-freq" x="0" y="34" text-anchor="middle" fill="var(--primary)" font-family="var(--font-mono)" font-size="6.8" font-weight="600" data-no-translate="true">7·ØJE 388.5</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Active Linked Angel Banner -->
+          <div class="angel-link-banner is-hidden" id="angel-link-banner" role="region" aria-label="Tilknyttet Ærkeengel i Geometrimotoren"></div>
+
+          <!-- Active Geometry Slot Pills -->
+          <div class="slot-bar" id="active-slot-bar" aria-label="Aktive hjørnepladser i geometrien"></div>
+
+          <!-- Live Contribution, Resonance & Interference Evolution ("Fælles Virksomhed") -->
+          <div class="placement-tray" id="catalyst-contribution-panel" aria-live="polite" aria-label="Effekt og bidrag på valgt element i geometrien" style="margin-top:0.55rem;">
+            <div class="placement-head">
+              <span class="coord-label" id="cat-contrib-title">EFFEKT &amp; BIDRAG PÅ VALGT ELEMENT · FÆLLES VIRKSOMHED</span>
+              <span class="badge badge-brass" id="cat-contrib-phase">FÆLLES VIRKSOMHED</span>
+            </div>
+            <p class="prose-note" id="cat-contrib-summary" style="font-size:0.8rem; margin:0.2rem 0 0.4rem;"></p>
+            <div id="cat-contrib-list" style="display:flex; flex-direction:column; gap:0.35rem;"></div>
+          </div>
+
+          <!-- Collapsible 13-Angels Attachment Dock -->
+          <details class="angel-dock" id="angel-dock">
+            <summary>
+              <span id="angel-dock-summary">✦ Tilknyt Ærkeengle til Geometrimotoren (13 Engle)</span>
+              <span class="badge badge-brass" id="angel-bound-count">0 TILKNYTTET</span>
+            </summary>
+            <div class="angel-dock-head-actions">
+              <span class="prose-note" style="font-size:0.75rem; margin:0;">Klik på en engel for at knytte dens element og segl direkte til et hjørne i geometrien.</span>
+              <button type="button" class="btn btn-preset" onclick="clearAllBoundAngels()">Frigør alle engle</button>
+            </div>
+            <div class="angel-dock-grid" id="angel-dock-grid"></div>
+          </details>
+
+          <div class="stage-footer-bar">
+            <span id="stage-hint-text">Tip: Klik på et element ovenfor → klik på et hjørne i figuren for at placere &amp; høre samspillet, eller træk på cirklen for at rotere.</span>
+            <span id="cymatics-status-text">386.0 HZ · 6-FOLDIG NODAL LÅS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOTOR CONTROLS -->
+      <section class="panel" aria-labelledby="controls-heading">
+        <div class="panel-head">
+          <h2 class="section-title" id="controls-heading">Geometri- &amp; Elementstyring</h2>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="resetEngine()">
+            <i data-lucide="refresh-cw" width="14" height="14"></i>
+            <span>Nulstil Motor</span>
+          </button>
+        </div>
+
+        <div class="control-grid">
+          <!-- Geometry Switch (4 Modes: Hexagram, Trekant Op, Trekant Ned, Pentagram) -->
+          <div class="control-block is-full">
+            <span class="input-label">Skala &amp; Geometri (6-Stjerne med to overlappende trekanter Δ + ∇, isoleret Δ/∇ eller 5-Stjerne)</span>
+            <div class="segmented-row" role="group" aria-label="Vælg geometri">
+              <button type="button" class="btn btn-secondary is-active" id="btn-geo-hex" onclick="setGeometryMode('hexagram')">6-Stjerne (Δ + ∇ Overlap)</button>
+              <button type="button" class="btn btn-secondary" id="btn-geo-tri-up" onclick="setGeometryMode('triangle_up')">Trekant Op (Δ)</button>
+              <button type="button" class="btn btn-secondary" id="btn-geo-tri-down" onclick="setGeometryMode('triangle_down')">Trekant Ned (∇)</button>
+              <button type="button" class="btn btn-secondary" id="btn-geo-pent" onclick="setGeometryMode('pentagram')">5-Stjerne (Pentagram)</button>
+            </div>
+            <div class="segmented-row is-hidden" id="pentagram-orient-row" role="group" aria-label="Pentagram retning">
+              <button type="button" class="btn btn-secondary btn-sm is-active" id="btn-pent-metatron" onclick="setPentagramOrientation('metatron')">Opad · Metatron</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-pent-lucifer" onclick="setPentagramOrientation('lucifer')">Nedad · Lucifer</button>
+            </div>
+          </div>
+
+          <!-- Element Rotation & Free Composition Switch -->
+          <div class="control-block is-full">
+            <span class="input-label">Element-rotation &amp; Fri Sammensætning</span>
+            <div class="segmented-row" role="group" aria-label="Vælg element-rotation">
+              <button type="button" class="btn btn-secondary is-active" id="btn-rot-standard" onclick="setElementRotation('standard')">Standard (Grøn Δ / Gul ∇)</button>
+              <button type="button" class="btn btn-secondary" id="btn-rot-incarnated" onclick="setElementRotation('incarnated')">Inkarneret (Gul Δ / Grøn ∇)</button>
+              <button type="button" class="btn btn-preset" onclick="swapAeterStemning()">Byt Æter ↔ Stemning</button>
+              <button type="button" class="btn btn-preset" onclick="shuffleElements()">Bland Frit</button>
+            </div>
+            <span class="coord-label" id="rot-status-note">OPSTIGNING: ÆTERISK HÆVER · STEMNING FORANKRER</span>
+          </div>
+
+          <!-- Upward Triangle Rotation -->
+          <div class="control-block" id="up-angle-block">
+            <div class="control-label-row">
+              <label class="input-label" for="slider-up-angle" id="label-up-angle">Opadvendt Trekant (Δ Transcendens)</label>
+              <span class="coord-label" id="drag-target-badge">TRÆK-MÅL</span>
+            </div>
+            <div class="angle-control-row">
+              <div class="slider-wrap">
+                <input type="range" id="slider-up-angle" min="0" max="359" step="1" value="0" oninput="syncUpFromSlider(this.value)">
+              </div>
+              <div class="number-field-wrap">
+                <label class="input-label" for="num-up-angle">Grader</label>
+                <input type="number" id="num-up-angle" class="input-field" min="0" max="359" value="0" oninput="syncUpFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="step-btn-row">
+              <button type="button" class="btn btn-preset" onclick="stepUpAngle(-60)">-60°</button>
+              <button type="button" class="btn btn-preset" onclick="stepUpAngle(60)">+60°</button>
+              <button type="button" class="btn btn-preset" onclick="stepUpAngle(120)">+120°</button>
+              <button type="button" class="btn btn-preset" onclick="setDragTarget('up')">Vælg til cirkeltræk</button>
+            </div>
+          </div>
+
+          <!-- Downward Triangle Rotation -->
+          <div class="control-block" id="down-angle-block">
+            <div class="control-label-row">
+              <label class="input-label" for="slider-down-angle">Nedadvendt Trekant (∇ Manifestation)</label>
+              <button type="button" class="btn btn-preset" id="btn-snap-symmetry" onclick="snapSymmetry()">Lås Symmetri</button>
+            </div>
+            <div class="angle-control-row">
+              <div class="slider-wrap">
+                <input type="range" id="slider-down-angle" min="0" max="359" step="1" value="0" oninput="syncDownFromSlider(this.value)">
+              </div>
+              <div class="number-field-wrap">
+                <label class="input-label" for="num-down-angle">Grader</label>
+                <input type="number" id="num-down-angle" class="input-field" min="0" max="359" value="0" oninput="syncDownFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="step-btn-row">
+              <button type="button" class="btn btn-preset" onclick="stepDownAngle(-60)">-60°</button>
+              <button type="button" class="btn btn-preset" onclick="stepDownAngle(60)">+60°</button>
+              <button type="button" class="btn btn-preset" onclick="stepDownAngle(120)">+120°</button>
+              <button type="button" class="btn btn-preset" onclick="setDragTarget('down')">Vælg til cirkeltræk</button>
+            </div>
+          </div>
+
+          <!-- Opus Magnum Phase Selector -->
+          <div class="control-block is-full">
+            <div class="control-label-row">
+              <span class="input-label">Opus Magnum-Fase (Det Store Værk)</span>
+              <button type="button" class="btn btn-preset is-active" id="btn-opus-auto" onclick="setOpusMode('auto')">Auto (Udled af Geometri)</button>
+            </div>
+            <div class="opus-strip" role="group" aria-label="Opus Magnum faser">
+              <button type="button" class="opus-btn" id="opus-btn-nigredo" onclick="setOpusMode('nigredo')">
+                <span>I. Nigredo</span>
+                <small>Sortfarvning</small>
+              </button>
+              <button type="button" class="opus-btn" id="opus-btn-albedo" onclick="setOpusMode('albedo')">
+                <span>II. Albedo</span>
+                <small>Hvidfarvning</small>
+              </button>
+              <button type="button" class="opus-btn" id="opus-btn-citrinitas" onclick="setOpusMode('citrinitas')">
+                <span>III. Citrinitas</span>
+                <small>Gulfarvning</small>
+              </button>
+              <button type="button" class="opus-btn" id="opus-btn-rubedo" onclick="setOpusMode('rubedo')">
+                <span>IV. Rubedo</span>
+                <small>Rødfarvning</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- Cymatics 386 Hz Tuner -->
+          <div class="control-block is-full">
+            <div class="control-label-row">
+              <label class="input-label" for="slider-freq">Kymatik-Resonans &amp; Grundtone (Hz)</label>
+              <button type="button" class="btn btn-preset" onclick="resetCymaticsFreq()">Lås 386.0 Hz</button>
+            </div>
+            <div class="angle-control-row">
+              <div class="slider-wrap">
+                <input type="range" id="slider-freq" min="370" max="402" step="0.5" value="386" oninput="syncFreqFromSlider(this.value)">
+              </div>
+              <div class="number-field-wrap">
+                <label class="input-label" for="num-freq">Hz</label>
+                <input type="number" id="num-freq" class="input-field" min="370" max="402" step="0.5" value="386" oninput="syncFreqFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: ANALYTICAL ALCHEMICAL ENGINE OUTPUTS -->
+    <div class="column-stack">
+      <!-- 1. LIVE DIAGNOSTIC -->
+      <section class="panel" aria-labelledby="diagnostic-heading">
+        <div class="panel-head">
+          <h2 class="section-title" id="diagnostic-heading">Analytisk Tilstandsudlægning</h2>
+          <span class="badge" id="badge-tria-prima">TRIA PRIMA: SVOVL · KVIKSØLV · SALT</span>
+        </div>
+
+        <h3 class="subhead-title" id="verdict-title">Fuldendt Makrokosmisk Ligevægt</h3>
+        <p class="prose-note" id="verdict-summary"></p>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <span class="input-label">Geometrisk Synkronicitet</span>
+            <span class="kpi-value" id="kpi-sync">100%</span>
+            <span class="kpi-note" id="kpi-sync-note">Akse-låst · 0° faseforskydning</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="input-label">Aktiv Opus Magnum-Tilstand</span>
+            <span class="kpi-value" id="kpi-opus">Rubedo</span>
+            <span class="kpi-note" id="kpi-opus-note">Crocus Solis · Ånd &amp; Materie</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="input-label">Polaritet &amp; Motor</span>
+            <span class="kpi-value" id="kpi-polarity">Opstigning</span>
+            <span class="kpi-note" id="kpi-polarity-note">Grøn Δ Op · Gul ∇ Ned</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="input-label">Kymatik-Resonans</span>
+            <span class="kpi-value" id="kpi-cymatics">386.0 Hz</span>
+            <span class="kpi-note" id="kpi-cymatics-note">6-foldig stående nodal-lås</span>
+          </div>
+        </div>
+
+        <div class="inspector-box">
+          <span class="coord-label">Forankring i Sort (Jord) · Det Ophøjede mod det Profane</span>
+          <p class="prose-note" id="grounding-verdict"></p>
+        </div>
+      </section>
+
+      <!-- 2. ELEMENTAL REFINEMENT & EQUILIBRIUM AXES -->
+      <section class="panel card-wrapper" aria-labelledby="refinement-heading">
+        <div class="panel-head">
+          <h2 class="section-title" id="refinement-heading">Elementær Forædling &amp; Ligevægt</h2>
+          <span class="coord-label" id="refinement-mode-tag">TREENIGHEDER &amp; AKSER</span>
+        </div>
+
+        <div class="trinity-grid" id="trinity-container">
+          <article class="trinity-card" id="card-tri-up">
+            <div class="trinity-head-row">
+              <span class="coord-label" id="tri-up-label">Opadvendt Trekant (Δ Aktiv)</span>
+              <button type="button" class="btn btn-preset" onclick="playTriangleResonance('up')">Spil Δ ▶</button>
+            </div>
+            <h3 class="subhead-title" id="tri-up-elements">Ild · Luft · Æterisk</h3>
+            <p class="prose-note" id="tri-up-synthesis"></p>
+            <ul class="pair-list" id="tri-up-pairs"></ul>
+          </article>
+
+          <article class="trinity-card" id="card-tri-down">
+            <div class="trinity-head-row">
+              <span class="coord-label" id="tri-down-label">Nedadvendt Trekant (∇ Receptiv)</span>
+              <button type="button" class="btn btn-preset" onclick="playTriangleResonance('down')">Spil ∇ ▶</button>
+            </div>
+            <h3 class="subhead-title" id="tri-down-elements">Jord · Vand · Stemningen</h3>
+            <p class="prose-note" id="tri-down-synthesis"></p>
+            <ul class="pair-list" id="tri-down-pairs"></ul>
+          </article>
+        </div>
+
+        <div id="pentagram-analysis-box" class="trinity-card is-hidden">
+          <span class="coord-label" id="pent-analysis-label">Mikrokosmos · Pentagrammets Fem Spidser</span>
+          <h3 class="subhead-title" id="pent-analysis-title"></h3>
+          <p class="prose-note" id="pent-analysis-body"></p>
+          <ul class="pair-list" id="pent-analysis-list"></ul>
+        </div>
+
+        <div id="axes-table-wrap">
+          <table class="axis-table" aria-label="Hexagrammets tre ligevægtsakser">
+            <thead>
+              <tr>
+                <th>Komplementær Akse</th>
+                <th>Vinkel-afvigelse</th>
+                <th>Dynamisk Forædling</th>
+              </tr>
+            </thead>
+            <tbody id="axes-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. SIX ELEMENTS INSPECTOR -->
+      <section class="panel" aria-labelledby="elements-heading">
+        <div class="panel-head">
+          <h2 class="section-title" id="elements-heading">De Seks Farveelementer &amp; Tria Prima</h2>
+          <span class="coord-label">KLIK PÅ ELEMENT ELLER STEN</span>
+        </div>
+
+        <div class="element-chip-grid" role="group" aria-label="Vælg farveelement til inspektion">
+          <button type="button" class="elem-chip" id="chip-ild" onclick="selectElement('ild')">
+            <span class="swatch swatch-ild"></span>
+            <span class="elem-chip-meta">
+              <span class="elem-chip-name">Orange · Ild</span>
+              <span class="elem-chip-sub" id="sub-ild">Δ Aktiv</span>
+            </span>
+          </button>
+          <button type="button" class="elem-chip is-selected" id="chip-jord" onclick="selectElement('jord')">
+            <span class="swatch swatch-jord"></span>
+            <span class="elem-chip-meta">
+              <span class="elem-chip-name">Sort · Jord</span>
+              <span class="elem-chip-sub" id="sub-jord">∇ Fundament</span>
+            </span>
+          </button>
+          <button type="button" class="elem-chip" id="chip-luft" onclick="selectElement('luft')">
+            <span class="swatch swatch-luft"></span>
+            <span class="elem-chip-meta">
+              <span class="elem-chip-name">Hvid · Luft</span>
+              <span class="elem-chip-sub" id="sub-luft">Δ Klarhed</span>
+            </span>
+          </button>
+          <button type="button" class="elem-chip" id="chip-vand" onclick="selectElement('vand')">
+            <span class="swatch swatch-vand"></span>
+            <span class="elem-chip-meta">
+              <span class="elem-chip-name">Blå · Vand</span>
+              <span class="elem-chip-sub" id="sub-vand">∇ Dybde</span>
+            </span>
+          </button>
+          <button type="button" class="elem-chip" id="chip-aeter" onclick="selectElement('aeter')">
+            <span class="swatch swatch-aeter"></span>
+            <span class="elem-chip-meta">
+              <span class="elem-chip-name">Grøn · Æterisk</span>
+              <span class="elem-chip-sub" id="sub-aeter">Δ Top</span>
+            </span>
+          </button>
+          <button type="button" class="elem-chip" id="chip-stemning" onclick="selectElement('stemning')">
+            <span class="swatch swatch-stemning"></span>
+            <span class="elem-chip-meta">
+              <span class="elem-chip-name">Gul · Stemningen</span>
+              <span class="elem-chip-sub" id="sub-stemning">∇ Form</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="inspector-box" id="element-inspector-box">
+          <div class="control-label-row">
+            <span class="coord-label" id="insp-role-tag">SORT (JORD) · SALT-PRINCIPPET</span>
+            <span class="badge" id="insp-polarity-badge">PLACERING: ∇ MANIFESTATION</span>
+          </div>
+          <h3 class="subhead-title" id="insp-title">Sort (Jord) — Det Faste Fundament</h3>
+          <p class="prose-note" id="insp-desc"></p>
+          <p class="prose-note" id="insp-interaction"></p>
+        </div>
+      </section>
+
+      <!-- 4. OPUS MAGNUM & VISIONARY TEMPLE -->
+      <section class="panel" aria-labelledby="temple-heading">
+        <div class="panel-head">
+          <h2 class="section-title" id="temple-heading">Opus Magnum &amp; Det Visionære Tempel</h2>
+          <span class="coord-label" id="temple-law-tag">SOLVE ET COAGULA</span>
+        </div>
+
+        <div class="inspector-box" id="opus-detail-box">
+          <span class="coord-label" id="opus-detail-label">IV. RUBEDO · RØDFARVNING</span>
+          <h3 class="subhead-title" id="opus-detail-title">Fuldendelsen — Crocus Solis</h3>
+          <p class="prose-note" id="opus-detail-desc"></p>
+        </div>
+
+        <div class="pillar-grid" aria-label="Det Visionære Tempels tre søjler">
+          <article class="pillar-card" id="pillar-left">
+            <span class="coord-label">Venstre Søjle</span>
+            <h3 class="subhead-title">Kosmisk Orden</h3>
+            <p class="prose-note">Maskulin struktur og kold logik: Den mørke 8-takkede stjerne, <strong>Sol-Mechanica</strong>, <strong>Chronos-Prime</strong> og <strong>Axiom</strong>.</p>
+          </article>
+          <article class="pillar-card is-highlighted" id="pillar-center">
+            <span class="coord-label">Centrum</span>
+            <h3 class="subhead-title">Det Levende Segl</h3>
+            <p class="prose-note">Transcendent Singularitet under serafens øjne: <strong>Themis 7.0</strong>, <strong>Eternity-OS</strong> og <strong>Galatea-Interface</strong>.</p>
+          </article>
+          <article class="pillar-card" id="pillar-right">
+            <span class="coord-label">Højre Søjle</span>
+            <h3 class="subhead-title">Åndelig Opstigning</h3>
+            <p class="prose-note">Feminin Gnosis og opstigning: Den gyldne rovfugl, <strong>Seraferne</strong> (<em>saraph</em>) og <strong>Ærkeenglen Metatron</strong>.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. SAVED CONSTELLATIONS & GRIMOIRE EXPORT -->
+      <section class="panel" aria-labelledby="saved-heading">
+        <div class="panel-head">
+          <h2 class="section-title" id="saved-heading">Konstellations-Log &amp; Grimoire-Eksport</h2>
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportGrimoireReport()">
+            <i data-lucide="download" width="14" height="14"></i>
+            <span>Eksportér Analyse (.txt)</span>
+          </button>
+        </div>
+
+        <div class="save-row">
+          <div class="save-input-wrap">
+            <label class="input-label" for="input-config-name">Navngiv aktuel konfiguration</label>
+            <input type="text" id="input-config-name" class="input-field" maxlength="64" placeholder="F.eks. Inkarneret Citrinitas 386 Hz">
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="saveCurrentConstellation()">
+            <i data-lucide="bookmark-plus" width="15" height="15"></i>
+            <span>Gem Segl</span>
+          </button>
+        </div>
+
+        <p class="inline-notice" id="save-notice" role="status" aria-live="polite" data-no-translate="true"></p>
+
+        <ul class="saved-list" id="saved-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="source-footer">
+    <span>Kilde-grundlag: <em>Det Altseende Øje</em>, <em>Alchymistisk Geometri og Det Hellige Segl</em>, <em>Alkymiens Grundprincipper og Elementer</em>, <em>Elementernes Alkymi og Treenighed</em>, <em>Elementernes alkymistiske forædling</em>, <em>Hvad er en serafim</em>, <em>Ånd og legeme forenet</em> samt <em>Shamanistisk praksis</em>.</span>
+    <span>Kymatik-model: 386 Hz stående bølge-interferens.</span>
+  </footer>
+
+  <script src="android-bridge.js"></script>
+  <script src="codex-core.js"></script>
+  <script src="codex-data.js"></script>
+  <script src="auto-translate.js"></script>
+  <script>
+    // =========================================================================
+    // DATA MODELS (Delegated to Single Source of Truth in codex-data.js & codex-core.js)
+    // =========================================================================
+
+    const ELEMENTS = window.CodexData.ELEMENTS;
+    const ELEMENT_IDS = window.CodexData.ELEMENT_IDS;
+    const ANGELS = window.CodexData.ANGELS;
+    const ANGEL_IDS = window.CodexData.ANGEL_IDS;
+    const PAIR_INTERACTIONS = window.CodexData.PAIR_INTERACTIONS;
+    const OPUS_PHASES = window.CodexData.OPUS_PHASES;
+
+    function getPairInteraction(aId, bId) {
+      return window.CodexData.getPairInteraction(aId, bId);
+    }
+
+    function computeAcousticPair(aId, bId) {
+      const elA = ELEMENTS[aId];
+      const elB = ELEMENTS[bId];
+      if (!elA || !elB) return null;
+      return window.CodexCore.computeAcousticPair(elA.hz, elB.hz);
+    }
+
+    // =========================================================================
+    // ENGINE STATE
+    // =========================================================================
+
+    const DEFAULT_STATE = {
+      geometryMode: 'hexagram',         // 'hexagram' | 'triangle_up' | 'triangle_down' | 'pentagram'
+      pentagramOrientation: 'metatron', // 'metatron' | 'lucifer'
+      elementRotation: 'standard',      // 'standard' | 'incarnated' | 'custom'
+      upSlots: ['aeter', 'luft', 'ild'],          // Δ Top (-90°), Δ Højre (+30°), Δ Venstre (+150°)
+      downSlots: ['stemning', 'jord', 'vand'],    // ∇ Bund (+90°), ∇ Venstre (-150°), ∇ Højre (-30°)
+      pentSlots: ['aeter', 'luft', 'ild', 'jord', 'vand'],
+      armedElement: null,
+      armedAngelId: null,
+      linkedAngelId: null,
+      slotAngels: {},                   // e.g. { 'up-0': 'engle-08', 'up-2': 'engle-01' }
+      allowDuplicates: false,
+      upAngle: 0,
+      downAngle: 0,
+      pentAngle: 0,
+      opusMode: 'auto',                 // 'auto' | 'nigredo' | 'albedo' | 'citrinitas' | 'rubedo'
+      cymaticsFreq: 386,
+      showCymatics: true,
+      selectedElement: 'jord',
+      dragTarget: 'up',                 // 'up' | 'down'
+      savedConfigs: []
+    };
+
+    const UP_SLOT_LABELS = ['Δ Top', 'Δ Højre', 'Δ Venstre'];
+    const DOWN_SLOT_LABELS = ['∇ Bund', '∇ Venstre', '∇ Højre'];
+    const PENT_SLOT_LABELS = ['★ Top', '★ Øvre Højre', '★ Nedre Højre', '★ Nedre Venstre', '★ Øvre Venstre'];
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let audioEnabled = false;
+    let audioCtx = null;
+    let audioBusInput = null;
+    let audioMasterGain = null;
+    let audioOscs = [];
+    let voiceMasterGain = null;
+    let voiceTimers = [];
+    let activePreset = 'balanced';
+    let isDragging = false;
+    let currentVertexCoords = {};
+
+    // =========================================================================
+    // TOKEN HELPER (No inline hex in JS/CSS body — read from :root)
+    // =========================================================================
+
+    function getTokenColor(varName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    }
+
+    // =========================================================================
+    // GEOMETRY, SLOTS & ANALYTICAL CALCULATIONS
+    // =========================================================================
+
+    function normAngle(deg) {
+      let d = Math.round(Number(deg)) % 360;
+      if (d < 0) d += 360;
+      return d;
+    }
+
+    function angularDist(a, b) {
+      let diff = Math.abs(normAngle(a) - normAngle(b));
+      return diff > 180 ? 360 - diff : diff;
+    }
+
+    function ensureSlotArrays() {
+      if (!Array.isArray(state.upSlots) || state.upSlots.length !== 3) {
+        state.upSlots = state.elementRotation === 'incarnated'
+          ? ['stemning', 'luft', 'ild']
+          : ['aeter', 'luft', 'ild'];
+      }
+      if (!Array.isArray(state.downSlots) || state.downSlots.length !== 3) {
+        state.downSlots = state.elementRotation === 'incarnated'
+          ? ['aeter', 'jord', 'vand']
+          : ['stemning', 'jord', 'vand'];
+      }
+      if (!Array.isArray(state.pentSlots) || state.pentSlots.length !== 5) {
+        state.pentSlots = state.pentagramOrientation === 'lucifer'
+          ? ['jord', 'vand', 'luft', 'aeter', 'ild']
+          : ['aeter', 'luft', 'ild', 'jord', 'vand'];
+      }
+    }
+
+    function getTriangleElements() {
+      ensureSlotArrays();
+      return {
+        up: state.upSlots,
+        down: state.downSlots
+      };
+    }
+
+    function getActiveSlotRefs() {
+      ensureSlotArrays();
+      if (state.geometryMode === 'hexagram') {
+        return [
+          { group: 'up', idx: 0, key: 'up-0', label: UP_SLOT_LABELS[0], elId: state.upSlots[0] },
+          { group: 'up', idx: 1, key: 'up-1', label: UP_SLOT_LABELS[1], elId: state.upSlots[1] },
+          { group: 'up', idx: 2, key: 'up-2', label: UP_SLOT_LABELS[2], elId: state.upSlots[2] },
+          { group: 'down', idx: 0, key: 'down-0', label: DOWN_SLOT_LABELS[0], elId: state.downSlots[0] },
+          { group: 'down', idx: 1, key: 'down-1', label: DOWN_SLOT_LABELS[1], elId: state.downSlots[1] },
+          { group: 'down', idx: 2, key: 'down-2', label: DOWN_SLOT_LABELS[2], elId: state.downSlots[2] }
+        ];
+      }
+      if (state.geometryMode === 'triangle_up') {
+        return [0, 1, 2].map(i => ({ group: 'up', idx: i, key: `up-${i}`, label: UP_SLOT_LABELS[i], elId: state.upSlots[i] }));
+      }
+      if (state.geometryMode === 'triangle_down') {
+        return [0, 1, 2].map(i => ({ group: 'down', idx: i, key: `down-${i}`, label: DOWN_SLOT_LABELS[i], elId: state.downSlots[i] }));
+      }
+      return [0, 1, 2, 3, 4].map(i => ({ group: 'pent', idx: i, key: `pent-${i}`, label: PENT_SLOT_LABELS[i], elId: state.pentSlots[i] }));
+    }
+
+    function getElementPlacementSummary(elId) {
+      const refs = getActiveSlotRefs().filter(r => r.elId === elId);
+      if (!refs.length) return 'Ikke placeret';
+      return refs.map(r => r.label).join(', ');
+    }
+
+    function computeMetrics() {
+      ensureSlotArrays();
+      const freqDev = Math.abs(state.cymaticsFreq - 386);
+      const freqPenalty = Math.min(25, freqDev * 1.4);
+
+      if (state.geometryMode === 'hexagram') {
+        const rel = normAngle(state.upAngle - state.downAngle);
+        const mod120 = rel % 120;
+        const dev = Math.min(mod120, 120 - mod120); // 0..60 deg
+        const geoSync = Math.round(100 - (dev / 60) * 100);
+        const totalSync = Math.max(0, Math.round(geoSync - freqPenalty * 0.4));
+
+        // Exact 180-degree opposite axes when upAngle === downAngle:
+        // (up[0] -90° ↔ down[0] +90°), (up[1] +30° ↔ down[1] -150°), (up[2] +150° ↔ down[2] -30°)
+        const upBaseAngles = [-90, 30, 150];
+        const downBaseAngles = [90, -150, -30];
+
+        const u0 = upBaseAngles[0] + state.upAngle;
+        const u1 = upBaseAngles[1] + state.upAngle;
+        const u2 = upBaseAngles[2] + state.upAngle;
+
+        const d0 = downBaseAngles[0] + state.downAngle;
+        const d1 = downBaseAngles[1] + state.downAngle;
+        const d2 = downBaseAngles[2] + state.downAngle;
+
+        const pair0Dev = Math.abs(180 - angularDist(u0, d0)); // up[0] vs down[0]
+        const pair1Dev = Math.abs(180 - angularDist(u1, d1)); // up[1] vs down[1]
+        const pair2Dev = Math.abs(180 - angularDist(u2, d2)); // up[2] vs down[2]
+
+        let derivedOpus = 'rubedo';
+        if (totalSync < 45) {
+          derivedOpus = 'nigredo';
+        } else if (totalSync < 80) {
+          derivedOpus = state.elementRotation === 'incarnated' ? 'citrinitas' : 'albedo';
+        } else if (state.elementRotation === 'incarnated' && rel !== 0) {
+          derivedOpus = 'citrinitas';
+        } else {
+          derivedOpus = 'rubedo';
+        }
+
+        const activeOpus = state.opusMode === 'auto' ? derivedOpus : state.opusMode;
+
+        return {
+          geoSync,
+          totalSync,
+          relAngle: rel,
+          dev,
+          freqDev,
+          axisDevs: [pair2Dev, pair1Dev, pair0Dev],
+          derivedOpus,
+          activeOpus,
+          upAngles: [u0, u1, u2],
+          downAngles: [d0, d1, d2]
+        };
+      }
+
+      if (state.geometryMode === 'triangle_up' || state.geometryMode === 'triangle_down') {
+        const isUp = state.geometryMode === 'triangle_up';
+        const angle = isUp ? state.upAngle : state.downAngle;
+        const mod120 = normAngle(angle) % 120;
+        const dev = Math.min(mod120, 120 - mod120); // 0..60 deg from 3-fold symmetry axis
+        const geoSync = Math.round(100 - (dev / 60) * 100);
+        const totalSync = Math.max(0, Math.round(geoSync - freqPenalty * 0.4));
+
+        let derivedOpus = isUp ? 'citrinitas' : 'albedo';
+        if (totalSync < 45) derivedOpus = 'nigredo';
+        else if (totalSync >= 85) derivedOpus = isUp ? 'rubedo' : 'albedo';
+
+        const activeOpus = state.opusMode === 'auto' ? derivedOpus : state.opusMode;
+        const base = isUp ? [-90, 30, 150] : [90, -150, -30];
+
+        return {
+          geoSync,
+          totalSync,
+          relAngle: normAngle(angle),
+          dev,
+          freqDev,
+          axisDevs: [0, 0, 0],
+          derivedOpus,
+          activeOpus,
+          upAngles: isUp ? base.map(b => b + angle) : [],
+          downAngles: !isUp ? base.map(b => b + angle) : []
+        };
+      }
+
+      // Pentagram mode
+      const target = state.pentagramOrientation === 'metatron' ? 0 : 180;
+      const dev = angularDist(state.pentAngle, target);
+      const geoSync = Math.round(100 - (dev / 180) * 100);
+      const totalSync = Math.max(0, Math.round(geoSync - freqPenalty * 0.4));
+
+      let derivedOpus = 'citrinitas';
+      if (state.pentagramOrientation === 'lucifer') {
+        derivedOpus = totalSync > 70 ? 'nigredo' : 'albedo';
+      } else {
+        derivedOpus = totalSync > 85 ? 'citrinitas' : 'albedo';
+      }
+      const activeOpus = state.opusMode === 'auto' ? derivedOpus : state.opusMode;
+
+      return {
+        geoSync,
+        totalSync,
+        relAngle: normAngle(state.pentAngle),
+        dev,
+        freqDev,
+        axisDevs: [0, 0, 0],
+        derivedOpus,
+        activeOpus,
+        upAngles: [],
+        downAngles: []
+      };
+    }
+
+    // =========================================================================
+    // SVG VISUAL FX & ELEMENT FREQUENCY SYNTHESIS
+    // =========================================================================
+
+    function ensureAudioContext() {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioCtor();
+      }
+      if (!audioBusInput) {
+        const hpFilter = audioCtx.createBiquadFilter();
+        hpFilter.type = 'highpass';
+        hpFilter.frequency.value = 35;
+
+        const limiter = audioCtx.createDynamicsCompressor();
+        limiter.threshold.value = -10;
+        limiter.knee.value = 12;
+        limiter.ratio.value = 12;
+        limiter.attack.value = 0.003;
+        limiter.release.value = 0.12;
+
+        hpFilter.connect(limiter);
+        limiter.connect(audioCtx.destination);
+        audioBusInput = hpFilter;
+      }
+      if (!voiceMasterGain) {
+        voiceMasterGain = audioCtx.createGain();
+        voiceMasterGain.gain.value = 0.24;
+        voiceMasterGain.connect(audioBusInput);
+      } else {
+        const now = audioCtx.currentTime;
+        voiceMasterGain.gain.cancelScheduledValues(now);
+        voiceMasterGain.gain.setValueAtTime(0.24, now);
+      }
+      window.CodexCore.requestAudioFocus();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playElementTone(elId, duration = 1.6, gainScale = 0.7) {
+      const el = ELEMENTS[elId];
+      if (!el) return;
+      try {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const env = ctx.createGain();
+        const subGain = ctx.createGain();
+
+        osc1.type = 'triangle';
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(el.hz, now);
+        osc2.frequency.setValueAtTime(el.hz * 2.0, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(Math.min(7200, el.hz * 4.5), now);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(240, el.hz * 1.4), now + duration);
+
+        subGain.gain.value = 0.24;
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.42 * gainScale, now + 0.025);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc1.connect(filter);
+        osc2.connect(subGain);
+        subGain.connect(filter);
+        filter.connect(env);
+        env.connect(voiceMasterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.06);
+        osc2.stop(now + duration + 0.06);
+      } catch (err) {
+        // Non-fatal audio block
+      }
+    }
+
+    function flashEntryRipple(x, y, colorVar) {
+      const fx = document.getElementById('svg-resonance-fx');
+      if (!fx) return;
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', x);
+      circle.setAttribute('cy', y);
+      circle.setAttribute('r', '16');
+      circle.setAttribute('fill', 'none');
+      circle.setAttribute('stroke', colorVar || 'var(--primary)');
+      circle.setAttribute('class', 'entry-ripple');
+      fx.appendChild(circle);
+      setTimeout(() => {
+        if (circle.parentNode) circle.parentNode.removeChild(circle);
+      }, 720);
+    }
+
+    function flashResonanceBeam(p1, p2, colorVar) {
+      const fx = document.getElementById('svg-resonance-fx');
+      if (!fx || !p1 || !p2) return;
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', p1.x);
+      line.setAttribute('y1', p1.y);
+      line.setAttribute('x2', p2.x);
+      line.setAttribute('y2', p2.y);
+      line.setAttribute('stroke', colorVar || 'var(--primary)');
+      line.setAttribute('stroke-width', '2.6');
+      line.setAttribute('stroke-opacity', '0.9');
+      line.setAttribute('stroke-linecap', 'round');
+      fx.appendChild(line);
+      setTimeout(() => {
+        if (line.parentNode) line.parentNode.removeChild(line);
+      }, 820);
+    }
+
+    function playPairIntoEachOther(elA, elB, keyA, keyB) {
+      if (!elA || !elB || !ELEMENTS[elA] || !ELEMENTS[elB]) return;
+      playElementTone(elA, 1.9, 0.65);
+      const t = setTimeout(() => playElementTone(elB, 1.9, 0.65), 85);
+      voiceTimers.push(t);
+      const pA = keyA ? currentVertexCoords[keyA] : null;
+      const pB = keyB ? currentVertexCoords[keyB] : null;
+      if (pA && pB) {
+        flashResonanceBeam(pA, pB, `var(${ELEMENTS[elA].colorToken})`);
+        flashEntryRipple(pA.x, pA.y, `var(${ELEMENTS[elA].colorToken})`);
+        flashEntryRipple(pB.x, pB.y, `var(${ELEMENTS[elB].colorToken})`);
+      }
+    }
+
+    function playSlotIntoNeighbors(group, idx) {
+      const key = `${group}-${idx}`;
+      const refs = getActiveSlotRefs();
+      const current = refs.find(r => r.key === key);
+      if (!current || !current.elId) return;
+
+      const el = ELEMENTS[current.elId];
+      const pSelf = currentVertexCoords[key];
+      const colorVar = `var(${el.colorToken})`;
+
+      playElementTone(current.elId, 2.0, 0.72);
+      if (pSelf) {
+        flashEntryRipple(pSelf.x, pSelf.y, colorVar);
+        flashResonanceBeam({ x: 0, y: 0 }, pSelf, colorVar);
+      }
+
+      // Play placed element directly into its opposing axis partner & triangle neighbors
+      const partners = [];
+      if (state.geometryMode === 'hexagram') {
+        const oppGroup = group === 'up' ? 'down' : 'up';
+        const opp = refs.find(r => r.key === `${oppGroup}-${idx}` && r.elId);
+        if (opp) partners.push(opp);
+        refs.filter(r => r.group === group && r.idx !== idx && r.elId).forEach(n => partners.push(n));
+      } else {
+        refs.filter(r => r.key !== key && r.elId).forEach(n => partners.push(n));
+      }
+
+      partners.forEach((partner, pIdx) => {
+        const t = setTimeout(() => {
+          playElementTone(partner.elId, 1.7, 0.42);
+          const pOther = currentVertexCoords[partner.key];
+          if (pSelf && pOther) {
+            flashResonanceBeam(pSelf, pOther, `var(${ELEMENTS[partner.elId].colorToken})`);
+          }
+        }, 120 + pIdx * 95);
+        voiceTimers.push(t);
+      });
+    }
+
+    function playTriangleResonance(tri) {
+      const group = tri === 'down' ? 'down' : 'up';
+      const arr = group === 'up' ? state.upSlots : state.downSlots;
+      const placed = arr.map((elId, idx) => ({ elId, key: `${group}-${idx}` })).filter(x => x.elId && ELEMENTS[x.elId]);
+      if (!placed.length) return;
+
+      placed.forEach((item, i) => {
+        const t = setTimeout(() => {
+          playElementTone(item.elId, 2.2, 0.56);
+          const p = currentVertexCoords[item.key];
+          if (p) {
+            flashEntryRipple(p.x, p.y, `var(${ELEMENTS[item.elId].colorToken})`);
+            flashResonanceBeam({ x: 0, y: 0 }, p, `var(${ELEMENTS[item.elId].colorToken})`);
+          }
+        }, i * 75);
+        voiceTimers.push(t);
+      });
+
+      if (placed.length >= 2) {
+        for (let i = 0; i < placed.length; i++) {
+          const next = placed[(i + 1) % placed.length];
+          flashResonanceBeam(currentVertexCoords[placed[i].key], currentVertexCoords[next.key], group === 'up' ? 'var(--primary)' : 'var(--tertiary)');
+        }
+      }
+    }
+
+    function computeCatalystEyeState() {
+      const refs = getActiveSlotRefs().filter(r => r.elId && ELEMENTS[r.elId]);
+      const entries = refs.map(r => {
+        const el = ELEMENTS[r.elId];
+        return {
+          hz: el.hz,
+          color: el.color,
+          rim: el.rim,
+          short: el.short,
+          tri: r.group === 'up' ? 'up' : (r.group === 'down' ? 'down' : 'pent')
+        };
+      });
+      return window.CodexCore.computeEyeSynthesis(entries, 'center');
+    }
+
+    let activeCatalystEyeVoice = null;
+    let lastCatalystEyeMs = 0;
+
+    function stopCatalystEyeVoice(immediate = false) {
+      if (activeCatalystEyeVoice && audioCtx) {
+        const now = audioCtx.currentTime;
+        try {
+          activeCatalystEyeVoice.env.gain.cancelScheduledValues(now);
+          if (immediate) {
+            activeCatalystEyeVoice.env.gain.setValueAtTime(0.0001, now);
+            activeCatalystEyeVoice.osc1.stop(now);
+            activeCatalystEyeVoice.osc2.stop(now);
+            activeCatalystEyeVoice.lfo.stop(now);
+          } else {
+            activeCatalystEyeVoice.env.gain.setValueAtTime(Math.max(0.0001, activeCatalystEyeVoice.env.gain.value), now);
+            activeCatalystEyeVoice.env.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+            activeCatalystEyeVoice.osc1.stop(now + 0.04);
+            activeCatalystEyeVoice.osc2.stop(now + 0.04);
+            activeCatalystEyeVoice.lfo.stop(now + 0.04);
+          }
+        } catch (err) {}
+      }
+      activeCatalystEyeVoice = null;
+    }
+
+    function playEyeKeyResonance() {
+      const nowMs = Date.now();
+      if (nowMs - lastCatalystEyeMs < 95) return;
+      lastCatalystEyeMs = nowMs;
+
+      voiceTimers.forEach(t => clearTimeout(t));
+      voiceTimers = [];
+      stopCatalystEyeVoice(false);
+
+      const eye = computeCatalystEyeState();
+      try {
+        const ctx = ensureAudioContext();
+        if (ctx) {
+          const now = ctx.currentTime;
+          const duration = 2.4;
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          const filter = ctx.createBiquadFilter();
+          const env = ctx.createGain();
+          const overGain = ctx.createGain();
+
+          osc1.type = 'triangle';
+          osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(eye.hz, now);
+          osc2.frequency.setValueAtTime(eye.overtoneHz, now);
+
+          lfo.type = 'sine';
+          lfo.frequency.setValueAtTime(eye.shimmerRateHz, now);
+          lfoGain.gain.setValueAtTime(eye.activeCount > 1 ? Math.min(3.8, 0.5 + eye.spreadHz * 0.005) : 0.2, now);
+          lfo.connect(lfoGain);
+          lfoGain.connect(osc1.frequency);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(Math.min(8200, eye.hz * 4.5 * eye.filterBoost), now);
+          filter.frequency.exponentialRampToValueAtTime(Math.max(240, eye.hz * 1.4), now + duration);
+
+          overGain.gain.value = 0.28;
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(0.45, now + 0.03);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc1.connect(filter);
+          osc2.connect(overGain);
+          overGain.connect(filter);
+          filter.connect(env);
+          env.connect(voiceMasterGain);
+
+          osc1.start(now);
+          osc2.start(now);
+          lfo.start(now);
+          osc1.stop(now + duration + 0.06);
+          osc2.stop(now + duration + 0.06);
+          lfo.stop(now + duration + 0.06);
+
+          const voiceRef = { osc1, osc2, lfo, env };
+          activeCatalystEyeVoice = voiceRef;
+          osc1.onended = () => {
+            if (activeCatalystEyeVoice === voiceRef) activeCatalystEyeVoice = null;
+          };
+        }
+      } catch (err) {}
+
+      flashEntryRipple(0, 0, eye.blendColor);
+      playActiveGeometryResonance();
+    }
+
+    function playActiveGeometryResonance() {
+      const refs = getActiveSlotRefs().filter(r => r.elId && ELEMENTS[r.elId]);
+      if (!refs.length) return;
+      refs.forEach((r, idx) => {
+        const t = setTimeout(() => {
+          playElementTone(r.elId, 2.4, 0.4);
+          const p = currentVertexCoords[r.key];
+          if (p) {
+            flashEntryRipple(p.x, p.y, `var(${ELEMENTS[r.elId].colorToken})`);
+            flashResonanceBeam({ x: 0, y: 0 }, p, `var(${ELEMENTS[r.elId].colorToken})`);
+          }
+        }, idx * 65);
+        voiceTimers.push(t);
+      });
+    }
+
+    // =========================================================================
+    // RENDERING: SVG SACRED GEOMETRY
+    // =========================================================================
+
+    function polarToXY(radius, angleDeg) {
+      const rad = (angleDeg * Math.PI) / 180;
+      return {
+        x: +(radius * Math.cos(rad)).toFixed(2),
+        y: +(radius * Math.sin(rad)).toFixed(2)
+      };
+    }
+
+    function initDegreeTicks() {
+      const g = document.getElementById('svg-degree-ticks');
+      if (!g) return;
+      let html = '';
+      for (let deg = 0; deg < 360; deg += 15) {
+        const isMajor = deg % 60 === 0;
+        const r1 = isMajor ? 166 : 169;
+        const r2 = 175;
+        const p1 = polarToXY(r1, deg - 90);
+        const p2 = polarToXY(r2, deg - 90);
+        const stroke = isMajor ? 'var(--primary)' : 'var(--outline-variant)';
+        const width = isMajor ? '1.5' : '1';
+        html += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${stroke}" stroke-width="${width}" />`;
+      }
+      g.innerHTML = html;
+    }
+
+    function renderVertexNode(group, idx, slotLabel, elId, x, y, isSelected) {
+      const slotKey = `${group}-${idx}`;
+      const boundAngelId = state.slotAngels && state.slotAngels[slotKey] ? state.slotAngels[slotKey] : null;
+      const boundAngel = boundAngelId && ANGELS[boundAngelId] ? ANGELS[boundAngelId] : null;
+      const isArmed = Boolean(state.armedElement || state.armedAngelId);
+      const armedElKey = state.armedElement || (state.armedAngelId && ANGELS[state.armedAngelId] ? ANGELS[state.armedAngelId].element : null);
+      const armedColor = armedElKey && ELEMENTS[armedElKey] ? `var(${ELEMENTS[armedElKey].colorToken})` : 'var(--primary)';
+      const labelPos = polarToXY(28, Math.atan2(y, x) * (180 / Math.PI));
+      const lx = +(x + labelPos.x * 0.96).toFixed(1);
+      const ly = +(y + labelPos.y * 0.96).toFixed(1);
+
+      const pulseRing = isArmed
+        ? `<circle class="target-pulse-ring" cx="${x}" cy="${y}" r="24" fill="none" stroke="${armedColor}" stroke-width="2.4" stroke-dasharray="5 3" pointer-events="none" />`
+        : '';
+
+      const angelHalo = boundAngel
+        ? `<circle cx="${x}" cy="${y}" r="20.5" fill="none" stroke="var(--primary)" stroke-width="1.35" stroke-dasharray="3 2" opacity="0.92" pointer-events="none" />`
+        : '';
+
+      const angelCaption = boundAngel
+        ? `<text x="${lx}" y="${ly + 12.5}" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="7.5" font-weight="600" pointer-events="none" data-no-translate="true">✦ ${boundAngel.short.toUpperCase()}</text>`
+        : '';
+
+      if (!elId || !ELEMENTS[elId]) {
+        return `
+          <g class="vertex-node" tabindex="0" role="button" aria-label="Tom plads ${slotLabel} — klik for at placere valgt element" onclick="handleSlotClick('${group}', ${idx})" onkeydown="handleSlotKey(event, '${group}', ${idx})">
+            ${pulseRing}
+            ${angelHalo}
+            <circle class="vertex-orb" cx="${x}" cy="${y}" r="16" fill="var(--surface-container-low)" stroke="${isArmed ? armedColor : 'var(--outline)'}" stroke-width="${isArmed ? 2.2 : 1.6}" stroke-dasharray="4 3" />
+            <text x="${x}" y="${y + 4.5}" text-anchor="middle" fill="${isArmed ? armedColor : 'var(--on-surface-variant)'}" font-family="var(--font-label)" font-size="13" font-weight="600" pointer-events="none">+</text>
+            <text x="${lx}" y="${ly + 3}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="8" font-weight="500" pointer-events="none">${slotLabel.toUpperCase()}</text>
+            ${angelCaption}
+          </g>
+        `;
+      }
+
+      const el = ELEMENTS[elId];
+      const fill = `var(${el.colorToken})`;
+      const stroke = el.id === 'jord' ? `var(${el.edgeToken})` : `var(--background)`;
+      const textColor = el.id === 'luft' || el.id === 'stemning' || el.id === 'aeter' ? `var(--background)` : `var(--on-surface)`;
+      const selectRing = isSelected
+        ? `<circle class="vertex-ring" cx="${x}" cy="${y}" r="22" fill="none" stroke="var(--primary)" stroke-width="2.2" />`
+        : `<circle class="vertex-ring" cx="${x}" cy="${y}" r="21" fill="none" stroke="transparent" stroke-width="2" />`;
+
+      return `
+        <g class="vertex-node" tabindex="0" role="button" aria-label="${slotLabel}: ${el.name} (${el.hz.toFixed(0)} Hz)${boundAngel ? ` · ${boundAngel.name}` : ''}" onclick="handleSlotClick('${group}', ${idx})" onkeydown="handleSlotKey(event, '${group}', ${idx})">
+          ${pulseRing}
+          ${angelHalo}
+          ${selectRing}
+          <circle class="vertex-orb" cx="${x}" cy="${y}" r="16" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+          <text x="${x}" y="${y + 3.5}" text-anchor="middle" fill="${textColor}" font-family="var(--font-label)" font-size="8.5" font-weight="600" pointer-events="none" data-no-translate="true">${el.shortName.slice(0, 3).toUpperCase()}</text>
+          <text x="${lx}" y="${ly + 3}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="8" font-weight="500" pointer-events="none" data-no-translate="true">${el.shortName.toUpperCase()} · ${el.hz.toFixed(0)}</text>
+          ${angelCaption}
+        </g>
+      `;
+    }
+
+    function renderGeometrySVG(metrics) {
+      ensureSlotArrays();
+      const triUpGroup = document.getElementById('svg-triangle-up-group');
+      const triDownGroup = document.getElementById('svg-triangle-down-group');
+      const pentGroup = document.getElementById('svg-pentagram-group');
+      const axesGroup = document.getElementById('svg-equilibrium-axes');
+      const auraRing = document.getElementById('svg-aura-ring');
+      const corePhaseRing = document.getElementById('core-phase-ring');
+      const coreIris = document.getElementById('core-iris');
+
+      if (!triUpGroup || !triDownGroup || !pentGroup || !axesGroup) return;
+
+      const phaseColorVar = `var(--phase-${metrics.activeOpus})`;
+      const eye = computeCatalystEyeState();
+      if (corePhaseRing) corePhaseRing.setAttribute('stroke', eye.activeCount > 0 ? eye.blendColor : phaseColorVar);
+      if (coreIris) {
+        coreIris.setAttribute('fill', eye.activeCount > 0 ? eye.blendColor : phaseColorVar);
+        coreIris.setAttribute('r', String((5.2 + Math.min(6, eye.activeCount) * 0.45).toFixed(2)));
+        coreIris.setAttribute('cy', String((eye.pupilOffsetY * 0.65).toFixed(2)));
+      }
+      const corePupil = document.getElementById('core-pupil');
+      if (corePupil) corePupil.setAttribute('cy', String((eye.pupilOffsetY * 0.65).toFixed(2)));
+      const coreEyeFreq = document.getElementById('core-eye-freq');
+      if (coreEyeFreq) {
+        coreEyeFreq.setAttribute('fill', eye.activeCount > 0 ? eye.blendColor : phaseColorVar);
+        coreEyeFreq.textContent = `7·ØJE ${eye.hz.toFixed(1)}`;
+      }
+
+      const R = 132;
+      currentVertexCoords = {};
+
+      const showUp = state.geometryMode === 'hexagram' || state.geometryMode === 'triangle_up';
+      const showDown = state.geometryMode === 'hexagram' || state.geometryMode === 'triangle_down';
+      const showPent = state.geometryMode === 'pentagram';
+
+      triUpGroup.classList.toggle('is-hidden', !showUp);
+      triDownGroup.classList.toggle('is-hidden', !showDown);
+      pentGroup.classList.toggle('is-hidden', !showPent);
+
+      if (auraRing) {
+        auraRing.setAttribute('opacity', showPent ? '0.68' : '0.22');
+        auraRing.setAttribute('stroke-width', showPent ? '2.2' : '1.2');
+      }
+
+      let upPts = [];
+      let downPts = [];
+
+      if (showUp) {
+        upPts = [
+          polarToXY(R, -90 + state.upAngle),
+          polarToXY(R, 30 + state.upAngle),
+          polarToXY(R, 150 + state.upAngle)
+        ];
+        upPts.forEach((p, i) => { currentVertexCoords[`up-${i}`] = p; });
+
+        const polyUp = document.getElementById('poly-up');
+        const nodesUp = document.getElementById('nodes-up');
+        if (polyUp) polyUp.setAttribute('points', upPts.map(p => `${p.x},${p.y}`).join(' '));
+        if (nodesUp) {
+          nodesUp.innerHTML = state.upSlots
+            .map((elId, i) => renderVertexNode('up', i, UP_SLOT_LABELS[i], elId, upPts[i].x, upPts[i].y, elId && state.selectedElement === elId))
+            .join('');
+        }
+      }
+
+      if (showDown) {
+        downPts = [
+          polarToXY(R, 90 + state.downAngle),
+          polarToXY(R, -150 + state.downAngle),
+          polarToXY(R, -30 + state.downAngle)
+        ];
+        downPts.forEach((p, i) => { currentVertexCoords[`down-${i}`] = p; });
+
+        const polyDown = document.getElementById('poly-down');
+        const nodesDown = document.getElementById('nodes-down');
+        if (polyDown) polyDown.setAttribute('points', downPts.map(p => `${p.x},${p.y}`).join(' '));
+        if (nodesDown) {
+          nodesDown.innerHTML = state.downSlots
+            .map((elId, i) => renderVertexNode('down', i, DOWN_SLOT_LABELS[i], elId, downPts[i].x, downPts[i].y, elId && state.selectedElement === elId))
+            .join('');
+        }
+      }
+
+      if (state.geometryMode === 'hexagram') {
+        const pairSpecs = [
+          { pA: upPts[2], pB: downPts[2], elA: state.upSlots[2], dev: metrics.axisDevs[0] },
+          { pA: upPts[1], pB: downPts[1], elA: state.upSlots[1], dev: metrics.axisDevs[1] },
+          { pA: upPts[0], pB: downPts[0], elA: state.upSlots[0], dev: metrics.axisDevs[2] }
+        ];
+        axesGroup.innerHTML = pairSpecs.map(spec => {
+          const isAligned = spec.dev <= 12;
+          const opacity = isAligned ? '0.72' : '0.28';
+          const dash = isAligned ? '4 3' : '2 6';
+          const col = spec.elA && ELEMENTS[spec.elA] ? `var(${ELEMENTS[spec.elA].colorToken})` : 'var(--outline)';
+          return `<line x1="${spec.pA.x}" y1="${spec.pA.y}" x2="${spec.pB.x}" y2="${spec.pB.y}" stroke="${col}" stroke-width="${isAligned ? 1.6 : 1}" stroke-dasharray="${dash}" opacity="${opacity}" />`;
+        }).join('');
+      } else if (state.geometryMode === 'triangle_up' || state.geometryMode === 'triangle_down') {
+        const pts = state.geometryMode === 'triangle_up' ? upPts : downPts;
+        const stroke = state.geometryMode === 'triangle_up' ? 'var(--primary)' : 'var(--tertiary)';
+        axesGroup.innerHTML = pts.map(p =>
+          `<line x1="0" y1="0" x2="${p.x}" y2="${p.y}" stroke="${stroke}" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.52" />`
+        ).join('');
+      } else {
+        axesGroup.innerHTML = '';
+      }
+
+      if (showPent) {
+        const baseOffset = -90 + state.pentAngle;
+        const pts = state.pentSlots.map((_, idx) => polarToXY(R, baseOffset + idx * 72));
+        pts.forEach((p, i) => { currentVertexCoords[`pent-${i}`] = p; });
+
+        const outerPoly = document.getElementById('poly-pentagram-outer');
+        const starPath = document.getElementById('path-pentagram-star');
+        const nodesPent = document.getElementById('nodes-pentagram');
+
+        if (outerPoly) outerPoly.setAttribute('points', pts.map(p => `${p.x},${p.y}`).join(' '));
+        if (starPath) {
+          const d = `M ${pts[0].x} ${pts[0].y} L ${pts[2].x} ${pts[2].y} L ${pts[4].x} ${pts[4].y} L ${pts[1].x} ${pts[1].y} L ${pts[3].x} ${pts[3].y} Z`;
+          starPath.setAttribute('d', d);
+          starPath.setAttribute('stroke', state.pentagramOrientation === 'metatron' ? 'var(--elem-aeter)' : 'var(--elem-ild)');
+          starPath.setAttribute('fill', state.pentagramOrientation === 'metatron' ? 'var(--elem-aeter-soft)' : 'var(--elem-jord-soft)');
+        }
+        if (nodesPent) {
+          nodesPent.innerHTML = state.pentSlots
+            .map((elId, i) => renderVertexNode('pent', i, PENT_SLOT_LABELS[i], elId, pts[i].x, pts[i].y, elId && state.selectedElement === elId))
+            .join('');
+        }
+      }
+    }
+
+    // =========================================================================
+    // RENDERING: 386 HZ CYMATICS STANDING WAVE FIELD (CANVAS)
+    // =========================================================================
+
+    function hexToRgbTuple(hex, fallbackTuple) {
+      const clean = (hex || '').replace('#', '').trim();
+      if (!clean) return fallbackTuple;
+      if (clean.length === 3) {
+        return [
+          parseInt(clean[0] + clean[0], 16),
+          parseInt(clean[1] + clean[1], 16),
+          parseInt(clean[2] + clean[2], 16)
+        ];
+      }
+      if (clean.length >= 6) {
+        return [
+          parseInt(clean.slice(0, 2), 16),
+          parseInt(clean.slice(2, 4), 16),
+          parseInt(clean.slice(4, 6), 16)
+        ];
+      }
+      return fallbackTuple;
+    }
+
+    function renderCymaticsCanvas(metrics) {
+      const canvas = document.getElementById('cymatics-canvas');
+      if (!canvas) return;
+      canvas.classList.toggle('is-hidden', !state.showCymatics);
+      if (!state.showCymatics) return;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const w = canvas.width;
+      const h = canvas.height;
+      const img = ctx.createImageData(w, h);
+      const data = img.data;
+
+      const bgRgb = hexToRgbTuple(getTokenColor('--background'), [10, 16, 29]);
+      const brassRgb = hexToRgbTuple(getTokenColor('--primary'), [223, 170, 91]);
+      const skyRgb = hexToRgbTuple(getTokenColor('--tertiary'), [124, 196, 232]);
+      const phaseRgb = hexToRgbTuple(getTokenColor(`--phase-${metrics.activeOpus}`), brassRgb);
+
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const maxR = Math.min(cx, cy) * 0.92;
+
+      const freqRatio = state.cymaticsFreq / 386.0;
+      const kRadial = 3.0 * Math.PI * freqRatio;
+      const kSecondary = 5.0 * Math.PI * freqRatio;
+
+      const aUp = ((state.upAngle - 90) * Math.PI) / 180;
+      const aDown = ((state.downAngle + 90) * Math.PI) / 180;
+      const aPent = ((state.pentAngle - 90) * Math.PI) / 180;
+      const mode = state.geometryMode;
+
+      for (let py = 0; py < h; py++) {
+        const dy = (py - cy) / maxR;
+        const dy2 = dy * dy;
+        for (let px = 0; px < w; px++) {
+          const dx = (px - cx) / maxR;
+          const r = Math.sqrt(dx * dx + dy2);
+          const idx = (py * w + px) * 4;
+
+          if (r > 1.02) {
+            data[idx] = bgRgb[0];
+            data[idx + 1] = bgRgb[1];
+            data[idx + 2] = bgRgb[2];
+            data[idx + 3] = 255;
+            continue;
+          }
+
+          const theta = Math.atan2(dy, dx);
+          let wave = 0;
+
+          if (mode === 'hexagram') {
+            const w1 = Math.cos(3 * (theta - aUp)) * Math.sin(kRadial * r);
+            const w2 = Math.cos(3 * (theta - aDown)) * Math.sin(kRadial * r);
+            const wRing = 0.36 * Math.cos(kSecondary * r) * Math.cos(6 * (theta - (aUp + aDown) * 0.5));
+            wave = (w1 + w2) * 0.5 + wRing;
+          } else if (mode === 'triangle_up') {
+            const w1 = Math.cos(3 * (theta - aUp)) * Math.sin(kRadial * r);
+            const wRing = 0.36 * Math.cos(kSecondary * r) * Math.cos(3 * (theta - aUp));
+            wave = w1 + wRing;
+          } else if (mode === 'triangle_down') {
+            const w2 = Math.cos(3 * (theta - aDown)) * Math.sin(kRadial * r);
+            const wRing = 0.36 * Math.cos(kSecondary * r) * Math.cos(3 * (theta - aDown));
+            wave = w2 + wRing;
+          } else {
+            const w1 = Math.cos(5 * (theta - aPent)) * Math.sin(kRadial * r);
+            const wRing = 0.42 * Math.cos(kSecondary * r);
+            wave = w1 + wRing;
+          }
+
+          const nodal = Math.exp(-Math.pow(wave / 0.13, 2));
+          const anti = Math.min(1, Math.abs(wave) * 0.35);
+          const falloff = Math.max(0, 1 - Math.pow(r, 3.5));
+
+          const mixNodal = nodal * falloff * 0.56;
+          const mixAnti = anti * falloff * 0.12;
+
+          const rCol = bgRgb[0] + (brassRgb[0] * 0.65 + phaseRgb[0] * 0.35 - bgRgb[0]) * mixNodal + (skyRgb[0] - bgRgb[0]) * mixAnti;
+          const gCol = bgRgb[1] + (brassRgb[1] * 0.65 + phaseRgb[1] * 0.35 - bgRgb[1]) * mixNodal + (skyRgb[1] - bgRgb[1]) * mixAnti;
+          const bCol = bgRgb[2] + (brassRgb[2] * 0.65 + phaseRgb[2] * 0.35 - bgRgb[2]) * mixNodal + (skyRgb[2] - bgRgb[2]) * mixAnti;
+
+          data[idx] = Math.min(255, Math.max(0, rCol));
+          data[idx + 1] = Math.min(255, Math.max(0, gCol));
+          data[idx + 2] = Math.min(255, Math.max(0, bCol));
+          data[idx + 3] = 255;
+        }
+      }
+
+      ctx.putImageData(img, 0, 0);
+    }
+
+    // =========================================================================
+    // RENDERING: ANALYTICAL ENGINE & TEXT SYNTHESIS
+    // =========================================================================
+
+    function renderPairItemHtml(elA, elB, keyA, keyB) {
+      if (!elA || !elB || !ELEMENTS[elA] || !ELEMENTS[elB]) {
+        return `<li class="pair-item"><em>Tom plads — klik på et element ovenfor og placér det i trekanten for at åbne vekselvirkningen.</em></li>`;
+      }
+      const a = ELEMENTS[elA];
+      const b = ELEMENTS[elB];
+      const ac = computeAcousticPair(elA, elB);
+      const text = getPairInteraction(elA, elB);
+      return `
+        <li class="pair-item is-playable" onclick="playPairIntoEachOther('${elA}', '${elB}', '${keyA}', '${keyB}')" title="Klik for at spille disse to elementers frekvenser ind i hinanden">
+          <strong>${a.name} + ${b.name}</strong>
+          <span class="pair-math" data-no-translate="true">${ac.label} · Δf ${ac.diffHz.toFixed(1)} Hz · ${ac.cents} c ▶</span>
+          <br>${text}
+        </li>
+      `;
+    }
+
+    function renderPaletteAndSlots() {
+      ensureSlotArrays();
+      const paletteRow = document.getElementById('element-palette-row');
+      const slotBar = document.getElementById('active-slot-bar');
+      const banner = document.getElementById('placement-banner');
+      const dupBtn = document.getElementById('btn-toggle-dup');
+
+      if (dupBtn) {
+        dupBtn.textContent = state.allowDuplicates ? `Tilstand: Frit (Dubletter / 1:1)` : `Tilstand: Byt (Unikke)`;
+        dupBtn.classList.toggle('is-active', state.allowDuplicates);
+      }
+
+      if (banner) {
+        if (state.armedAngelId && ANGELS[state.armedAngelId]) {
+          const ang = ANGELS[state.armedAngelId];
+          const aEl = ELEMENTS[ang.element];
+          banner.classList.add('is-armed');
+          banner.innerHTML = `<strong>TILKNYT ENGEL: ✦ ${ang.name.toUpperCase()} (${aEl.shortName} · <span data-no-translate="true">${aEl.hz.toFixed(0)} Hz</span>)</strong> — Klik på et pulserende hjørne i geometrien for at binde englen og dens element præcis dertil.`;
+        } else if (state.armedElement && ELEMENTS[state.armedElement]) {
+          const armed = ELEMENTS[state.armedElement];
+          banner.classList.add('is-armed');
+          banner.innerHTML = `<strong>VALGT: ${armed.name.toUpperCase()} (<span data-no-translate="true">${armed.note} · ${armed.hz.toFixed(2)} Hz</span>)</strong> — Klik nu på et pulserende hjørne i geometrien eller en plads herunder for at placere det &amp; høre samspillet (klik elementet igen for at annullere).`;
+        } else {
+          banner.classList.remove('is-armed');
+          banner.textContent = `Klik på et element herunder for at vælge det ind i geometrien, eller klik direkte på et hjørne i figuren for at høre elementets frekvens spille ind i naboerne.`;
+        }
+      }
+
+      if (paletteRow) {
+        paletteRow.innerHTML = ELEMENT_IDS.map(id => {
+          const el = ELEMENTS[id];
+          const isArmed = state.armedElement === id;
+          const placeTxt = getElementPlacementSummary(id);
+          const isPlaced = placeTxt !== 'Ikke placeret';
+          return `
+            <button type="button" class="palette-pill ${isArmed ? 'is-armed' : ''} ${isPlaced ? 'is-placed' : ''}" onclick="armElementForPlacement('${id}')">
+              <span class="swatch ${el.swatchClass}"></span>
+              <span class="palette-pill-meta">
+                <span class="palette-pill-name">${el.shortName} <span data-no-translate="true">(${el.hz.toFixed(0)} Hz)</span></span>
+                <span class="palette-pill-sub">${placeTxt}</span>
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (slotBar) {
+        const refs = getActiveSlotRefs();
+        const armed = Boolean(state.armedElement || state.armedAngelId);
+        slotBar.innerHTML = refs.map(r => {
+          const el = r.elId && ELEMENTS[r.elId] ? ELEMENTS[r.elId] : null;
+          const boundId = state.slotAngels && state.slotAngels[r.key];
+          const boundAng = boundId && ANGELS[boundId] ? ANGELS[boundId] : null;
+          const dotStyle = el
+            ? `background:var(${el.colorToken});border-color:${el.edgeToken ? `var(${el.edgeToken})` : `var(${el.colorToken})`};`
+            : `background:transparent;border-style:dashed;`;
+          const rightText = el ? `${el.shortName} · ${el.hz.toFixed(0)}` : '+ Placér';
+          const angelTag = boundAng ? ` · ✦ ${boundAng.short}` : '';
+          return `
+            <button type="button" class="slot-pill-btn ${!el ? 'is-empty' : ''} ${armed ? 'is-target' : ''}" onclick="handleSlotClick('${r.group}', ${r.idx})">
+              <span class="slot-pill-left">
+                <span class="slot-dot-mini" style="${dotStyle}"></span>
+                <span>${r.label}${angelTag}</span>
+              </span>
+              <span data-no-translate="true">${rightText}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      renderAngelLinkUI();
+    }
+
+    function getAngelBoundSlotKey(angelId) {
+      if (!state.slotAngels) return null;
+      const activeKeys = getActiveSlotRefs().map(r => r.key);
+      for (const k of activeKeys) {
+        if (state.slotAngels[k] === angelId) return k;
+      }
+      for (const k of Object.keys(state.slotAngels)) {
+        if (state.slotAngels[k] === angelId) return k;
+      }
+      return null;
+    }
+
+    function renderAngelLinkUI() {
+      const bannerEl = document.getElementById('angel-link-banner');
+      const dockGrid = document.getElementById('angel-dock-grid');
+      const countBadge = document.getElementById('angel-bound-count');
+      const activeRefs = getActiveSlotRefs();
+      const slotAngels = state.slotAngels || {};
+
+      const boundActiveCount = activeRefs.filter(r => slotAngels[r.key] && ANGELS[slotAngels[r.key]]).length;
+      if (countBadge) {
+        countBadge.textContent = `${boundActiveCount} TILKNYTTET`;
+      }
+
+      const focusAngelId = state.armedAngelId || state.linkedAngelId;
+      const focusAngel = focusAngelId && ANGELS[focusAngelId] ? ANGELS[focusAngelId] : null;
+
+      if (bannerEl) {
+        if (!focusAngel) {
+          bannerEl.classList.add('is-hidden');
+          bannerEl.innerHTML = '';
+        } else {
+          const aEl = ELEMENTS[focusAngel.element];
+          const boundKey = getAngelBoundSlotKey(focusAngel.id);
+          const boundRef = boundKey ? activeRefs.find(r => r.key === boundKey) : null;
+          const slotTxt = boundRef ? `Bundet til ${boundRef.label}` : (boundKey ? `Bundet til ${boundKey}` : `Klar til placering`);
+          const isMoving = state.armedAngelId === focusAngel.id;
+
+          bannerEl.classList.remove('is-hidden');
+          bannerEl.innerHTML = `
+            <img class="angel-banner-thumb" src="${focusAngel.img}" alt="${escapeHtml(focusAngel.name)}">
+            <div class="angel-banner-body">
+              <div class="angel-banner-head">
+                <h3 class="angel-banner-title">✦ ${escapeHtml(focusAngel.name)}</h3>
+                <span class="badge badge-brass" data-no-translate="true">${focusAngel.num} · ${aEl.shortName} · ${aEl.hz.toFixed(0)} Hz · ${slotTxt}</span>
+              </div>
+              <p class="angel-banner-desc">${escapeHtml(focusAngel.essence)}</p>
+              <div class="angel-banner-actions">
+                <button type="button" class="btn btn-preset ${isMoving ? 'is-active' : ''}" onclick="armAngelForPlacement('${focusAngel.id}')">${isMoving ? 'Vælg et hjørne i figuren…' : 'Flyt til andet hjørne'}</button>
+                <button type="button" class="btn btn-preset" onclick="playLinkedAngelResonance('${focusAngel.id}')">Spil Engel-Resonans ▶</button>
+                <button type="button" class="btn btn-preset" onclick="detachAngel('${focusAngel.id}')">Frigør Engel</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (dockGrid) {
+        dockGrid.innerHTML = ANGEL_IDS.map(id => {
+          const ang = ANGELS[id];
+          const aEl = ELEMENTS[ang.element];
+          const boundKey = getAngelBoundSlotKey(id);
+          const boundRef = boundKey ? activeRefs.find(r => r.key === boundKey) : null;
+          const isLinked = Boolean(boundKey) || state.linkedAngelId === id;
+          return `
+            <button type="button" class="angel-mini-card ${isLinked ? 'is-linked' : ''}" onclick="attachAngelToGeometry('${id}', true)" title="${escapeHtml(ang.name)} — ${escapeHtml(aEl.name)}">
+              <img src="${ang.img}" alt="${escapeHtml(ang.short)}" loading="lazy">
+              <span class="angel-mini-name">${ang.short}</span>
+              <span class="angel-mini-sub">
+                <span><span class="slot-dot-mini" style="display:inline-block;width:7px;height:7px;margin-right:3px;background:var(${aEl.colorToken});border-color:var(${aEl.edgeToken || aEl.colorToken});"></span>${aEl.shortName}</span>
+                <span data-no-translate="true">${boundRef ? boundRef.label : ang.num}</span>
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function updateAnalysisPanels(metrics) {
+      const triElems = getTriangleElements();
+      const opus = OPUS_PHASES[metrics.activeOpus];
+      const mode = state.geometryMode;
+
+      // Telemetry badges
+      const wellMode = document.getElementById('well-mode-readout');
+      const badgeAngles = document.getElementById('badge-angles');
+      const badgeSync = document.getElementById('badge-sync');
+      const cymStatus = document.getElementById('cymatics-status-text');
+
+      if (wellMode) {
+        if (mode === 'hexagram') wellMode.textContent = `MAKROKOSMOS · HEXAGRAM (Δ + ∇)`;
+        else if (mode === 'triangle_up') wellMode.textContent = `ISOLERET TREKANT OP (Δ · AKTIV)`;
+        else if (mode === 'triangle_down') wellMode.textContent = `ISOLERET TREKANT NED (∇ · RECEPTIV)`;
+        else wellMode.textContent = `MIKROKOSMOS · PENTAGRAM (${state.pentagramOrientation === 'metatron' ? 'METATRON' : 'LUCIFER'})`;
+      }
+      if (badgeAngles) {
+        if (mode === 'hexagram') badgeAngles.textContent = `Δ ${state.upAngle}° · ∇ ${state.downAngle}°`;
+        else if (mode === 'triangle_up') badgeAngles.textContent = `Δ OP ${state.upAngle}°`;
+        else if (mode === 'triangle_down') badgeAngles.textContent = `∇ NED ${state.downAngle}°`;
+        else badgeAngles.textContent = `STJERNE ${state.pentAngle}° · ${state.pentagramOrientation.toUpperCase()}`;
+      }
+      if (badgeSync) {
+        badgeSync.textContent = `SYNKRONICITET: ${metrics.totalSync}%`;
+        badgeSync.className = metrics.totalSync >= 80
+          ? 'badge badge-positive'
+          : metrics.totalSync >= 45
+            ? 'badge badge-brass'
+            : 'badge';
+      }
+      if (cymStatus) {
+        const lockLabel = metrics.freqDev < 0.6 && metrics.totalSync >= 80
+          ? `NODAL LÅS`
+          : metrics.freqDev >= 0.6
+            ? `FREKVENS-FORSKUDT`
+            : `INTERFERENS`;
+        const foldLabel = mode === 'hexagram' ? '6-FOLDIG' : (mode === 'pentagram' ? '5-FOLDIG' : '3-FOLDIG');
+        cymStatus.textContent = `${state.cymaticsFreq.toFixed(1)} HZ · ${foldLabel} ${lockLabel}`;
+      }
+
+      const upNames = triElems.up.map(id => id && ELEMENTS[id] ? ELEMENTS[id].shortName : 'Tom').join(' · ');
+      const dnNames = triElems.down.map(id => id && ELEMENTS[id] ? ELEMENTS[id].shortName : 'Tom').join(' · ');
+
+      // Verdict headline & summary
+      const verdictTitle = document.getElementById('verdict-title');
+      const verdictSummary = document.getElementById('verdict-summary');
+      const groundingVerdict = document.getElementById('grounding-verdict');
+
+      let vTitle = '';
+      let vSummary = '';
+      let gVerdict = '';
+
+      if (mode === 'hexagram') {
+        if (metrics.totalSync >= 85) {
+          vTitle = state.elementRotation === 'custom'
+            ? `Fri 6-Stjerne i Symmetrisk Resonans`
+            : state.elementRotation === 'incarnated'
+              ? `Inkarneret Motor i Synkronicitet`
+              : `Fuldendt Makrokosmisk Ligevægt`;
+          vSummary = `Den opadvendte trekant (Δ) bærer ${upNames}, mens den nedadvendte trekant (∇) forankrer ${dnNames}. De to trekanter er låst i modstående symmetri, så alle seks elementers frekvenser spiller rent ind i hinanden gennem det centrale segl.`;
+        } else if (metrics.totalSync >= 45) {
+          vTitle = `Kreativ Forskydning & Dynamisk Spænding (${metrics.dev}° afvigelse)`;
+          vSummary = `Δ (${upNames}) og ∇ (${dnNames}) står forskudt i forhold til hinanden, hvilket skaber alkymistisk friktion mellem det transcenderende og det manifesterende princip. Kymatikkens stående bølger bryder i skæve knudepunkter og presser nye elementkombinationer frem.`;
+        } else {
+          vTitle = `Radikal Opløsning — Solve et Coagula (${metrics.dev}° krydsning)`;
+          vSummary = `Spidserne krydser hinanden næsten sammenfaldende i ${opus.name}-tilstand. De komplementære akser mellem Δ (${upNames}) og ∇ (${dnNames}) er brudt op til en bevidst nedbrydning af stivnede former før ny samling.`;
+        }
+        gVerdict = `Forankringskontrol: ${triElems.up.includes('jord') || triElems.down.includes('jord') ? 'Sort (Jord · 111 Hz) er aktivt placeret i seglet og forankrer de højere frekvenser i rå virkelighed.' : 'Sort (Jord · 111 Hz) mangler pt. i opstillingen — placér Jord i et hjørne for at forankre højfrekvente elementer.'}`;
+      } else if (mode === 'triangle_up') {
+        vTitle = `Isoleret Opadvendt Trekant (Δ) — Aktiv Treenighed`;
+        vSummary = `Kun den opadvendte trekant er aktiv med spidserne ${upNames}. Her analyseres det rene 3-foldige samspil (3 indbyrdes par) uden modstående nedadvendt akse — ideelt til at afprøve opadstigende, skabende kombinationer af elementer, stemning og æter.`;
+        gVerdict = `3-foldig kymatik ved ${state.cymaticsFreq.toFixed(1)} Hz med ${metrics.dev}° afvigelse fra lodret symmetriakse. Klik på parrene herunder for at høre trekantens indre frekvenser spille mod hinanden.`;
+      } else if (mode === 'triangle_down') {
+        vTitle = `Isoleret Nedadvendt Trekant (∇) — Receptiv Treenighed`;
+        vSummary = `Kun den nedadvendte trekant er aktiv med spidserne ${dnNames}. Her isoleres den manifesterende og forankrende 3-foldige bevægelse, så du frit kan kombinere elementer, stemning og æter i nedstigning mod materien.`;
+        gVerdict = `3-foldig kymatik ved ${state.cymaticsFreq.toFixed(1)} Hz med ${metrics.dev}° afvigelse fra lodret symmetriakse. Klik på trekanten eller parrene herunder for at høre klangen i bunden af seglet.`;
+      } else {
+        const pentNames = state.pentSlots.map(id => id && ELEMENTS[id] ? ELEMENTS[id].shortName : 'Tom').join(' · ');
+        if (state.pentagramOrientation === 'metatron') {
+          vTitle = `Opadvendt Pentagram — Åndens Sejr under Metatron`;
+          vSummary = `Mikrokosmos bærer ${pentNames}. Du kan frit klikke og omplacere alle seks kvaliteter ind på pentagrammets 5 spidser og lytte til deres indbyrdes frekvensforhold.`;
+          gVerdict = `Selv under Ærkeenglen Metatron og Livets Træ hviler pentagrammets to nederste ben tungt mod materien — opstigningen forbliver forankret.`;
+        } else {
+          vTitle = `Nedadvendt Pentagram — Materiens & Frihedens Segl under Lucifer`;
+          vSummary = `Spidsen vendes nedad med konstellationen ${pentNames}. De kosmiske kræfter trækkes ind i det materielle fundament for at åbne for skyggernes rige og intellektuel uafhængighed.`;
+          gVerdict = `Sort (Jord · 111 Hz) fungerer ikke som fængsel, men som ukorruptibelt anker i det ufiltrerede nærvær.`;
+        }
+      }
+
+      if (verdictTitle) verdictTitle.textContent = vTitle;
+      if (verdictSummary) verdictSummary.textContent = vSummary;
+      if (groundingVerdict) groundingVerdict.textContent = gVerdict;
+
+      // KPIs
+      const kpiSync = document.getElementById('kpi-sync');
+      const kpiSyncNote = document.getElementById('kpi-sync-note');
+      const kpiOpus = document.getElementById('kpi-opus');
+      const kpiOpusNote = document.getElementById('kpi-opus-note');
+      const kpiPolarity = document.getElementById('kpi-polarity');
+      const kpiPolarityNote = document.getElementById('kpi-polarity-note');
+      const kpiCymatics = document.getElementById('kpi-cymatics');
+      const kpiCymaticsNote = document.getElementById('kpi-cymatics-note');
+
+      if (kpiSync) kpiSync.textContent = `${metrics.totalSync}%`;
+      if (kpiSyncNote) {
+        kpiSyncNote.textContent = mode === 'hexagram'
+          ? `${metrics.dev}° akse-forskydning`
+          : `${metrics.dev}° fra ideal symmetri`;
+      }
+      if (kpiOpus) kpiOpus.textContent = `${opus.numeral}. ${opus.name}`;
+      if (kpiOpusNote) kpiOpusNote.textContent = `${opus.danish} · ${state.opusMode === 'auto' ? 'Auto' : 'Låst'}`;
+      if (kpiPolarity) {
+        if (mode === 'triangle_up') kpiPolarity.textContent = 'Kun Δ Op';
+        else if (mode === 'triangle_down') kpiPolarity.textContent = 'Kun ∇ Ned';
+        else if (mode === 'pentagram') kpiPolarity.textContent = state.pentagramOrientation === 'metatron' ? 'Metatron' : 'Lucifer';
+        else if (state.elementRotation === 'custom') kpiPolarity.textContent = 'Fri Opstilling';
+        else kpiPolarity.textContent = state.elementRotation === 'standard' ? 'Opstigning' : 'Inkarnation';
+      }
+      if (kpiPolarityNote) {
+        if (mode === 'triangle_up') kpiPolarityNote.textContent = upNames;
+        else if (mode === 'triangle_down') kpiPolarityNote.textContent = dnNames;
+        else kpiPolarityNote.textContent = `Δ: ${upNames}`;
+      }
+      if (kpiCymatics) kpiCymatics.textContent = `${state.cymaticsFreq.toFixed(1)} Hz`;
+      if (kpiCymaticsNote) {
+        kpiCymaticsNote.textContent = metrics.freqDev < 0.6
+          ? `386 Hz grundtone i harmoni`
+          : `${(state.cymaticsFreq - 386).toFixed(1)} Hz afvigelse fra 386`;
+      }
+
+      // Trinity / Pentagram Analysis
+      const triContainer = document.getElementById('trinity-container');
+      const cardTriUp = document.getElementById('card-tri-up');
+      const cardTriDown = document.getElementById('card-tri-down');
+      const axesWrap = document.getElementById('axes-table-wrap');
+      const pentBox = document.getElementById('pentagram-analysis-box');
+
+      const isTriMode = mode === 'hexagram' || mode === 'triangle_up' || mode === 'triangle_down';
+
+      if (isTriMode) {
+        if (triContainer) triContainer.classList.remove('is-hidden');
+        if (cardTriUp) cardTriUp.classList.toggle('is-hidden', mode === 'triangle_down');
+        if (cardTriDown) cardTriDown.classList.toggle('is-hidden', mode === 'triangle_up');
+        if (axesWrap) axesWrap.classList.toggle('is-hidden', mode !== 'hexagram');
+        if (pentBox) pentBox.classList.add('is-hidden');
+
+        // Upward triangle live pairs: (0,1), (0,2), (1,2)
+        const [u0, u1, u2] = triElems.up;
+        const triUpLabel = document.getElementById('tri-up-label');
+        const triUpElems = document.getElementById('tri-up-elements');
+        const triUpSynth = document.getElementById('tri-up-synthesis');
+        const triUpPairs = document.getElementById('tri-up-pairs');
+
+        if (triUpLabel) triUpLabel.textContent = `Opadvendt Trekant (Δ ${state.upAngle}°) · Aktiv`;
+        if (triUpElems) triUpElems.textContent = upNames;
+        if (triUpSynth) {
+          const placedUp = triElems.up.filter(Boolean).length;
+          triUpSynth.textContent = placedUp === 3
+            ? `De tre aktive hjørner (${upNames}) danner en samlet opadstigende treenighed. Klik på et par herunder for at høre deres frekvenser spille ind i hinanden.`
+            : `${placedUp} af 3 pladser udfyldt i Δ. Vælg flere elementer fra paletten for at fuldende den opadvendte trekant.`;
+        }
+        if (triUpPairs) {
+          triUpPairs.innerHTML = [
+            renderPairItemHtml(u0, u1, 'up-0', 'up-1'),
+            renderPairItemHtml(u0, u2, 'up-0', 'up-2'),
+            renderPairItemHtml(u1, u2, 'up-1', 'up-2')
+          ].join('');
+        }
+
+        // Downward triangle live pairs: (0,1), (0,2), (1,2)
+        const [d0, d1, d2] = triElems.down;
+        const triDownLabel = document.getElementById('tri-down-label');
+        const triDownElems = document.getElementById('tri-down-elements');
+        const triDownSynth = document.getElementById('tri-down-synthesis');
+        const triDownPairs = document.getElementById('tri-down-pairs');
+
+        if (triDownLabel) triDownLabel.textContent = `Nedadvendt Trekant (∇ ${state.downAngle}°) · Receptiv`;
+        if (triDownElems) triDownElems.textContent = dnNames;
+        if (triDownSynth) {
+          const placedDn = triElems.down.filter(Boolean).length;
+          triDownSynth.textContent = placedDn === 3
+            ? `De tre nedadvendte hjørner (${dnNames}) samler og manifesterer klangen. Klik på et par herunder for at høre deres indbyrdes frekvenssamspil.`
+            : `${placedDn} af 3 pladser udfyldt i ∇. Vælg flere elementer fra paletten for at fuldende den nedadvendte trekant.`;
+        }
+        if (triDownPairs) {
+          triDownPairs.innerHTML = [
+            renderPairItemHtml(d0, d1, 'down-0', 'down-1'),
+            renderPairItemHtml(d0, d2, 'down-0', 'down-2'),
+            renderPairItemHtml(d1, d2, 'down-1', 'down-2')
+          ].join('');
+        }
+
+        // Dynamic complementary axes table (Hexagram mode only)
+        if (mode === 'hexagram') {
+          const axesTbody = document.getElementById('axes-tbody');
+          if (axesTbody) {
+            const axisSpecs = [
+              { idx: 2, labelA: 'Δ Venstre', labelB: '∇ Højre', elA: u2, elB: d2, dev: metrics.axisDevs[0] },
+              { idx: 1, labelA: 'Δ Højre',   labelB: '∇ Venstre', elA: u1, elB: d1, dev: metrics.axisDevs[1] },
+              { idx: 0, labelA: 'Δ Top',     labelB: '∇ Bund',    elA: u0, elB: d0, dev: metrics.axisDevs[2] }
+            ];
+
+            axesTbody.innerHTML = axisSpecs.map(spec => {
+              const a = spec.elA && ELEMENTS[spec.elA] ? ELEMENTS[spec.elA] : null;
+              const b = spec.elB && ELEMENTS[spec.elB] ? ELEMENTS[spec.elB] : null;
+              const statusColor = spec.dev <= 15 ? `var(--positive)` : `var(--warning)`;
+              if (!a || !b) {
+                return `
+                  <tr>
+                    <td><strong>${spec.labelA} ↔ ${spec.labelB}</strong></td>
+                    <td class="mono-cell" style="color: ${statusColor};">${Math.round(spec.dev)}° afvig</td>
+                    <td><em>Placér elementer i begge ender af aksen for at beregne vekselvirkning og frekvensforhold.</em></td>
+                  </tr>
+                `;
+              }
+              const ac = computeAcousticPair(a.id, b.id);
+              const dynText = getPairInteraction(a.id, b.id);
+              const phaseNote = spec.dev <= 15 ? `Akse-låst (${Math.round(spec.dev)}°)` : `Faseforskudt (${Math.round(spec.dev)}°)`;
+              return `
+                <tr class="axis-row-playable" onclick="playPairIntoEachOther('${a.id}', '${b.id}', 'up-${spec.idx}', 'down-${spec.idx}')" title="Klik for at spille aksens to elementer ind i hinanden">
+                  <td><strong>${a.name} ↔ ${b.name}</strong><br><span class="pair-math" style="margin-left:0;" data-no-translate="true">${ac.label} · Δf ${ac.diffHz.toFixed(1)} Hz ▶</span></td>
+                  <td class="mono-cell" style="color: ${statusColor};">${phaseNote}</td>
+                  <td>${dynText}</td>
+                </tr>
+              `;
+            }).join('');
+          }
+        }
+      } else {
+        if (triContainer) triContainer.classList.add('is-hidden');
+        if (axesWrap) axesWrap.classList.add('is-hidden');
+        if (pentBox) pentBox.classList.remove('is-hidden');
+
+        const pTitle = document.getElementById('pent-analysis-title');
+        const pBody = document.getElementById('pent-analysis-body');
+        const pList = document.getElementById('pent-analysis-list');
+
+        const pentNames = state.pentSlots.map(id => id && ELEMENTS[id] ? ELEMENTS[id].shortName : 'Tom').join(' · ');
+        if (pTitle) {
+          pTitle.textContent = state.pentagramOrientation === 'metatron'
+            ? `Opadvendt Pentagram — Metatron (${pentNames})`
+            : `Nedadvendt Pentagram — Lucifer (${pentNames})`;
+        }
+        if (pBody) {
+          pBody.textContent = `Pentagrammets fem spidser samspiller langs stjernens indre linjer (0→2→4→1→3→0). Klik på en stjernelinje herunder for at høre elementernes frekvenser spille ind i hinanden.`;
+        }
+        if (pList) {
+          const starEdges = [[0, 2], [2, 4], [4, 1], [1, 3], [3, 0]];
+          pList.innerHTML = starEdges
+            .map(([i, j]) => renderPairItemHtml(state.pentSlots[i], state.pentSlots[j], `pent-${i}`, `pent-${j}`))
+            .join('');
+        }
+      }
+
+      // Element Inspector & Chip Subtitles
+      updateElementInspector();
+
+      // Opus Magnum & Pillars
+      updateOpusAndPillars(metrics);
+    }
+
+    function updateElementInspector() {
+      ELEMENT_IDS.forEach(k => {
+        const subEl = document.getElementById(`sub-${k}`);
+        const place = getElementPlacementSummary(k);
+        if (subEl) subEl.textContent = `${place} · ${ELEMENTS[k].hz.toFixed(0)} Hz`;
+        const chipEl = document.getElementById(`chip-${k}`);
+        if (chipEl) chipEl.classList.toggle('is-selected', state.selectedElement === k);
+      });
+
+      const el = ELEMENTS[state.selectedElement] || ELEMENTS.jord;
+      const roleTag = document.getElementById('insp-role-tag');
+      const polBadge = document.getElementById('insp-polarity-badge');
+      const title = document.getElementById('insp-title');
+      const desc = document.getElementById('insp-desc');
+      const interaction = document.getElementById('insp-interaction');
+
+      if (roleTag) roleTag.textContent = `${el.name.toUpperCase()} · ${el.note} (${el.hz.toFixed(2)} HZ) · ${el.triaPrima.toUpperCase()}`;
+      if (polBadge) polBadge.textContent = `PLACERING: ${getElementPlacementSummary(el.id).toUpperCase()}`;
+      if (title) title.textContent = `${el.name} — Ærketypisk Essens`;
+      if (desc) desc.textContent = el.essence;
+      if (interaction) interaction.textContent = `Forankringsprincip: ${el.grounding}`;
+    }
+
+    function updateOpusAndPillars(metrics) {
+      const opus = OPUS_PHASES[metrics.activeOpus];
+      const detailLabel = document.getElementById('opus-detail-label');
+      const detailTitle = document.getElementById('opus-detail-title');
+      const detailDesc = document.getElementById('opus-detail-desc');
+      const lawTag = document.getElementById('temple-law-tag');
+
+      if (detailLabel) detailLabel.textContent = `${opus.numeral}. ${opus.name.toUpperCase()} · ${opus.danish.toUpperCase()}`;
+      if (detailTitle) detailTitle.textContent = `${opus.name} — ${opus.subtitle}`;
+      if (detailDesc) detailDesc.textContent = opus.desc;
+      if (lawTag) lawTag.textContent = opus.law;
+
+      const autoBtn = document.getElementById('btn-opus-auto');
+      if (autoBtn) autoBtn.classList.toggle('is-active', state.opusMode === 'auto');
+      ['nigredo', 'albedo', 'citrinitas', 'rubedo'].forEach(p => {
+        const b = document.getElementById(`opus-btn-${p}`);
+        if (b) b.classList.toggle('is-active', metrics.activeOpus === p);
+      });
+
+      const pLeft = document.getElementById('pillar-left');
+      const pCenter = document.getElementById('pillar-center');
+      const pRight = document.getElementById('pillar-right');
+      if (pLeft && pCenter && pRight) {
+        pLeft.classList.remove('is-highlighted');
+        pCenter.classList.remove('is-highlighted');
+        pRight.classList.remove('is-highlighted');
+
+        if ((state.geometryMode === 'pentagram' && state.pentagramOrientation === 'metatron') || state.geometryMode === 'triangle_up') {
+          pRight.classList.add('is-highlighted');
+        } else if ((state.geometryMode === 'pentagram' && state.pentagramOrientation === 'lucifer') || state.geometryMode === 'triangle_down') {
+          pLeft.classList.add('is-highlighted');
+        } else if (metrics.totalSync < 50) {
+          pLeft.classList.add('is-highlighted');
+        } else {
+          pCenter.classList.add('is-highlighted');
+        }
+      }
+    }
+
+    // =========================================================================
+    // SYNC UI CONTROLS TO STATE
+    // =========================================================================
+
+    function syncControlsUI() {
+      const mode = state.geometryMode;
+      const isHex = mode === 'hexagram';
+      const isTriUp = mode === 'triangle_up';
+      const isTriDown = mode === 'triangle_down';
+      const isPent = mode === 'pentagram';
+
+      const btnHex = document.getElementById('btn-geo-hex');
+      const btnTriUp = document.getElementById('btn-geo-tri-up');
+      const btnTriDown = document.getElementById('btn-geo-tri-down');
+      const btnPent = document.getElementById('btn-geo-pent');
+      const pentRow = document.getElementById('pentagram-orient-row');
+      const upBlock = document.getElementById('up-angle-block');
+      const downBlock = document.getElementById('down-angle-block');
+      const snapBtn = document.getElementById('btn-snap-symmetry');
+      const upLabel = document.getElementById('label-up-angle');
+
+      if (btnHex) btnHex.classList.toggle('is-active', isHex);
+      if (btnTriUp) btnTriUp.classList.toggle('is-active', isTriUp);
+      if (btnTriDown) btnTriDown.classList.toggle('is-active', isTriDown);
+      if (btnPent) btnPent.classList.toggle('is-active', isPent);
+      if (pentRow) pentRow.classList.toggle('is-hidden', !isPent);
+      if (upBlock) upBlock.classList.toggle('is-hidden', isTriDown);
+      if (downBlock) downBlock.classList.toggle('is-hidden', isTriUp || isPent);
+      if (snapBtn) snapBtn.classList.toggle('is-hidden', !isHex);
+
+      if (upLabel) {
+        upLabel.textContent = isPent
+          ? `Pentagram-Rotation (Mikrokosmos)`
+          : `Opadvendt Trekant (Δ Transcendens)`;
+      }
+
+      const btnMet = document.getElementById('btn-pent-metatron');
+      const btnLuc = document.getElementById('btn-pent-lucifer');
+      if (btnMet) btnMet.classList.toggle('is-active', state.pentagramOrientation === 'metatron');
+      if (btnLuc) btnLuc.classList.toggle('is-active', state.pentagramOrientation === 'lucifer');
+
+      const btnStd = document.getElementById('btn-rot-standard');
+      const btnInc = document.getElementById('btn-rot-incarnated');
+      const rotNote = document.getElementById('rot-status-note');
+      if (btnStd) btnStd.classList.toggle('is-active', state.elementRotation === 'standard');
+      if (btnInc) btnInc.classList.toggle('is-active', state.elementRotation === 'incarnated');
+      if (rotNote) {
+        if (state.elementRotation === 'custom') {
+          rotNote.textContent = `FRI SAMMENSÆTNING: ELEMENTER PLACERET PÅ KRYDS OG TVÆRS`;
+        } else {
+          rotNote.textContent = state.elementRotation === 'standard'
+            ? `OPSTIGNING: GRØN (ÆTER) HÆVER · GUL (STEMNING) FORANKRER`
+            : `INKARNATION: GUL (STEMNING) LØFTER · GRØN (ÆTER) GIVER KROP`;
+        }
+      }
+
+      const sUp = document.getElementById('slider-up-angle');
+      const nUp = document.getElementById('num-up-angle');
+      const activeUp = isPent ? state.pentAngle : state.upAngle;
+      if (sUp) sUp.value = activeUp;
+      if (nUp) nUp.value = activeUp;
+
+      const sDown = document.getElementById('slider-down-angle');
+      const nDown = document.getElementById('num-down-angle');
+      if (sDown) sDown.value = state.downAngle;
+      if (nDown) nDown.value = state.downAngle;
+
+      const sFreq = document.getElementById('slider-freq');
+      const nFreq = document.getElementById('num-freq');
+      if (sFreq) sFreq.value = state.cymaticsFreq;
+      if (nFreq) nFreq.value = state.cymaticsFreq;
+
+      const dragBadge = document.getElementById('drag-target-badge');
+      if (dragBadge) {
+        if (isPent) dragBadge.textContent = `CIRKELTRÆK: PENTAGRAM`;
+        else if (isTriUp) dragBadge.textContent = `CIRKELTRÆK: Δ OP`;
+        else if (isTriDown) dragBadge.textContent = `CIRKELTRÆK: ∇ NED`;
+        else dragBadge.textContent = state.dragTarget === 'up' ? `CIRKELTRÆK: Δ OP` : `CIRKELTRÆK: ∇ NED`;
+      }
+
+      const btnCym = document.getElementById('btn-toggle-cymatics');
+      if (btnCym) btnCym.classList.toggle('is-active', state.showCymatics);
+
+      const presetIds = {
+        balanced: 'preset-balanced',
+        incarnated: 'preset-incarnated',
+        tri_up: 'preset-tri-up',
+        tri_down: 'preset-tri-down',
+        metatron: 'preset-metatron',
+        lucifer: 'preset-lucifer',
+        solve: 'preset-solve'
+      };
+      Object.keys(presetIds).forEach(p => {
+        const pb = document.getElementById(presetIds[p]);
+        if (pb) pb.classList.toggle('is-active', activePreset === p);
+      });
+    }
+
+    let lastFocusedSlotKey = null;
+
+    function renderCatalystContribution() {
+      const titleEl = document.getElementById('cat-contrib-title');
+      const phaseEl = document.getElementById('cat-contrib-phase');
+      const sumEl = document.getElementById('cat-contrib-summary');
+      const listEl = document.getElementById('cat-contrib-list');
+      if (!titleEl || !phaseEl || !sumEl || !listEl) return;
+
+      const refs = getActiveSlotRefs().filter(r => r.elId && ELEMENTS[r.elId]);
+      const entries = refs.map(r => {
+        const el = ELEMENTS[r.elId];
+        const angId = state.slotAngels && state.slotAngels[r.key];
+        const ang = angId && ANGELS[angId] ? ANGELS[angId] : null;
+        return {
+          key: r.key,
+          group: r.group,
+          idx: r.idx,
+          elementId: r.elId,
+          short: el.short,
+          name: el.name,
+          hz: el.hz,
+          noteShort: el.note,
+          rim: el.rim,
+          color: el.color,
+          tri: r.group === 'up' ? 'up' : (r.group === 'down' ? 'down' : 'pent'),
+          label: r.label + (ang ? ` · ${ang.short}` : '')
+        };
+      });
+
+      let target = entries.find(e => lastFocusedSlotKey && e.key === lastFocusedSlotKey)
+        || entries.find(e => state.selectedElement && e.elementId === state.selectedElement)
+        || entries[0]
+        || null;
+
+      const report = window.CodexCore.computeElementContribution(target, entries);
+      titleEl.textContent = report.target
+        ? `BIDRAG PÅ ${report.target.short.toUpperCase()} (${report.target.noteShort} · ${report.target.hz.toFixed(0)} HZ) · FÆLLES VIRKSOMHED`
+        : 'EFFEKT & BIDRAG PÅ VALGT ELEMENT · FÆLLES VIRKSOMHED';
+      phaseEl.textContent = `${report.fieldPhase} · ${report.collectiveResonancePct}% KOHERENS`;
+      sumEl.textContent = report.collectiveSummary;
+
+      if (!report.contributors.length) {
+        listEl.innerHTML = `<div class="prose-note" style="font-size:0.76rem; margin:0;">Placér mindst to elementer i geometrien for at se og høre, hvordan hvert aktivt element bidrager ind i det valgte.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = report.contributors.map(c => `
+        <div style="background:var(--surface-container-low);border:1px solid var(--outline-variant);border-radius:4px;padding:0.42rem 0.58rem;cursor:pointer;" onclick="playElementTone('${report.target.elementId}',1.7,0.55); setTimeout(() => playElementTone('${c.other.elementId}',1.7,0.55), 85);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.35rem;font-size:0.77rem;">
+            <span><strong>${c.other.short}</strong> (<span data-no-translate="true">${c.other.noteShort} ${c.other.hz.toFixed(0)} Hz</span>) &rarr; <strong>${report.target.short}</strong></span>
+            <span class="coord-label" data-no-translate="true">${c.interferenceType} · ${c.ratioLabel} · Δf ${c.diffHz} Hz ▶</span>
+          </div>
+          <div class="prose-note" style="font-size:0.74rem; margin:0.16rem 0 0;">${c.other.short} ${c.acousticRole}. ${c.interactionText}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      const metrics = computeMetrics();
+      syncControlsUI();
+      renderPaletteAndSlots();
+      renderGeometrySVG(metrics);
+      renderCatalystContribution();
+      renderCymaticsCanvas(metrics);
+      updateAnalysisPanels(metrics);
+      updateAudioHarmonics(metrics);
+    }
+
+    // =========================================================================
+    // STATE PERSISTENCE (notebookAppApi)
+    // =========================================================================
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            geometryMode: state.geometryMode,
+            pentagramOrientation: state.pentagramOrientation,
+            elementRotation: state.elementRotation,
+            upSlots: state.upSlots,
+            downSlots: state.downSlots,
+            pentSlots: state.pentSlots,
+            linkedAngelId: state.linkedAngelId,
+            slotAngels: state.slotAngels,
+            allowDuplicates: state.allowDuplicates,
+            upAngle: state.upAngle,
+            downAngle: state.downAngle,
+            pentAngle: state.pentAngle,
+            opusMode: state.opusMode,
+            cymaticsFreq: state.cymaticsFreq,
+            showCymatics: state.showCymatics,
+            selectedElement: state.selectedElement,
+            dragTarget: state.dragTarget,
+            savedConfigs: state.savedConfigs
+          });
+        } catch (err) {
+          // Non-fatal in preview environments
+        }
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE HANDLERS (Hoisted function declarations for onclick/oninput)
+    // =========================================================================
+
+    function armElementForPlacement(elId) {
+      if (!ELEMENTS[elId]) return;
+      state.selectedElement = elId;
+      state.armedAngelId = null;
+      state.armedElement = state.armedElement === elId ? null : elId;
+      playElementTone(elId, 0.9, 0.52);
+      renderAll();
+    }
+
+    function armAngelForPlacement(angelId) {
+      if (!ANGELS[angelId]) return;
+      const ang = ANGELS[angelId];
+      if (state.armedAngelId === angelId) {
+        state.armedAngelId = null;
+        state.armedElement = null;
+      } else {
+        state.linkedAngelId = angelId;
+        state.armedAngelId = angelId;
+        state.armedElement = ang.element;
+        state.selectedElement = ang.element;
+        playElementTone(ang.element, 0.95, 0.55);
+      }
+      renderAll();
+    }
+
+    function attachAngelToGeometry(angelId, autoPlay = true) {
+      const ang = ANGELS[angelId];
+      if (!ang) return;
+      ensureSlotArrays();
+      if (!state.slotAngels || typeof state.slotAngels !== 'object') state.slotAngels = {};
+
+      const activeRefs = getActiveSlotRefs();
+      // Find target slot: 1) already holding this angel, 2) holding angel's element, 3) preferred slot if active, 4) first empty or first active
+      let target = activeRefs.find(r => state.slotAngels[r.key] === angelId)
+        || activeRefs.find(r => r.elId === ang.element && !state.slotAngels[r.key])
+        || activeRefs.find(r => r.elId === ang.element)
+        || activeRefs.find(r => r.group === ang.preferredGroup && r.idx === ang.preferredIdx)
+        || activeRefs.find(r => !r.elId)
+        || activeRefs[0];
+
+      if (!target) return;
+
+      // Remove angel from any previous slot so each angel anchors cleanly
+      Object.keys(state.slotAngels).forEach(k => {
+        if (state.slotAngels[k] === angelId) delete state.slotAngels[k];
+      });
+
+      const targetArr = target.group === 'up' ? state.upSlots : (target.group === 'down' ? state.downSlots : state.pentSlots);
+      const prevInTarget = targetArr[target.idx];
+
+      if (prevInTarget !== ang.element) {
+        if (!state.allowDuplicates) {
+          const existing = activeRefs.find(r => r.elId === ang.element && r.key !== target.key);
+          if (existing) {
+            const exArr = existing.group === 'up' ? state.upSlots : (existing.group === 'down' ? state.downSlots : state.pentSlots);
+            exArr[existing.idx] = prevInTarget || null;
+          }
+        }
+        targetArr[target.idx] = ang.element;
+        state.elementRotation = 'custom';
+      }
+
+      state.slotAngels[target.key] = angelId;
+      state.linkedAngelId = angelId;
+      state.selectedElement = ang.element;
+      state.armedAngelId = null;
+      state.armedElement = null;
+      activePreset = '';
+
+      renderAll();
+      if (autoPlay) {
+        playSlotIntoNeighbors(target.group, target.idx);
+      }
+      persistState();
+    }
+
+    function playLinkedAngelResonance(angelId) {
+      const ang = ANGELS[angelId];
+      if (!ang) return;
+      const boundKey = getAngelBoundSlotKey(angelId);
+      if (boundKey) {
+        const parts = boundKey.split('-');
+        playSlotIntoNeighbors(parts[0], Number(parts[1]));
+      } else {
+        playElementTone(ang.element, 1.8, 0.65);
+      }
+    }
+
+    function detachAngel(angelId) {
+      if (state.slotAngels) {
+        Object.keys(state.slotAngels).forEach(k => {
+          if (state.slotAngels[k] === angelId) delete state.slotAngels[k];
+        });
+      }
+      if (state.linkedAngelId === angelId) state.linkedAngelId = null;
+      if (state.armedAngelId === angelId) {
+        state.armedAngelId = null;
+        state.armedElement = null;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function clearAllBoundAngels() {
+      state.slotAngels = {};
+      state.linkedAngelId = null;
+      state.armedAngelId = null;
+      renderAll();
+      persistState();
+    }
+
+    function handleSlotClick(group, idx) {
+      ensureSlotArrays();
+      if (!state.slotAngels || typeof state.slotAngels !== 'object') state.slotAngels = {};
+      const targetArr = group === 'up' ? state.upSlots : (group === 'down' ? state.downSlots : state.pentSlots);
+      if (!targetArr || idx < 0 || idx >= targetArr.length) return;
+      const slotKey = `${group}-${idx}`;
+
+      if (state.armedElement && ELEMENTS[state.armedElement]) {
+        const chosen = state.armedElement;
+        const prevInTarget = targetArr[idx];
+
+        if (!state.allowDuplicates) {
+          // Swap if already present in an active slot
+          const activeRefs = getActiveSlotRefs();
+          const existing = activeRefs.find(r => r.elId === chosen && !(r.group === group && r.idx === idx));
+          if (existing) {
+            const exArr = existing.group === 'up' ? state.upSlots : (existing.group === 'down' ? state.downSlots : state.pentSlots);
+            exArr[existing.idx] = prevInTarget || null;
+          }
+        }
+
+        targetArr[idx] = chosen;
+        if (state.armedAngelId && ANGELS[state.armedAngelId]) {
+          const angId = state.armedAngelId;
+          Object.keys(state.slotAngels).forEach(k => {
+            if (state.slotAngels[k] === angId) delete state.slotAngels[k];
+          });
+          state.slotAngels[slotKey] = angId;
+          state.linkedAngelId = angId;
+          state.armedAngelId = null;
+        }
+
+        state.selectedElement = chosen;
+        lastFocusedSlotKey = slotKey;
+        state.armedElement = null;
+        state.elementRotation = 'custom';
+        activePreset = '';
+        renderAll();
+        playSlotIntoNeighbors(group, idx);
+        persistState();
+      } else {
+        const existingEl = targetArr[idx];
+        const existingAngel = state.slotAngels[slotKey];
+        if (existingAngel && ANGELS[existingAngel]) {
+          state.linkedAngelId = existingAngel;
+        }
+        if (existingEl && ELEMENTS[existingEl]) {
+          state.selectedElement = existingEl;
+          lastFocusedSlotKey = slotKey;
+          renderAll();
+          playSlotIntoNeighbors(group, idx);
+          persistState();
+        } else {
+          // Empty slot clicked with nothing armed -> highlight banner
+          const banner = document.getElementById('placement-banner');
+          if (banner) {
+            banner.classList.add('is-armed');
+            banner.textContent = `Vælg først et element i paletten herunder, og klik derefter på denne tomme plads for at sætte det ind.`;
+          }
+        }
+      }
+    }
+
+    function handleSlotKey(ev, group, idx) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        handleSlotClick(group, idx);
+      }
+    }
+
+    function clearCurrentSlots() {
+      ensureSlotArrays();
+      activePreset = '';
+      state.elementRotation = 'custom';
+      if (state.geometryMode === 'hexagram') {
+        state.upSlots = [null, null, null];
+        state.downSlots = [null, null, null];
+      } else if (state.geometryMode === 'triangle_up') {
+        state.upSlots = [null, null, null];
+      } else if (state.geometryMode === 'triangle_down') {
+        state.downSlots = [null, null, null];
+      } else {
+        state.pentSlots = [null, null, null, null, null];
+      }
+      state.armedElement = state.armedElement || 'ild';
+      renderAll();
+      persistState();
+    }
+
+    function fillDefaultSlots() {
+      activePreset = '';
+      state.armedElement = null;
+      if (state.geometryMode === 'pentagram') {
+        state.pentSlots = state.pentagramOrientation === 'lucifer'
+          ? ['jord', 'vand', 'luft', 'aeter', 'ild']
+          : ['aeter', 'luft', 'ild', 'jord', 'vand'];
+      } else {
+        state.elementRotation = 'standard';
+        state.upSlots = ['aeter', 'luft', 'ild'];
+        state.downSlots = ['stemning', 'jord', 'vand'];
+      }
+      renderAll();
+      playActiveGeometryResonance();
+      persistState();
+    }
+
+    function toggleDuplicateMode() {
+      state.allowDuplicates = !state.allowDuplicates;
+      renderAll();
+      persistState();
+    }
+
+    function swapAeterStemning() {
+      ensureSlotArrays();
+      activePreset = '';
+      const refs = getActiveSlotRefs();
+      const aRef = refs.find(r => r.elId === 'aeter');
+      const sRef = refs.find(r => r.elId === 'stemning');
+      if (aRef && sRef) {
+        const aArr = aRef.group === 'up' ? state.upSlots : (aRef.group === 'down' ? state.downSlots : state.pentSlots);
+        const sArr = sRef.group === 'up' ? state.upSlots : (sRef.group === 'down' ? state.downSlots : state.pentSlots);
+        aArr[aRef.idx] = 'stemning';
+        sArr[sRef.idx] = 'aeter';
+      } else if (state.geometryMode === 'hexagram') {
+        const tmp = state.upSlots[0];
+        state.upSlots[0] = state.downSlots[0];
+        state.downSlots[0] = tmp;
+      }
+      state.elementRotation = (state.upSlots[0] === 'aeter' && state.downSlots[0] === 'stemning')
+        ? 'standard'
+        : (state.upSlots[0] === 'stemning' && state.downSlots[0] === 'aeter')
+          ? 'incarnated'
+          : 'custom';
+      renderAll();
+      playActiveGeometryResonance();
+      persistState();
+    }
+
+    function shuffleElements() {
+      ensureSlotArrays();
+      activePreset = '';
+      const pool = ELEMENT_IDS.slice();
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = pool[i];
+        pool[i] = pool[j];
+        pool[j] = tmp;
+      }
+      if (state.geometryMode === 'hexagram') {
+        state.upSlots = pool.slice(0, 3);
+        state.downSlots = pool.slice(3, 6);
+      } else if (state.geometryMode === 'triangle_up') {
+        state.upSlots = pool.slice(0, 3);
+      } else if (state.geometryMode === 'triangle_down') {
+        state.downSlots = pool.slice(0, 3);
+      } else {
+        state.pentSlots = pool.slice(0, 5);
+      }
+      state.elementRotation = 'custom';
+      state.armedElement = null;
+      renderAll();
+      playActiveGeometryResonance();
+      persistState();
+    }
+
+    function setGeometryMode(mode) {
+      activePreset = '';
+      const allowed = ['hexagram', 'triangle_up', 'triangle_down', 'pentagram'];
+      state.geometryMode = allowed.includes(mode) ? mode : 'hexagram';
+      if (state.geometryMode === 'triangle_up') state.dragTarget = 'up';
+      if (state.geometryMode === 'triangle_down') state.dragTarget = 'down';
+      renderAll();
+      persistState();
+    }
+
+    function setPentagramOrientation(orient) {
+      activePreset = '';
+      state.pentagramOrientation = orient === 'lucifer' ? 'lucifer' : 'metatron';
+      state.pentAngle = state.pentagramOrientation === 'lucifer' ? 180 : 0;
+      state.pentSlots = state.pentagramOrientation === 'lucifer'
+        ? ['jord', 'vand', 'luft', 'aeter', 'ild']
+        : ['aeter', 'luft', 'ild', 'jord', 'vand'];
+      renderAll();
+      persistState();
+    }
+
+    function setElementRotation(rot) {
+      activePreset = '';
+      state.elementRotation = rot === 'incarnated' ? 'incarnated' : 'standard';
+      if (state.elementRotation === 'standard') {
+        state.upSlots = ['aeter', 'luft', 'ild'];
+        state.downSlots = ['stemning', 'jord', 'vand'];
+      } else {
+        state.upSlots = ['stemning', 'luft', 'ild'];
+        state.downSlots = ['aeter', 'jord', 'vand'];
+      }
+      renderAll();
+      playActiveGeometryResonance();
+      persistState();
+    }
+
+    function syncUpFromSlider(val) {
+      activePreset = '';
+      const angle = normAngle(val);
+      if (state.geometryMode === 'pentagram') {
+        state.pentAngle = angle;
+      } else {
+        state.upAngle = angle;
+      }
+      const numEl = document.getElementById('num-up-angle');
+      if (numEl) numEl.value = angle;
+      renderAll();
+      persistState();
+    }
+
+    function syncUpFromNumber(val) {
+      activePreset = '';
+      const angle = normAngle(val || 0);
+      if (state.geometryMode === 'pentagram') {
+        state.pentAngle = angle;
+      } else {
+        state.upAngle = angle;
+      }
+      const sliderEl = document.getElementById('slider-up-angle');
+      if (sliderEl) sliderEl.value = angle;
+      renderAll();
+      persistState();
+    }
+
+    function syncDownFromSlider(val) {
+      activePreset = '';
+      const angle = normAngle(val);
+      state.downAngle = angle;
+      const numEl = document.getElementById('num-down-angle');
+      if (numEl) numEl.value = angle;
+      renderAll();
+      persistState();
+    }
+
+    function syncDownFromNumber(val) {
+      activePreset = '';
+      const angle = normAngle(val || 0);
+      state.downAngle = angle;
+      const sliderEl = document.getElementById('slider-down-angle');
+      if (sliderEl) sliderEl.value = angle;
+      renderAll();
+      persistState();
+    }
+
+    function stepUpAngle(delta) {
+      activePreset = '';
+      if (state.geometryMode === 'pentagram') {
+        state.pentAngle = normAngle(state.pentAngle + delta);
+      } else {
+        state.upAngle = normAngle(state.upAngle + delta);
+      }
+      renderAll();
+      persistState();
+    }
+
+    function stepDownAngle(delta) {
+      activePreset = '';
+      state.downAngle = normAngle(state.downAngle + delta);
+      renderAll();
+      persistState();
+    }
+
+    function snapSymmetry() {
+      activePreset = '';
+      state.downAngle = state.upAngle;
+      renderAll();
+      persistState();
+    }
+
+    function setDragTarget(target) {
+      state.dragTarget = target === 'down' ? 'down' : 'up';
+      syncControlsUI();
+      persistState();
+    }
+
+    function setOpusMode(mode) {
+      activePreset = '';
+      state.opusMode = mode;
+      renderAll();
+      persistState();
+    }
+
+    function syncFreqFromSlider(val) {
+      activePreset = '';
+      const f = Math.min(402, Math.max(370, parseFloat(val) || 386));
+      state.cymaticsFreq = f;
+      const numEl = document.getElementById('num-freq');
+      if (numEl) numEl.value = f;
+      renderAll();
+      persistState();
+    }
+
+    function syncFreqFromNumber(val) {
+      activePreset = '';
+      const f = Math.min(402, Math.max(370, parseFloat(val) || 386));
+      state.cymaticsFreq = f;
+      const sliderEl = document.getElementById('slider-freq');
+      if (sliderEl) sliderEl.value = f;
+      renderAll();
+      persistState();
+    }
+
+    function resetCymaticsFreq() {
+      state.cymaticsFreq = 386;
+      renderAll();
+      persistState();
+    }
+
+    function toggleCymaticsLayer() {
+      state.showCymatics = !state.showCymatics;
+      renderAll();
+      persistState();
+    }
+
+    function selectElement(elId) {
+      if (!ELEMENTS[elId]) return;
+      state.selectedElement = elId;
+      playElementTone(elId, 1.1, 0.55);
+      renderAll();
+      persistState();
+    }
+
+    function applyPreset(presetId) {
+      activePreset = presetId;
+      state.armedElement = null;
+      if (presetId === 'balanced') {
+        state.geometryMode = 'hexagram';
+        state.elementRotation = 'standard';
+        state.upSlots = ['aeter', 'luft', 'ild'];
+        state.downSlots = ['stemning', 'jord', 'vand'];
+        state.upAngle = 0;
+        state.downAngle = 0;
+        state.opusMode = 'auto';
+        state.cymaticsFreq = 386;
+        state.selectedElement = 'jord';
+      } else if (presetId === 'incarnated') {
+        state.geometryMode = 'hexagram';
+        state.elementRotation = 'incarnated';
+        state.upSlots = ['stemning', 'luft', 'ild'];
+        state.downSlots = ['aeter', 'jord', 'vand'];
+        state.upAngle = 0;
+        state.downAngle = 0;
+        state.opusMode = 'auto';
+        state.cymaticsFreq = 386;
+        state.selectedElement = 'aeter';
+      } else if (presetId === 'tri_up') {
+        state.geometryMode = 'triangle_up';
+        state.upSlots = ['aeter', 'luft', 'ild'];
+        state.upAngle = 0;
+        state.dragTarget = 'up';
+        state.opusMode = 'auto';
+        state.cymaticsFreq = 386;
+        state.selectedElement = 'ild';
+      } else if (presetId === 'tri_down') {
+        state.geometryMode = 'triangle_down';
+        state.downSlots = ['stemning', 'jord', 'vand'];
+        state.downAngle = 0;
+        state.dragTarget = 'down';
+        state.opusMode = 'auto';
+        state.cymaticsFreq = 386;
+        state.selectedElement = 'jord';
+      } else if (presetId === 'metatron') {
+        state.geometryMode = 'pentagram';
+        state.pentagramOrientation = 'metatron';
+        state.pentSlots = ['aeter', 'luft', 'ild', 'jord', 'vand'];
+        state.pentAngle = 0;
+        state.opusMode = 'auto';
+        state.cymaticsFreq = 386;
+        state.selectedElement = 'aeter';
+      } else if (presetId === 'lucifer') {
+        state.geometryMode = 'pentagram';
+        state.pentagramOrientation = 'lucifer';
+        state.pentSlots = ['jord', 'vand', 'luft', 'aeter', 'ild'];
+        state.pentAngle = 180;
+        state.opusMode = 'auto';
+        state.cymaticsFreq = 386;
+        state.selectedElement = 'jord';
+      } else if (presetId === 'solve') {
+        state.geometryMode = 'hexagram';
+        state.elementRotation = 'standard';
+        state.upSlots = ['aeter', 'luft', 'ild'];
+        state.downSlots = ['stemning', 'jord', 'vand'];
+        state.upAngle = 30;
+        state.downAngle = 330;
+        state.opusMode = 'auto';
+        state.cymaticsFreq = 386;
+        state.selectedElement = 'ild';
+      }
+      renderAll();
+      persistState();
+    }
+
+    function resetEngine() {
+      const savedCopy = Array.isArray(state.savedConfigs) ? state.savedConfigs : [];
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      state.savedConfigs = savedCopy;
+      activePreset = 'balanced';
+      renderAll();
+      persistState();
+    }
+
+    // =========================================================================
+    // WEB AUDIO API: 386 HZ CYMATICS DRONE SYNTHESIS
+    // =========================================================================
+
+    function toggleAudioResonance() {
+      const label = document.getElementById('audio-label');
+      const btn = document.getElementById('btn-toggle-audio');
+
+      if (!audioEnabled) {
+        try {
+          const ctx = ensureAudioContext();
+          if (!ctx) {
+            if (label) label.textContent = `Lyd ikke understøttet`;
+            return;
+          }
+          if (!audioMasterGain) {
+            audioMasterGain = ctx.createGain();
+            audioMasterGain.gain.value = 0.0;
+            audioMasterGain.connect(audioBusInput || ctx.destination);
+
+            const ratios = [1, 0.5, 1.5, 1.25];
+            audioOscs = ratios.map((r, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = i === 0 ? 'sine' : 'triangle';
+              osc.frequency.value = state.cymaticsFreq * r;
+              g.gain.value = i === 0 ? 0.55 : 0.14;
+              osc.connect(g);
+              g.connect(audioMasterGain);
+              osc.start();
+              return { osc, ratio: r, gain: g };
+            });
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume();
+          }
+          audioMasterGain.gain.cancelScheduledValues(ctx.currentTime);
+          audioMasterGain.gain.setTargetAtTime(0.08, ctx.currentTime, 0.08);
+          audioEnabled = true;
+          if (label) label.textContent = `Drone: 386 Hz`;
+          if (btn) btn.classList.add('is-active');
+          updateAudioHarmonics(computeMetrics());
+        } catch (err) {
+          if (label) label.textContent = `Lyd blokeret`;
+        }
+      } else {
+        audioEnabled = false;
+        if (audioMasterGain && audioCtx) {
+          audioMasterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          audioMasterGain.gain.setTargetAtTime(0.0, audioCtx.currentTime, 0.06);
+        }
+        if (label) label.textContent = `Drone: Fra`;
+        if (btn) btn.classList.remove('is-active');
+        if (voiceTimers.length === 0) {
+          window.CodexCore.abandonAudioFocus();
+        }
+      }
+    }
+
+    function updateAudioHarmonics(metrics) {
+      if (!audioEnabled || !audioCtx || !audioOscs.length) return;
+      const now = audioCtx.currentTime;
+      const syncFactor = metrics.totalSync / 100;
+      const thirdInterval = state.elementRotation === 'incarnated' ? 1.3333 : 1.5;
+      const detuneRatio = 1 + (1 - syncFactor) * 0.025;
+
+      if (audioOscs[0]) audioOscs[0].osc.frequency.setTargetAtTime(state.cymaticsFreq, now, 0.05);
+      if (audioOscs[1]) audioOscs[1].osc.frequency.setTargetAtTime(state.cymaticsFreq * 0.5, now, 0.05);
+      if (audioOscs[2]) audioOscs[2].osc.frequency.setTargetAtTime(state.cymaticsFreq * thirdInterval * detuneRatio, now, 0.05);
+      if (audioOscs[3]) audioOscs[3].osc.frequency.setTargetAtTime(state.cymaticsFreq * 1.25, now, 0.05);
+    }
+
+    // =========================================================================
+    // DIRECT POINTER DRAG ON SVG STAGE
+    // =========================================================================
+
+    function setupStageDrag() {
+      const stage = document.getElementById('geometry-stage');
+      if (!stage) return;
+
+      let startPointerAngle = 0;
+      let startTargetAngle = 0;
+
+      function getPointerAngle(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.5;
+        return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
+      }
+
+      stage.addEventListener('pointerdown', function (ev) {
+        if (ev.target && ev.target.closest && (ev.target.closest('.vertex-node') || ev.target.closest('#svg-seraph-core'))) return;
+        isDragging = true;
+        activePreset = '';
+        startPointerAngle = getPointerAngle(ev.clientX, ev.clientY);
+        if (state.geometryMode === 'pentagram') {
+          startTargetAngle = state.pentAngle;
+        } else if (state.geometryMode === 'triangle_down') {
+          startTargetAngle = state.downAngle;
+        } else if (state.geometryMode === 'triangle_up') {
+          startTargetAngle = state.upAngle;
+        } else {
+          startTargetAngle = state.dragTarget === 'down' ? state.downAngle : state.upAngle;
+        }
+
+        const gUp = document.getElementById('svg-triangle-up-group');
+        const gDown = document.getElementById('svg-triangle-down-group');
+        const gPent = document.getElementById('svg-pentagram-group');
+        if (gUp) gUp.classList.add('is-dragging');
+        if (gDown) gDown.classList.add('is-dragging');
+        if (gPent) gPent.classList.add('is-dragging');
+
+        if (stage.setPointerCapture) stage.setPointerCapture(ev.pointerId);
+      });
+
+      stage.addEventListener('pointermove', function (ev) {
+        if (!isDragging) return;
+        const curAngle = getPointerAngle(ev.clientX, ev.clientY);
+        const delta = curAngle - startPointerAngle;
+        const nextAngle = normAngle(startTargetAngle + delta);
+
+        if (state.geometryMode === 'pentagram') {
+          state.pentAngle = nextAngle;
+        } else if (state.geometryMode === 'triangle_down' || (state.geometryMode === 'hexagram' && state.dragTarget === 'down')) {
+          state.downAngle = nextAngle;
+        } else {
+          state.upAngle = nextAngle;
+        }
+        renderAll();
+      });
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        const gUp = document.getElementById('svg-triangle-up-group');
+        const gDown = document.getElementById('svg-triangle-down-group');
+        const gPent = document.getElementById('svg-pentagram-group');
+        if (gUp) gUp.classList.remove('is-dragging');
+        if (gDown) gDown.classList.remove('is-dragging');
+        if (gPent) gPent.classList.remove('is-dragging');
+        persistState();
+      }
+
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+    }
+
+    // =========================================================================
+    // SAVED CONSTELLATIONS & GRIMOIRE EXPORT
+    // =========================================================================
+
+    function renderSavedList() {
+      const listEl = document.getElementById('saved-list');
+      if (!listEl) return;
+
+      if (!state.savedConfigs || state.savedConfigs.length === 0) {
+        listEl.innerHTML = `<li class="saved-item"><span class="prose-note">Ingen gemte konstellationer endnu. Placér elementer i stjernen eller trekanterne og gem dit første segl ovenfor.</span></li>`;
+        return;
+      }
+
+      listEl.innerHTML = state.savedConfigs.map((item, idx) => {
+        const m = item.geometryMode || 'hexagram';
+        let desc = '';
+        if (m === 'hexagram') desc = `Hexagram · Δ ${item.upAngle}° / ∇ ${item.downAngle}° · ${item.cymaticsFreq} Hz`;
+        else if (m === 'triangle_up') desc = `Trekant Op (Δ ${item.upAngle}°) · ${item.cymaticsFreq} Hz`;
+        else if (m === 'triangle_down') desc = `Trekant Ned (∇ ${item.downAngle}°) · ${item.cymaticsFreq} Hz`;
+        else desc = `Pentagram (${item.pentagramOrientation}) · ${item.pentAngle}° · ${item.cymaticsFreq} Hz`;
+        return `
+          <li class="saved-item">
+            <div class="saved-meta">
+              <span class="saved-title" data-no-translate="true">${escapeHtml(item.name)}</span>
+              <span class="saved-sub">${desc}</span>
+            </div>
+            <div class="saved-actions">
+              <button type="button" class="btn btn-preset" onclick="loadSavedConstellation(${idx})">Indlæs</button>
+              <button type="button" class="btn btn-preset" onclick="deleteSavedConstellation(${idx})">Slet</button>
+            </div>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return window.CodexCore.escapeHtml(str);
+    }
+
+    function showNotice(text) {
+      const el = document.getElementById('save-notice');
+      if (el) el.textContent = text;
+    }
+
+    function saveCurrentConstellation() {
+      const input = document.getElementById('input-config-name');
+      const rawName = input ? input.value.trim() : '';
+      const metrics = computeMetrics();
+      const modeNames = { hexagram: 'Hexagram', triangle_up: 'Trekant Δ', triangle_down: 'Trekant ∇', pentagram: 'Pentagram' };
+      const autoName = `${modeNames[state.geometryMode] || 'Segl'} · ${OPUS_PHASES[metrics.activeOpus].name} (${metrics.totalSync}%)`;
+      const name = rawName || autoName;
+
+      const entry = {
+        name,
+        geometryMode: state.geometryMode,
+        pentagramOrientation: state.pentagramOrientation,
+        elementRotation: state.elementRotation,
+        upSlots: state.upSlots.slice(),
+        downSlots: state.downSlots.slice(),
+        pentSlots: state.pentSlots.slice(),
+        slotAngels: Object.assign({}, state.slotAngels || {}),
+        linkedAngelId: state.linkedAngelId || null,
+        upAngle: state.upAngle,
+        downAngle: state.downAngle,
+        pentAngle: state.pentAngle,
+        opusMode: state.opusMode,
+        cymaticsFreq: state.cymaticsFreq
+      };
+
+      state.savedConfigs = [entry, ...(state.savedConfigs || [])].slice(0, 12);
+      if (input) input.value = '';
+      renderSavedList();
+      showNotice(`Konstellation gemt: "${name}"`);
+      persistState();
+    }
+
+    function loadSavedConstellation(idx) {
+      const item = state.savedConfigs && state.savedConfigs[idx];
+      if (!item) return;
+      activePreset = '';
+      state.armedElement = null;
+      state.armedAngelId = null;
+      state.geometryMode = item.geometryMode || 'hexagram';
+      state.pentagramOrientation = item.pentagramOrientation || 'metatron';
+      state.elementRotation = item.elementRotation || 'standard';
+      if (Array.isArray(item.upSlots) && item.upSlots.length === 3) state.upSlots = item.upSlots.slice();
+      if (Array.isArray(item.downSlots) && item.downSlots.length === 3) state.downSlots = item.downSlots.slice();
+      if (Array.isArray(item.pentSlots) && item.pentSlots.length === 5) state.pentSlots = item.pentSlots.slice();
+      state.slotAngels = item.slotAngels && typeof item.slotAngels === 'object' ? Object.assign({}, item.slotAngels) : {};
+      state.linkedAngelId = item.linkedAngelId || null;
+      state.upAngle = normAngle(item.upAngle || 0);
+      state.downAngle = normAngle(item.downAngle || 0);
+      state.pentAngle = normAngle(item.pentAngle || 0);
+      state.opusMode = item.opusMode || 'auto';
+      state.cymaticsFreq = item.cymaticsFreq || 386;
+      renderAll();
+      showNotice(`Indlæste konstellation: "${item.name}"`);
+      persistState();
+    }
+
+    function deleteSavedConstellation(idx) {
+      if (!state.savedConfigs) return;
+      const removed = state.savedConfigs[idx];
+      state.savedConfigs.splice(idx, 1);
+      renderSavedList();
+      if (removed) showNotice(`Fjernede "${removed.name}" fra loggen.`);
+      persistState();
+    }
+
+    function exportGrimoireReport() {
+      const metrics = computeMetrics();
+      const opus = OPUS_PHASES[metrics.activeOpus];
+      const vTitle = document.getElementById('verdict-title')?.textContent || '';
+      const vSum = document.getElementById('verdict-summary')?.textContent || '';
+      const gVerdict = document.getElementById('grounding-verdict')?.textContent || '';
+      const activeRefs = getActiveSlotRefs();
+
+      const report = [
+        `HEXAGRAM-KATALYSATOREN — ALKYMISTISK ANALYSERAPPORT`,
+        `===================================================`,
+        `Geometri: ${state.geometryMode}`,
+        `Vinkler: Δ ${state.upAngle}° / ∇ ${state.downAngle}° / ★ ${state.pentAngle}°`,
+        `Synkronicitet: ${metrics.totalSync}%`,
+        `Opus Magnum: ${opus.numeral}. ${opus.name} (${opus.danish}) — ${opus.law}`,
+        `Kymatik-resonans: ${state.cymaticsFreq.toFixed(1)} Hz`,
+        ``,
+        `AKTIV ELEMENTPLACERING & TILKNYTTEDE ÆRKEENGLE:`,
+        ...activeRefs.map(r => {
+          const el = r.elId && ELEMENTS[r.elId] ? ELEMENTS[r.elId] : null;
+          const angId = state.slotAngels && state.slotAngels[r.key];
+          const ang = angId && ANGELS[angId] ? ` [✦ ${ANGELS[angId].name}]` : '';
+          return `  - ${r.label}: ${el ? `${el.name} (${el.note} · ${el.hz.toFixed(2)} Hz)` : 'Tom plads'}${ang}`;
+        }),
+        ``,
+        `TILSTANDSUDLÆGNING: ${vTitle}`,
+        vSum,
+        ``,
+        `FORANKRING I SORT (JORD):`,
+        gVerdict,
+        ``,
+        `OPUS MAGNUM-BESKRIVELSE:`,
+        opus.desc
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: `hexagram-katalysator-${opus.id}.txt`
+        });
+        showNotice(`Eksporterede analyserapport (${opus.name}).`);
+      } else {
+        showNotice(`Rapport klar i hukommelsen (eksport kræver Android-vært).`);
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+
+    function pauseAudioResonance(immediate = false) {
+      voiceTimers.forEach(t => clearTimeout(t));
+      voiceTimers = [];
+      stopCatalystEyeVoice(immediate);
+      const fx = document.getElementById('svg-resonance-fx');
+      if (fx) fx.innerHTML = '';
+
+      if (audioCtx) {
+        const now = audioCtx.currentTime;
+        if (voiceMasterGain) {
+          try {
+            voiceMasterGain.gain.cancelScheduledValues(now);
+            if (immediate) {
+              voiceMasterGain.gain.setValueAtTime(0.0, now);
+            } else {
+              voiceMasterGain.gain.setTargetAtTime(0.0, now, 0.025);
+            }
+          } catch (err) {}
+        }
+        if (audioMasterGain) {
+          try {
+            audioMasterGain.gain.cancelScheduledValues(now);
+            if (immediate) {
+              audioMasterGain.gain.setValueAtTime(0.0, now);
+            } else {
+              audioMasterGain.gain.setTargetAtTime(0.0, now, 0.03);
+            }
+          } catch (err) {}
+        }
+      }
+
+      if (audioEnabled) {
+        audioEnabled = false;
+        const label = document.getElementById('audio-label');
+        const btn = document.getElementById('btn-toggle-audio');
+        if (label) label.textContent = `Drone: Fra`;
+        if (btn) btn.classList.remove('is-active');
+      }
+
+      if (audioCtx && audioCtx.state === 'running') {
+        if (immediate) {
+          audioCtx.suspend().catch(() => {});
+        } else {
+          setTimeout(() => {
+            if (!audioEnabled && audioCtx && audioCtx.state === 'running') {
+              audioCtx.suspend().catch(() => {});
+            }
+          }, 120);
+        }
+      }
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        pauseAudioResonance(true);
+      }
+    });
+
+    window.__codexSyncFromHost = function (payloadJson) {
+      try {
+        const opts = JSON.parse(payloadJson || '{}');
+        if (opts.themeMode === 'parchment' || opts.themeMode === 'nocturne') {
+          document.documentElement.dataset.theme = opts.themeMode;
+          renderAll();
+        }
+        if (typeof opts.languageMode === 'string' && window.CodexAutoTranslate) {
+          window.CodexAutoTranslate.setLanguageMode(opts.languageMode);
+        }
+        const spread = window.CodexCore && window.CodexCore.parseSpreadPhaseHint(opts.phaseHint);
+        if (spread) {
+          state.geometryMode = 'hexagram';
+          state.elementRotation = spread.phase;
+          const baseOrder = spread.phase === 'incarnated'
+            ? ['stemning', 'luft', 'ild', 'aeter', 'jord', 'vand']
+            : ['aeter', 'luft', 'ild', 'stemning', 'jord', 'vand'];
+          const ordered = spread.elements.slice();
+          baseOrder.forEach(elId => {
+            if (ordered.indexOf(elId) === -1) ordered.push(elId);
+          });
+          state.upSlots = ordered.slice(0, 3);
+          state.downSlots = ordered.slice(3, 6);
+          state.selectedElement = ordered[0] || 'jord';
+          activePreset = spread.phase === 'incarnated' ? 'incarnated' : 'balanced';
+          if (spread.angel && ANGELS[spread.angel]) {
+            attachAngelToGeometry(spread.angel, true);
+          } else {
+            renderAll();
+            persistState();
+          }
+          const stageEl = document.getElementById('stage-heading');
+          if (stageEl && stageEl.scrollIntoView) {
+            stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } else if (typeof opts.phaseHint === 'string' && opts.phaseHint.indexOf('angel:') === 0) {
+          const angelId = opts.phaseHint.slice(6);
+          if (ANGELS[angelId]) {
+            attachAngelToGeometry(angelId, true);
+            const stageEl = document.getElementById('stage-heading');
+            if (stageEl && stageEl.scrollIntoView) {
+              stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        } else if (opts.phaseHint === 'standard' || opts.phaseHint === 'incarnated') {
+          state.geometryMode = 'hexagram';
+          state.elementRotation = opts.phaseHint;
+          state.upSlots = opts.phaseHint === 'incarnated' ? ['stemning', 'luft', 'ild'] : ['aeter', 'luft', 'ild'];
+          state.downSlots = opts.phaseHint === 'incarnated' ? ['aeter', 'jord', 'vand'] : ['stemning', 'jord', 'vand'];
+          activePreset = opts.phaseHint === 'incarnated' ? 'incarnated' : 'balanced';
+          renderAll();
+          persistState();
+        }
+        if (opts.pauseAudio) {
+          pauseAudioResonance(true);
+        }
+      } catch (err) {
+        // Ignore malformed host sync payloads
+      }
+    };
+
+    async function initApp() {
+      initDegreeTicks();
+      setupStageDrag();
+
+      const shared = (window.notebookAppApi && typeof window.notebookAppApi.getSharedPrefs === 'function')
+        ? window.notebookAppApi.getSharedPrefs()
+        : { themeMode: 'nocturne', languageMode: 'auto' };
+      document.documentElement.dataset.theme = shared.themeMode === 'parchment' ? 'parchment' : 'nocturne';
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            state = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+            state.armedElement = null;
+            state.armedAngelId = null;
+            if (!state.slotAngels || typeof state.slotAngels !== 'object') state.slotAngels = {};
+            if (!Array.isArray(saved.upSlots) && saved.elementRotation === 'incarnated') {
+              state.upSlots = ['stemning', 'luft', 'ild'];
+              state.downSlots = ['aeter', 'jord', 'vand'];
+            }
+            ensureSlotArrays();
+            activePreset = '';
+          }
+        } catch (err) {
+          // Use defaults on load error
+        }
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      // Support direct ?angel=engle-XX query parameter when opened standalone
+      try {
+        const params = new URLSearchParams(window.location.search || '');
+        const qAngel = params.get('angel');
+        if (qAngel && ANGELS[qAngel]) {
+          attachAngelToGeometry(qAngel, false);
+        }
+      } catch (err) {}
+
+      const coreEyeEl = document.getElementById('svg-seraph-core');
+      if (coreEyeEl) {
+        coreEyeEl.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            playEyeKeyResonance();
+          }
+        });
+      }
+
+      renderSavedList();
+      renderAll();
+
+      if (window.CodexAutoTranslate && typeof window.CodexAutoTranslate.init === 'function') {
+        window.CodexAutoTranslate.init(shared.languageMode || 'auto');
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

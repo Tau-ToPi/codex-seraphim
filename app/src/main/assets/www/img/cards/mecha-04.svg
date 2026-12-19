@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Axiom">
+  <defs>
+    <radialGradient id="bgm04" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#223247"/><stop offset="56%" stop-color="#101826"/><stop offset="100%" stop-color="#070b13"/>
+    </radialGradient>
+    <linearGradient id="bm04" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d699"/><stop offset="55%" stop-color="#c49448"/><stop offset="100%" stop-color="#6e5329"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgm04)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bm04)" stroke-width="1.2"/>
+  <path d="M14 22 L14 14 L22 14 M226 22 L226 14 L218 14 M14 134 L14 142 L22 142 M226 134 L226 142 L218 142" fill="none" stroke="#dce5f2" stroke-width="1.2"/>
+  <!-- Euclidean Reticle Crosshair -->
+  <line x1="44" y1="68" x2="196" y2="68" stroke="#dce5f2" stroke-width="0.7" stroke-dasharray="4 4" opacity="0.55"/>
+  <line x1="120" y1="20" x2="120" y2="116" stroke="#dce5f2" stroke-width="0.7" stroke-dasharray="4 4" opacity="0.55"/>
+  <!-- Infallible Logic Octahedron Crystal -->
+  <polygon points="120,24 162,68 120,112 78,68" fill="#132136" stroke="url(#bm04)" stroke-width="1.6"/>
+  <polygon points="120,24 140,68 120,112 100,68" fill="#dce5f2" fill-opacity="0.14" stroke="#dce5f2" stroke-width="1.1"/>
+  <line x1="78" y1="68" x2="162" y2="68" stroke="#f2d699" stroke-width="1.1"/>
+  <circle cx="120" cy="68" r="4.5" fill="#dce5f2"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.2">III.04 · AXIOM · LUFT</text>
+</svg>

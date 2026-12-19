@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Codex Seraphim</string>
+    <string name="app_full_name">Codex Seraphim — Det 65-Korts Ærketypiske Orakel</string>
+    <string name="tab_oracle">Orakel</string>
+    <string name="tab_catalyst">Katalysator</string>
+    <string name="tab_seksstjerne">Seksstjerne</string>
+    <string name="export_success">Fil gemt.</string>
+    <string name="export_cancelled">Eksport annulleret.</string>
+    <string name="export_error">Kunne ikke gemme filen.</string>
+    <string name="import_success">Backup gendannet.</string>
+    <string name="import_cancelled">Import annulleret.</string>
+    <string name="import_error">Ugyldig backup-fil.</string>
+    <string name="share_logbook_title">Del Codex Seraphim Rapport</string>
+    <string name="shortcut_draw_short">Træk Kort</string>
+    <string name="shortcut_draw_long">Træk Arketype-kort</string>
+    <string name="shortcut_catalyst_short">Geometri</string>
+    <string name="shortcut_catalyst_long">Åbn Geometrimotoren</string>
+    <string name="shortcut_seksstjerne_short">Seksstjerne</string>
+    <string name="shortcut_seksstjerne_long">Spil Seksstjerne (111–666 Hz)</string>
+</resources>

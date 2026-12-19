@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Profetien om den Holistiske Kosmologi">
+  <defs>
+    <radialGradient id="bgs05" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#45361a"/><stop offset="56%" stop-color="#131c30"/><stop offset="100%" stop-color="#070c18"/>
+    </radialGradient>
+    <linearGradient id="bs05" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae6a4"/><stop offset="55%" stop-color="#e6ba4c"/><stop offset="100%" stop-color="#875d20"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgs05)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bs05)" stroke-width="1.2"/>
+  <!-- Living Cosmic Web of Worlds -->
+  <g stroke="#e6ba4c" stroke-width="0.9" opacity="0.72">
+    <line x1="120" y1="68" x2="64" y2="44"/><line x1="120" y1="68" x2="176" y2="44"/>
+    <line x1="120" y1="68" x2="64" y2="94"/><line x1="120" y1="68" x2="176" y2="94"/>
+    <line x1="120" y1="68" x2="120" y2="26"/><line x1="120" y1="68" x2="120" y2="110"/>
+    <line x1="64" y1="44" x2="120" y2="26"/><line x1="176" y1="44" x2="120" y2="26"/>
+    <line x1="64" y1="94" x2="120" y2="110"/><line x1="176" y1="94" x2="120" y2="110"/>
+    <line x1="64" y1="44" x2="64" y2="94"/><line x1="176" y1="44" x2="176" y2="94"/>
+  </g>
+  <circle cx="120" cy="68" r="14" fill="#e6ba4c" fill-opacity="0.32" stroke="#fae6a4" stroke-width="1.6"/>
+  <circle cx="120" cy="26" r="5" fill="#48b884"/><circle cx="120" cy="110" r="5" fill="#b59a74"/>
+  <circle cx="64" cy="44" r="5" fill="#e3743b"/><circle cx="176" cy="44" r="5" fill="#dce5f2"/>
+  <circle cx="64" cy="94" r="5" fill="#4ba3d6"/><circle cx="176" cy="94" r="5" fill="#e6ba4c"/>
+  <circle cx="120" cy="68" r="4.5" fill="#fae6a4"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="8.8" letter-spacing="1.4">IV.05 · HOLISTISK KOSMOLOGI · STEMNING</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Kosmisk Hyper-Kommunikation">
+  <defs>
+    <radialGradient id="bgs02" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#223854"/><stop offset="56%" stop-color="#111c32"/><stop offset="100%" stop-color="#070c18"/>
+    </radialGradient>
+    <linearGradient id="bs02" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6dea2"/><stop offset="55%" stop-color="#c99646"/><stop offset="100%" stop-color="#7c5624"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgs02)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bs02)" stroke-width="1.2"/>
+  <!-- Harmonic Celestial Broadcast Arcs -->
+  <g fill="none" stroke="#dce5f2" stroke-width="1.15" opacity="0.78">
+    <path d="M96 42 C78 52 78 76 96 86"/><path d="M80 30 C54 48 54 80 80 98" opacity="0.55"/>
+    <path d="M144 42 C162 52 162 76 144 86"/><path d="M160 30 C186 48 186 80 160 98" opacity="0.55"/>
+  </g>
+  <!-- Star-Wave Obelisk Emitter -->
+  <polygon points="120,24 132,108 108,108" fill="#132138" stroke="url(#bs02)" stroke-width="1.5"/>
+  <circle cx="120" cy="48" r="9" fill="#dce5f2" fill-opacity="0.25" stroke="#f6dea2" stroke-width="1.4"/>
+  <circle cx="120" cy="48" r="3.5" fill="#dce5f2"/>
+  <g fill="#f6dea2">
+    <circle cx="48" cy="40" r="2"/><circle cx="192" cy="40" r="2"/><circle cx="42" cy="86" r="1.6"/><circle cx="198" cy="86" r="1.6"/>
+  </g>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="8.8" letter-spacing="1.4">IV.02 · HYPER-KOMMUNIKATION · LUFT</text>
+</svg>

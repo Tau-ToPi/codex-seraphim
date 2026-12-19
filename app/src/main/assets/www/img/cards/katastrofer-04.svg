@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Orkaner / Tyfoner">
+  <defs>
+    <radialGradient id="bgk04" cx="50%" cy="44%" r="64%">
+      <stop offset="0%" stop-color="#24374e"/><stop offset="56%" stop-color="#111a2a"/><stop offset="100%" stop-color="#070b14"/>
+    </radialGradient>
+    <linearGradient id="bk04" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d699"/><stop offset="55%" stop-color="#c49448"/><stop offset="100%" stop-color="#6e4e22"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgk04)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bk04)" stroke-width="1.2"/>
+  <!-- Spiral Cyclone Vortex Arms -->
+  <g fill="none" stroke="#dce5f2" stroke-linecap="round">
+    <path d="M120 68 C134 52 162 46 186 58" stroke-width="2.2" opacity="0.88"/>
+    <path d="M120 68 C106 84 78 90 54 78" stroke-width="2.2" opacity="0.88"/>
+    <path d="M120 68 C104 50 96 28 118 20" stroke-width="1.8" opacity="0.72"/>
+    <path d="M120 68 C136 86 144 108 122 116" stroke-width="1.8" opacity="0.72"/>
+    <path d="M74 44 C102 24 146 26 168 48" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.6"/>
+    <path d="M166 92 C138 112 94 110 72 88" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.6"/>
+  </g>
+  <!-- Still Eye of the Storm -->
+  <circle cx="120" cy="68" r="13" fill="#0d1626" stroke="url(#bk04)" stroke-width="1.8"/>
+  <circle cx="120" cy="68" r="4.5" fill="#f2d699"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.2" letter-spacing="1.7">V.04 · ORKANER / TYFONER · LUFT</text>
+</svg>

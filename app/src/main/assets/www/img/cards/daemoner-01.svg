@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Lucifer">
+  <defs>
+    <radialGradient id="bgd01" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#521d14"/>
+      <stop offset="56%" stop-color="#1b1421"/>
+      <stop offset="100%" stop-color="#090a12"/>
+    </radialGradient>
+    <radialGradient id="hd01" cx="50%" cy="44%" r="38%">
+      <stop offset="0%" stop-color="#e3743b" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#e3743b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bd01" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5d48e"/><stop offset="55%" stop-color="#c9883e"/><stop offset="100%" stop-color="#7c3e1d"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgd01)"/>
+  <circle cx="120" cy="66" r="64" fill="url(#hd01)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bd01)" stroke-width="1.2" opacity="0.88"/>
+  <rect x="11" y="11" width="218" height="134" rx="4" fill="none" stroke="#e3743b" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.5"/>
+  <!-- Inverted Morning Star Pentagram -->
+  <circle cx="120" cy="68" r="36" fill="none" stroke="#dfaa5b" stroke-width="0.9" opacity="0.7"/>
+  <polygon points="120,104 99,39 154,79 86,79 141,39" fill="#e3743b" fill-opacity="0.16" stroke="url(#bd01)" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Torch Flame of Enlightenment at Crown -->
+  <path d="M120 20 C128 32 128 46 120 53 C112 46 112 32 120 20 Z" fill="#f9e3a8"/>
+  <path d="M120 28 C124 36 124 44 120 49 C116 44 116 36 120 28 Z" fill="#e3743b"/>
+  <!-- Broken Chains Left & Right -->
+  <g fill="none" stroke="#c9883e" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
+    <ellipse cx="48" cy="70" rx="8" ry="4.5"/><ellipse cx="62" cy="70" rx="8" ry="4.5"/><line x1="72" y1="64" x2="77" y2="76"/>
+    <ellipse cx="192" cy="70" rx="8" ry="4.5"/><ellipse cx="178" cy="70" rx="8" ry="4.5"/><line x1="168" y1="64" x2="163" y2="76"/>
+  </g>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.2">II.01 · LUCIFER · ILD</text>
+</svg>

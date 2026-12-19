@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Codex Seraphim</string>
+    <string name="app_full_name">Codex Seraphim — The 65-Card Archetypal Oracle</string>
+    <string name="tab_oracle">Oracle</string>
+    <string name="tab_catalyst">Catalyst</string>
+    <string name="tab_seksstjerne">Hexic 666</string>
+    <string name="export_success">File saved.</string>
+    <string name="export_cancelled">Export cancelled.</string>
+    <string name="export_error">Could not save file.</string>
+    <string name="import_success">Backup restored.</string>
+    <string name="import_cancelled">Import cancelled.</string>
+    <string name="import_error">Invalid backup file.</string>
+    <string name="share_logbook_title">Share Codex Seraphim Report</string>
+    <string name="shortcut_draw_short">Draw Card</string>
+    <string name="shortcut_draw_long">Draw Archetype Card</string>
+    <string name="shortcut_catalyst_short">Geometry</string>
+    <string name="shortcut_catalyst_long">Open Geometry Engine</string>
+    <string name="shortcut_seksstjerne_short">Hexic 666</string>
+    <string name="shortcut_seksstjerne_long">Play Hexic Star (111–666 Hz)</string>
+</resources>

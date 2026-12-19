@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Mammon">
+  <defs>
+    <radialGradient id="bgd10" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#453418"/><stop offset="56%" stop-color="#18171e"/><stop offset="100%" stop-color="#08090f"/>
+    </radialGradient>
+    <radialGradient id="hd10" cx="50%" cy="46%" r="38%">
+      <stop offset="0%" stop-color="#e6ba4c" stop-opacity="0.46"/><stop offset="100%" stop-color="#b59a74" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bd10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbe6a4"/><stop offset="55%" stop-color="#d49f42"/><stop offset="100%" stop-color="#7c581e"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgd10)"/>
+  <circle cx="120" cy="68" r="64" fill="url(#hd10)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bd10)" stroke-width="1.2" opacity="0.88"/>
+  <rect x="11" y="11" width="218" height="134" rx="4" fill="none" stroke="#b59a74" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.48"/>
+  <!-- Vault Wheel & Golden Coins -->
+  <circle cx="120" cy="58" r="28" fill="#171512" stroke="url(#bd10)" stroke-width="2"/>
+  <circle cx="120" cy="58" r="20" fill="none" stroke="#e6ba4c" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="120" y1="36" x2="120" y2="80" stroke="url(#bd10)" stroke-width="1.8"/>
+  <line x1="98" y1="58" x2="142" y2="58" stroke="url(#bd10)" stroke-width="1.8"/>
+  <circle cx="120" cy="58" r="6" fill="url(#bd10)"/>
+  <!-- Stacked Gold Bullion Pyramid -->
+  <polygon points="84,108 92,94 114,94 122,108" fill="url(#bd10)" stroke="#3d2a0d" stroke-width="1"/>
+  <polygon points="118,108 126,94 148,94 156,108" fill="url(#bd10)" stroke="#3d2a0d" stroke-width="1"/>
+  <polygon points="101,94 109,80 131,80 139,94" fill="#fbe6a4" stroke="#7c581e" stroke-width="1"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.2">II.10 · MAMMON · JORD</text>
+</svg>

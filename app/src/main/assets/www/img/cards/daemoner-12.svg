@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Dantalion">
+  <defs>
+    <radialGradient id="bgd12" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#19334d"/><stop offset="56%" stop-color="#13192b"/><stop offset="100%" stop-color="#070a13"/>
+    </radialGradient>
+    <radialGradient id="hd12" cx="50%" cy="44%" r="38%">
+      <stop offset="0%" stop-color="#4ba3d6" stop-opacity="0.46"/><stop offset="100%" stop-color="#4ba3d6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bd12" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d69b"/><stop offset="55%" stop-color="#c49448"/><stop offset="100%" stop-color="#724f22"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgd12)"/>
+  <circle cx="120" cy="68" r="64" fill="url(#hd12)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bd12)" stroke-width="1.2" opacity="0.88"/>
+  <rect x="11" y="11" width="218" height="134" rx="4" fill="none" stroke="#4ba3d6" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.5"/>
+  <!-- Psychic Mind Ripples -->
+  <circle cx="120" cy="66" r="42" fill="none" stroke="#7cc4e8" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.65"/>
+  <!-- Three Masks of Human Thought -->
+  <ellipse cx="90" cy="66" rx="14" ry="22" fill="#121d2e" stroke="#7cc4e8" stroke-width="1.1" opacity="0.82"/>
+  <ellipse cx="150" cy="66" rx="14" ry="22" fill="#121d2e" stroke="#7cc4e8" stroke-width="1.1" opacity="0.82"/>
+  <ellipse cx="120" cy="66" rx="18" ry="28" fill="#182438" stroke="url(#bd12)" stroke-width="1.7"/>
+  <!-- Seeing Eyes & Open Mind Book -->
+  <path d="M108 60 Q114 55 120 60 Q126 55 132 60" fill="none" stroke="#f3d69b" stroke-width="1.4"/>
+  <circle cx="114" cy="62" r="2.2" fill="#7cc4e8"/><circle cx="126" cy="62" r="2.2" fill="#7cc4e8"/>
+  <path d="M113 78 Q120 83 127 78" fill="none" stroke="#dfaa5b" stroke-width="1.2"/>
+  <path d="M96 106 Q108 98 120 106 Q132 98 144 106" fill="none" stroke="url(#bd12)" stroke-width="1.5"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="1.9">II.12 · DANTALION · VAND</text>
+</svg>

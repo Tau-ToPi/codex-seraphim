@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:targetApi="25">
+
+    <shortcut
+        android:shortcutId="draw_oracle_card"
+        android:enabled="true"
+        android:icon="@drawable/ic_tab_oracle"
+        android:shortcutShortLabel="@string/shortcut_draw_short"
+        android:shortcutLongLabel="@string/shortcut_draw_long">
+        <intent
+            android:action="com.codexseraphim.oracle.ACTION_SHORTCUT"
+            android:targetPackage="com.codexseraphim.oracle"
+            android:targetClass="com.codexseraphim.oracle.MainActivity">
+            <extra android:name="start_tab" android:value="oracle" />
+            <extra android:name="shortcut_action" android:value="draw_single" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="open_catalyst"
+        android:enabled="true"
+        android:icon="@drawable/ic_tab_catalyst"
+        android:shortcutShortLabel="@string/shortcut_catalyst_short"
+        android:shortcutLongLabel="@string/shortcut_catalyst_long">
+        <intent
+            android:action="com.codexseraphim.oracle.ACTION_SHORTCUT"
+            android:targetPackage="com.codexseraphim.oracle"
+            android:targetClass="com.codexseraphim.oracle.MainActivity">
+            <extra android:name="start_tab" android:value="katalysator" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="open_seksstjerne"
+        android:enabled="true"
+        android:icon="@drawable/ic_tab_seksstjerne"
+        android:shortcutShortLabel="@string/shortcut_seksstjerne_short"
+        android:shortcutLongLabel="@string/shortcut_seksstjerne_long">
+        <intent
+            android:action="com.codexseraphim.oracle.ACTION_SHORTCUT"
+            android:targetPackage="com.codexseraphim.oracle"
+            android:targetClass="com.codexseraphim.oracle.MainActivity">
+            <extra android:name="start_tab" android:value="seksstjerne" />
+        </intent>
+    </shortcut>
+
+</shortcuts>

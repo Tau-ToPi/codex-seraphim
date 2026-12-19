@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle Seraphim wing arcs -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,42 Q46,24 72,22"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M36,86 Q62,84 74,66"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Interlocking Hexagram -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,79 L32.35,41.5 L75.65,41.5 Z"
+        android:strokeWidth="2.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,29 L75.65,66.5 L32.35,66.5 Z"
+        android:strokeWidth="2.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineJoin="round" />
+    <!-- Det Altseende Øje -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M44.5,54 Q54,46.5 63.5,54 Q54,61.5 44.5,54 Z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,50.8 A3.2,3.2 0 1,0 54,57.2 A3.2,3.2 0 1,0 54,50.8 Z" />
+</vector>

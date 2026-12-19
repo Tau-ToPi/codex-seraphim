@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Aksiomatisk Enheds-Oplevelse">
+  <defs>
+    <radialGradient id="bgs04" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#253852"/><stop offset="56%" stop-color="#111a2e"/><stop offset="100%" stop-color="#070c18"/>
+    </radialGradient>
+    <linearGradient id="bs04" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6dea2"/><stop offset="55%" stop-color="#c99646"/><stop offset="100%" stop-color="#7c5624"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgs04)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bs04)" stroke-width="1.2"/>
+  <!-- Still Zenith Rings of Calm Unity -->
+  <circle cx="120" cy="68" r="42" fill="none" stroke="#dce5f2" stroke-width="0.9" opacity="0.6"/>
+  <circle cx="120" cy="68" r="28" fill="none" stroke="url(#bs04)" stroke-width="1.1"/>
+  <!-- Pure Diamond Unity Prism -->
+  <polygon points="120,26 154,68 120,110 86,68" fill="#dce5f2" fill-opacity="0.16" stroke="#dce5f2" stroke-width="1.6"/>
+  <polygon points="120,44 138,68 120,92 102,68" fill="#f6dea2" fill-opacity="0.22" stroke="url(#bs04)" stroke-width="1.3"/>
+  <circle cx="120" cy="68" r="4.5" fill="#ffffff"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.0" letter-spacing="1.6">IV.04 · AKSIOMATISK ENHED · LUFT</text>
+</svg>

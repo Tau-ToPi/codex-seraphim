@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Profetien om det Eterne Nu">
+  <defs>
+    <radialGradient id="bgs09" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#352c20"/><stop offset="56%" stop-color="#131b2c"/><stop offset="100%" stop-color="#070c18"/>
+    </radialGradient>
+    <linearGradient id="bs09" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5dda0"/><stop offset="55%" stop-color="#c2954c"/><stop offset="100%" stop-color="#705226"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgs09)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bs09)" stroke-width="1.2"/>
+  <!-- Stationary Noon Zenith Sun & Shadowless Sundial Obelisk -->
+  <circle cx="120" cy="36" r="14" fill="#f5dda0" fill-opacity="0.3" stroke="#f5dda0" stroke-width="1.6"/>
+  <circle cx="120" cy="36" r="6" fill="#f5dda0"/>
+  <line x1="120" y1="50" x2="120" y2="62" stroke="#f5dda0" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <polygon points="120,62 128,104 112,104" fill="#181614" stroke="url(#bs09)" stroke-width="1.6"/>
+  <ellipse cx="120" cy="106" rx="58" ry="12" fill="none" stroke="#b59a74" stroke-width="1.2"/>
+  <ellipse cx="120" cy="106" rx="32" ry="6" fill="none" stroke="url(#bs09)" stroke-width="1"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.2" letter-spacing="1.8">IV.09 · DET ETERNE NU · JORD</text>
+</svg>

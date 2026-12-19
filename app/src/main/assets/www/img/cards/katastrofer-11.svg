@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Græshoppeplager">
+  <defs>
+    <radialGradient id="bgk11" cx="50%" cy="44%" r="64%">
+      <stop offset="0%" stop-color="#4d3816"/><stop offset="56%" stop-color="#191922"/><stop offset="100%" stop-color="#080a10"/>
+    </radialGradient>
+    <linearGradient id="bk11" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae6a4"/><stop offset="55%" stop-color="#e6ba4c"/><stop offset="100%" stop-color="#875d20"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgk11)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bk11)" stroke-width="1.2"/>
+  <!-- Harvest Sun Disc -->
+  <circle cx="120" cy="66" r="32" fill="#e6ba4c" fill-opacity="0.22" stroke="url(#bk11)" stroke-width="1.4"/>
+  <!-- Stylized Swarm of Geometric Winged Locusts -->
+  <g fill="#161412" stroke="#fae6a4" stroke-width="1.1">
+    <path d="M98 66 L142 62 L134 72 L98 66 Z"/>
+    <path d="M112 64 C98 46 80 42 70 48 C82 58 96 64 112 64 Z" fill="#e6ba4c" fill-opacity="0.55"/>
+    <path d="M124 64 C138 46 156 42 166 48 C154 58 140 64 124 64 Z" fill="#e6ba4c" fill-opacity="0.55"/>
+  </g>
+  <g fill="none" stroke="#e6ba4c" stroke-width="1.3" stroke-linecap="round" opacity="0.82">
+    <path d="M44 46 L56 42 L52 50"/><path d="M62 88 L74 84 L70 92"/>
+    <path d="M174 38 L186 34 L182 42"/><path d="M168 88 L180 84 L176 92"/>
+    <path d="M108 98 L120 94 L116 102"/>
+  </g>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="8.8" letter-spacing="1.4">V.11 · GRÆSHOPPEPLAGER · STEMNING</text>
+</svg>

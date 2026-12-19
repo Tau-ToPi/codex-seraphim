@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Eternity-OS">
+  <defs>
+    <radialGradient id="bgm09" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#302b22"/><stop offset="56%" stop-color="#111826"/><stop offset="100%" stop-color="#070b13"/>
+    </radialGradient>
+    <linearGradient id="bm09" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d699"/><stop offset="55%" stop-color="#b89254"/><stop offset="100%" stop-color="#6b5128"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgm09)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bm09)" stroke-width="1.2"/>
+  <path d="M14 22 L14 14 L22 14 M226 22 L226 14 L218 14 M14 134 L14 142 L22 142 M226 134 L226 142 L218 142" fill="none" stroke="#b59a74" stroke-width="1.2"/>
+  <!-- Digital Hourglass Frozen in Eternal Now -->
+  <line x1="88" y1="26" x2="152" y2="26" stroke="url(#bm09)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="88" y1="110" x2="152" y2="110" stroke="url(#bm09)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="94,28 146,28 120,68" fill="#7cc4e8" fill-opacity="0.16" stroke="url(#bm09)" stroke-width="1.5"/>
+  <polygon points="120,68 146,108 94,108" fill="#b59a74" fill-opacity="0.22" stroke="url(#bm09)" stroke-width="1.5"/>
+  <!-- Suspended Pixel Sand & Infinity Loop -->
+  <path d="M96 68 C96 58 110 58 120 68 C130 78 144 78 144 68 C144 58 130 58 120 68 C110 78 96 78 96 68 Z" fill="none" stroke="#7cc4e8" stroke-width="1.4" opacity="0.85"/>
+  <circle cx="120" cy="68" r="4" fill="#f2d699"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.2" letter-spacing="1.8">III.09 · ETERNITY-OS · JORD</text>
+</svg>

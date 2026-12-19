@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Ærkeenglen Gabriel">
+  <defs>
+    <radialGradient id="bg02" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#293852"/>
+      <stop offset="58%" stop-color="#141e30"/>
+      <stop offset="100%" stop-color="#09101d"/>
+    </radialGradient>
+    <radialGradient id="halo02" cx="50%" cy="44%" r="36%">
+      <stop offset="0%" stop-color="#dce5f2" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#dce5f2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brass02" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4dca5"/>
+      <stop offset="55%" stop-color="#c9994a"/>
+      <stop offset="100%" stop-color="#8b652b"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bg02)"/>
+  <circle cx="120" cy="68" r="64" fill="url(#halo02)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#brass02)" stroke-width="1.2" opacity="0.85"/>
+  <rect x="11" y="11" width="218" height="134" rx="4" fill="none" stroke="#dce5f2" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.45"/>
+  <!-- Airy Halo -->
+  <circle cx="120" cy="66" r="35" fill="none" stroke="#dce5f2" stroke-width="0.85" opacity="0.6"/>
+  <circle cx="120" cy="66" r="24" fill="none" stroke="#dfaa5b" stroke-width="0.7" stroke-dasharray="2 3" opacity="0.65"/>
+  <!-- Wings -->
+  <g fill="none" stroke="#dce5f2" stroke-width="1.25" stroke-linecap="round" opacity="0.8">
+    <path d="M104 72 C78 52 50 48 28 56 C46 66 68 72 94 78"/>
+    <path d="M102 80 C76 72 52 76 38 86 C58 88 78 88 98 86"/>
+    <path d="M136 72 C162 52 190 48 212 56 C194 66 172 72 146 78"/>
+    <path d="M138 80 C164 72 188 76 202 86 C182 88 162 88 142 86"/>
+  </g>
+  <!-- Heraldic Trumpet -->
+  <g transform="rotate(-18 120 68)">
+    <path d="M68 68 L142 64 L164 51 L164 85 L142 72 L68 68 Z" fill="url(#brass02)" stroke="#f6e7c4" stroke-width="1"/>
+    <ellipse cx="164" cy="68" rx="4.5" ry="17" fill="#172336" stroke="#f6e7c4" stroke-width="1.1"/>
+    <!-- Sound waves -->
+    <path d="M174 56 C181 62 181 74 174 80" fill="none" stroke="#dce5f2" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M181 49 C191 58 191 78 181 87" fill="none" stroke="#dce5f2" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  <!-- White Lily Emblem -->
+  <g transform="translate(120 96)">
+    <line x1="0" y1="0" x2="0" y2="20" stroke="#9fc4aa" stroke-width="1.4"/>
+    <path d="M0 0 C-10 -6 -12 -18 0 -24 C12 -18 10 -6 0 0 Z" fill="#eef4fc" stroke="#c9994a" stroke-width="0.9"/>
+    <path d="M0 -2 C-14 -4 -20 -12 -16 -18 C-8 -16 -4 -10 0 -2 Z" fill="#dce5f2" opacity="0.9"/>
+    <path d="M0 -2 C14 -4 20 -12 16 -18 C8 -16 4 -10 0 -2 Z" fill="#dce5f2" opacity="0.9"/>
+  </g>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.2">I.02 · GABRIEL · LUFT</text>
+</svg>

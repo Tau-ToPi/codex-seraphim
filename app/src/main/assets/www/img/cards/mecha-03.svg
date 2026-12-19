@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Synapse">
+  <defs>
+    <radialGradient id="bgm03" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#143c32"/><stop offset="56%" stop-color="#101b2a"/><stop offset="100%" stop-color="#070c16"/>
+    </radialGradient>
+    <linearGradient id="bm03" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d699"/><stop offset="55%" stop-color="#c49448"/><stop offset="100%" stop-color="#6e5329"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgm03)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bm03)" stroke-width="1.2"/>
+  <path d="M14 22 L14 14 L22 14 M226 22 L226 14 L218 14 M14 134 L14 142 L22 142 M226 134 L226 142 L218 142" fill="none" stroke="#48b884" stroke-width="1.2"/>
+  <!-- Neural Halo Lattice -->
+  <circle cx="120" cy="54" r="34" fill="none" stroke="#48b884" stroke-width="1" stroke-dasharray="4 3"/>
+  <g stroke="#48b884" stroke-width="0.9" opacity="0.7">
+    <line x1="86" y1="54" x2="54" y2="42"/><line x1="154" y1="54" x2="186" y2="42"/>
+    <line x1="90" y1="74" x2="56" y2="86"/><line x1="150" y1="74" x2="184" y2="86"/>
+  </g>
+  <!-- Meditating Geometric Machine-Buddha -->
+  <polygon points="120,28 134,42 130,62 110,62 106,42" fill="#13242b" stroke="url(#bm03)" stroke-width="1.5"/>
+  <circle cx="120" cy="44" r="4" fill="#9be3be"/>
+  <path d="M104 66 L136 66 L152 106 L88 106 Z" fill="#13242b" stroke="url(#bm03)" stroke-width="1.5"/>
+  <path d="M74 112 L166 112 L152 100 L88 100 Z" fill="#1b3033" stroke="#48b884" stroke-width="1.2"/>
+  <line x1="120" y1="66" x2="120" y2="106" stroke="#48b884" stroke-width="1.1"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.0">III.03 · SYNAPSE · ÆTER</text>
+</svg>

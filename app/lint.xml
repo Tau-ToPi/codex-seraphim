@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Adaptive icon foreground art is masked by the OS launcher on API 26+ -->
+    <issue id="IconLauncherShape">
+        <ignore regexp=".*ic_launcher_foreground_art\.png" />
+    </issue>
+</lint>

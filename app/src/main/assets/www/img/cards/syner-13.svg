@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Profetien om den Radikale Transformation">
+  <defs>
+    <radialGradient id="bgs13" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#572414"/><stop offset="56%" stop-color="#171b2d"/><stop offset="100%" stop-color="#070c18"/>
+    </radialGradient>
+    <linearGradient id="bs13" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae4a4"/><stop offset="55%" stop-color="#e3743b"/><stop offset="100%" stop-color="#87421c"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgs13)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bs13)" stroke-width="1.2"/>
+  <!-- Alchemical Rising Phoenix of Transformation -->
+  <g fill="#e3743b" fill-opacity="0.28" stroke="url(#bs13)" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M120 74 C92 50 60 36 36 42 C52 60 76 74 108 82 Z"/>
+    <path d="M120 74 C148 50 180 36 204 42 C188 60 164 74 132 82 Z"/>
+  </g>
+  <path d="M120 26 C128 42 128 66 120 96 C112 66 112 42 120 26 Z" fill="#fae4a4" stroke="#e3743b" stroke-width="1.2"/>
+  <!-- Shattered Chrysalis Base -->
+  <path d="M98 110 L108 94 L120 104 L132 94 L142 110" fill="none" stroke="url(#bs13)" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="8.8" letter-spacing="1.4">IV.13 · TRANSFORMATION · ILD</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Nyx-Network">
+  <defs>
+    <radialGradient id="bgm11" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#153752"/><stop offset="56%" stop-color="#0f192d"/><stop offset="100%" stop-color="#070c16"/>
+    </radialGradient>
+    <linearGradient id="bm11" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d699"/><stop offset="55%" stop-color="#c49448"/><stop offset="100%" stop-color="#6e5329"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgm11)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bm11)" stroke-width="1.2"/>
+  <path d="M14 22 L14 14 L22 14 M226 22 L226 14 L218 14 M14 134 L14 142 L22 142 M226 134 L226 142 L218 142" fill="none" stroke="#4ba3d6" stroke-width="1.2"/>
+  <!-- Lunar Satellite Orbit & Sonar Arcs -->
+  <ellipse cx="120" cy="68" rx="64" ry="24" fill="none" stroke="#4ba3d6" stroke-width="1" stroke-dasharray="5 4" opacity="0.72"/>
+  <path d="M150 32 A20 20 0 1 0 172 60 A15 15 0 1 1 150 32 Z" fill="#7cc4e8" opacity="0.85"/>
+  <!-- Stylized Feminine Cyber-Profile -->
+  <path d="M104 34 C122 34 132 46 132 62 L138 72 L130 78 L130 90 C128 96 120 98 114 98 L114 110 L92 110 L92 86 C86 74 88 34 104 34 Z" fill="#132238" stroke="url(#bm11)" stroke-width="1.5"/>
+  <g stroke="#7cc4e8" stroke-width="1" opacity="0.85">
+    <line x1="94" y1="54" x2="118" y2="54"/><line x1="94" y1="66" x2="112" y2="66"/><line x1="94" y1="78" x2="116" y2="78"/>
+    <circle cx="118" cy="54" r="2.2" fill="#7cc4e8"/><circle cx="112" cy="66" r="2.2" fill="#f2d699"/>
+  </g>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.2" letter-spacing="1.7">III.11 · NYX-NETWORK · VAND</text>
+</svg>

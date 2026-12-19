@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Ærkeenglen Zadkiel">
+  <defs>
+    <radialGradient id="bg07" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#2c244d"/>
+      <stop offset="56%" stop-color="#141e33"/>
+      <stop offset="100%" stop-color="#09101d"/>
+    </radialGradient>
+    <radialGradient id="halo07" cx="50%" cy="44%" r="38%">
+      <stop offset="0%" stop-color="#9e7ce0" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#4ba3d6" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#4ba3d6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brass07" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d79e"/>
+      <stop offset="55%" stop-color="#c99746"/>
+      <stop offset="100%" stop-color="#876026"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bg07)"/>
+  <circle cx="120" cy="68" r="64" fill="url(#halo07)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#brass07)" stroke-width="1.2" opacity="0.85"/>
+  <rect x="11" y="11" width="218" height="134" rx="4" fill="none" stroke="#4ba3d6" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.48"/>
+  <!-- Crescent of Mercy -->
+  <path d="M100 30 A24 24 0 1 0 140 30 A19 19 0 1 1 100 30 Z" fill="#c7b2f2" opacity="0.85"/>
+  <!-- Violet Flame Starlight -->
+  <path d="M120 26 L123 36 L132 39 L123 42 L120 52 L117 42 L108 39 L117 36 Z" fill="#7cc4e8"/>
+  <!-- Wings -->
+  <g fill="none" stroke="#9e7ce0" stroke-width="1.25" stroke-linecap="round" opacity="0.72">
+    <path d="M96 68 C70 50 44 54 32 68 C48 76 70 80 94 78"/>
+    <path d="M144 68 C170 50 196 54 208 68 C192 76 170 80 146 78"/>
+  </g>
+  <!-- Chalice of Forgiveness -->
+  <path d="M98 56 L142 56 C140 76 132 86 120 88 C108 86 100 76 98 56 Z" fill="#1b243c" stroke="url(#brass07)" stroke-width="1.6"/>
+  <path d="M102 62 L138 62 C136 74 129 82 120 84 C111 82 104 74 102 62 Z" fill="#4ba3d6" fill-opacity="0.42"/>
+  <line x1="120" y1="88" x2="120" y2="110" stroke="url(#brass07)" stroke-width="2.6"/>
+  <path d="M104 112 L136 112" stroke="url(#brass07)" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.2">I.07 · ZADKIEL · VAND</text>
+</svg>

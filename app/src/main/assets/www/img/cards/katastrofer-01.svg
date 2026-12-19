@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Vulkanudbrud">
+  <defs>
+    <radialGradient id="bgk01" cx="50%" cy="38%" r="64%">
+      <stop offset="0%" stop-color="#612512"/><stop offset="56%" stop-color="#191622"/><stop offset="100%" stop-color="#080a10"/>
+    </radialGradient>
+    <linearGradient id="bk01" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7da96"/><stop offset="55%" stop-color="#cc7e36"/><stop offset="100%" stop-color="#783718"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgk01)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bk01)" stroke-width="1.2"/>
+  <!-- Erupting Ash & Lava Plume -->
+  <path d="M98 46 C86 30 100 18 120 22 C140 18 154 30 142 46" fill="#2c242b" stroke="#e3743b" stroke-width="1" opacity="0.85"/>
+  <path d="M120 26 C128 38 128 52 120 62 C112 52 112 38 120 26 Z" fill="#fae29e"/>
+  <path d="M120 34 C125 42 125 52 120 58 C115 52 115 42 120 34 Z" fill="#e3743b"/>
+  <!-- Obsidian Volcano Cone & Flowing Lava -->
+  <polygon points="48,112 106,58 134,58 192,112" fill="#151319" stroke="url(#bk01)" stroke-width="1.6"/>
+  <path d="M114 60 C110 74 102 86 92 106 M126 60 C130 76 138 88 148 106" fill="none" stroke="#e3743b" stroke-width="2.2" stroke-linecap="round"/>
+  <g fill="#fae29e"><circle cx="96" cy="34" r="1.8"/><circle cx="144" cy="34" r="1.8"/><circle cx="110" cy="24" r="1.5"/><circle cx="132" cy="26" r="1.5"/></g>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.2" letter-spacing="1.8">V.01 · VULKANUDBRUD · ILD</text>
+</svg>

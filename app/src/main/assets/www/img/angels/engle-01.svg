@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Ærkeenglen Mikael">
+  <defs>
+    <radialGradient id="bg01" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#4d2415"/>
+      <stop offset="55%" stop-color="#172033"/>
+      <stop offset="100%" stop-color="#09101d"/>
+    </radialGradient>
+    <radialGradient id="halo01" cx="50%" cy="42%" r="36%">
+      <stop offset="0%" stop-color="#e3743b" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#e3743b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brass01" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d28f"/>
+      <stop offset="50%" stop-color="#c99645"/>
+      <stop offset="100%" stop-color="#8b6226"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bg01)"/>
+  <circle cx="120" cy="68" r="64" fill="url(#halo01)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#brass01)" stroke-width="1.2" opacity="0.85"/>
+  <rect x="11" y="11" width="218" height="134" rx="4" fill="none" stroke="#e3743b" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.45"/>
+  <!-- Sacred Sunburst Halo -->
+  <circle cx="120" cy="64" r="34" fill="none" stroke="#dfaa5b" stroke-width="0.9" opacity="0.65"/>
+  <circle cx="120" cy="64" r="27" fill="none" stroke="#e3743b" stroke-width="0.7" stroke-dasharray="2 3" opacity="0.65"/>
+  <!-- Seraphic Wings -->
+  <g fill="none" stroke="url(#brass01)" stroke-width="1.35" stroke-linecap="round" opacity="0.88">
+    <path d="M108 72 C84 52 54 44 30 48 C46 60 66 68 92 76"/>
+    <path d="M104 78 C78 66 52 66 36 74 C54 80 74 84 96 86"/>
+    <path d="M102 84 C82 82 62 88 50 98 C68 98 84 94 100 92"/>
+    <path d="M132 72 C156 52 186 44 210 48 C194 60 174 68 148 76"/>
+    <path d="M136 78 C162 66 188 66 204 74 C186 80 166 84 144 86"/>
+    <path d="M138 84 C158 82 178 88 190 98 C172 98 156 94 140 92"/>
+  </g>
+  <!-- Shield of Order -->
+  <path d="M120 42 L140 50 L137 78 C135 90 128 98 120 104 C112 98 105 90 103 78 L100 50 Z" fill="#131c2e" stroke="url(#brass01)" stroke-width="1.4"/>
+  <!-- Flaming Sword -->
+  <path d="M120 20 L124 38 L122 86 L120 92 L118 86 L116 38 Z" fill="#f7e2b5" stroke="#e3743b" stroke-width="0.9"/>
+  <path d="M114 32 C108 42 115 50 112 58 C109 64 115 70 115 76" fill="none" stroke="#e3743b" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M126 32 C132 42 125 50 128 58 C131 64 125 70 125 76" fill="none" stroke="#e3743b" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M104 94 L136 94" stroke="url(#brass01)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="120" y1="94" x2="120" y2="114" stroke="url(#brass01)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="120" cy="117" r="3.2" fill="#e3743b" stroke="#f3d28f" stroke-width="1"/>
+  <!-- Caption -->
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.2">I.01 · MIKAEL · ILD</text>
+</svg>

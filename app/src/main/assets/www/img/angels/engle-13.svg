@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Ærkeenglen Jeremiel">
+  <defs>
+    <radialGradient id="bg13" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#173a37"/>
+      <stop offset="56%" stop-color="#141e33"/>
+      <stop offset="100%" stop-color="#09101d"/>
+    </radialGradient>
+    <radialGradient id="halo13" cx="50%" cy="44%" r="38%">
+      <stop offset="0%" stop-color="#48b884" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#9e7ce0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#48b884" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brass13" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5dca0"/>
+      <stop offset="55%" stop-color="#c99746"/>
+      <stop offset="100%" stop-color="#876024"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bg13)"/>
+  <circle cx="120" cy="64" r="64" fill="url(#halo13)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#brass13)" stroke-width="1.2" opacity="0.85"/>
+  <rect x="11" y="11" width="218" height="134" rx="4" fill="none" stroke="#48b884" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.5"/>
+  <!-- Prophetic Rays -->
+  <g stroke="#9be3be" stroke-width="0.9" opacity="0.62">
+    <line x1="120" y1="20" x2="120" y2="34"/><line x1="76" y1="30" x2="88" y2="42"/><line x1="164" y1="30" x2="152" y2="42"/>
+    <line x1="56" y1="62" x2="72" y2="62"/><line x1="184" y1="62" x2="168" y2="62"/>
+  </g>
+  <!-- Visionary Vesica Piscis Eye -->
+  <path d="M74 62 Q120 30 166 62 Q120 94 74 62 Z" fill="#101b2e" stroke="url(#brass13)" stroke-width="1.6"/>
+  <circle cx="120" cy="62" r="16" fill="#48b884" fill-opacity="0.34" stroke="#9be3be" stroke-width="1.3"/>
+  <circle cx="120" cy="62" r="7.5" fill="#f5dca0"/>
+  <circle cx="120" cy="62" r="3" fill="#0d1726"/>
+  <!-- Dream & Prophecy Starlight Arc -->
+  <path d="M72 96 Q120 114 168 96" fill="none" stroke="url(#brass13)" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <path d="M120 94 L122 101 L129 103 L122 105 L120 112 L118 105 L111 103 L118 101 Z" fill="#9be3be"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.0">I.13 · JEREMIEL · ÆTER</text>
+</svg>

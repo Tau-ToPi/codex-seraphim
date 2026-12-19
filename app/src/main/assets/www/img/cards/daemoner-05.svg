@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Azazel">
+  <defs>
+    <radialGradient id="bgd05" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#542514"/><stop offset="56%" stop-color="#191621"/><stop offset="100%" stop-color="#080910"/>
+    </radialGradient>
+    <radialGradient id="hd05" cx="50%" cy="46%" r="38%">
+      <stop offset="0%" stop-color="#e3743b" stop-opacity="0.52"/><stop offset="100%" stop-color="#e3743b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bd05" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5d592"/><stop offset="55%" stop-color="#c8863c"/><stop offset="100%" stop-color="#7a3e1b"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgd05)"/>
+  <circle cx="120" cy="68" r="64" fill="url(#hd05)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bd05)" stroke-width="1.2" opacity="0.88"/>
+  <rect x="11" y="11" width="218" height="134" rx="4" fill="none" stroke="#e3743b" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.48"/>
+  <!-- Crossed Forged Blades -->
+  <g stroke="url(#bd05)" stroke-width="2.2" stroke-linecap="round">
+    <line x1="76" y1="28" x2="164" y2="92"/><line x1="164" y1="28" x2="76" y2="92"/>
+  </g>
+  <!-- Forge Sparks -->
+  <g fill="#f9e3a8">
+    <circle cx="120" cy="34" r="2.2"/><circle cx="102" cy="42" r="1.5"/><circle cx="138" cy="42" r="1.5"/>
+    <circle cx="90" cy="58" r="1.6"/><circle cx="150" cy="58" r="1.6"/>
+  </g>
+  <!-- Blacksmith Anvil of Forbidden Craft -->
+  <path d="M74 78 L166 78 C164 88 152 92 142 94 L148 110 L92 110 L98 94 C86 92 78 88 74 78 Z" fill="#1b1822" stroke="url(#bd05)" stroke-width="1.6"/>
+  <path d="M120 46 C126 56 126 68 120 74 C114 68 114 56 120 46 Z" fill="#e3743b"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.2">II.05 · AZAZEL · ILD</text>
+</svg>

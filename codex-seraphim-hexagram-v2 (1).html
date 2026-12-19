@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codex Seraphim — Hexagram-Katalysator (F = 666 Hz &amp; A = 111 Hz)</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-abyss: #090d16;
+      --bg-basalt: #0f1624;
+      --bg-slate: #152034;
+      --bg-raised: #1c2b45;
+      --ink-parchment: #f3ece0;
+      --ink-muted: #9aa8c2;
+      --brass: #dfa858;
+      --brass-soft: rgba(223, 168, 88, 0.16);
+      --seraph-cyan: #76c5e8;
+      --line-subtle: #23324f;
+      --line-brass: #4a3d28;
+
+      --el-ild: #e87736;
+      --el-jord: #141923;
+      --el-jord-rim: #7788a8;
+      --el-luft: #efeae0;
+      --el-vand: #58a6eb;
+      --el-aeter: #3ec488;
+      --el-stemning: #e5b84b;
+
+      --font-display: 'EB Garamond', serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(223, 168, 88, 0.14), transparent 50%),
+        var(--bg-abyss);
+      color: var(--ink-parchment);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .codex-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .codex-header {
+      background: linear-gradient(180deg, var(--bg-slate) 0%, var(--bg-basalt) 100%);
+      border: 1px solid var(--line-brass);
+      border-radius: 6px;
+      padding: 1.5rem;
+      box-shadow: inset 0 1px 0 rgba(243, 236, 224, 0.08);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--seraph-cyan);
+      margin-bottom: 0.4rem;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--ink-parchment);
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      line-height: 1.1;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--brass);
+    }
+
+    .subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-top: 0.5rem;
+    }
+
+    .lead {
+      color: var(--ink-muted);
+      max-width: 82ch;
+      margin: 0.75rem 0 0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line-subtle);
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.5rem 0.8rem;
+      min-height: 36px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 80ms ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-brass {
+      background: var(--brass);
+      color: var(--bg-abyss);
+      border: 1px solid var(--brass);
+      font-weight: 600;
+    }
+
+    .btn-cyan {
+      background: rgba(118, 197, 232, 0.16);
+      color: var(--seraph-cyan);
+      border: 1px solid var(--seraph-cyan);
+      font-weight: 600;
+    }
+
+    .btn-ghost {
+      background: var(--bg-basalt);
+      color: var(--ink-muted);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-raised);
+      color: var(--ink-parchment);
+    }
+
+    .btn-ghost.is-active {
+      background: var(--brass-soft);
+      color: var(--brass);
+      border-color: var(--brass);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-basalt);
+      border: 1px solid var(--line-subtle);
+      border-radius: 6px;
+      padding: 1.35rem;
+      box-shadow: inset 0 1px 0 rgba(243, 236, 224, 0.05);
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .card-head h2 { font-size: 1.4rem; }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    .stage-box {
+      background: var(--bg-abyss);
+      border: 1px solid var(--line-subtle);
+      border-radius: 6px;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .stage-svg-wrap {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
+      user-select: none;
+    }
+
+    #seraph-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .node-hit { cursor: pointer; }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-basalt);
+      border: 1px solid var(--line-subtle);
+      border-radius: 4px;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    select.codex-select, input[type="range"].codex-range {
+      background: var(--bg-abyss);
+      color: var(--ink-parchment);
+      border: 1px solid var(--line-subtle);
+      border-radius: 4px;
+      padding: 0.32rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+    }
+
+    /* Slot Matrix for the 6 Star Vertices */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .slot-col-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.45rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .slot-card {
+      background: var(--bg-abyss);
+      border: 1px solid var(--line-subtle);
+      border-radius: 4px;
+      padding: 0.6rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.5rem;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .slot-card.is-active {
+      border-color: var(--brass);
+      background: var(--bg-slate);
+    }
+
+    .slot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .slot-pos {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .slot-play-btn {
+      appearance: none;
+      background: var(--bg-raised);
+      color: var(--seraph-cyan);
+      border: 1px solid var(--line-subtle);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.2rem 0.5rem;
+      cursor: pointer;
+    }
+
+    .slot-play-btn:hover { border-color: var(--seraph-cyan); }
+
+    .slot-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+    }
+
+    .detail-box {
+      margin-top: 0.85rem;
+      background: var(--bg-abyss);
+      border: 1px solid var(--line-subtle);
+      border-radius: 4px;
+      padding: 0.9rem;
+    }
+
+    .detail-box h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+    .detail-box p { margin: 0.25rem 0 0; color: var(--ink-muted); font-size: 0.92rem; }
+
+    .ratio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.6rem;
+    }
+
+    .ratio-box {
+      background: var(--bg-abyss);
+      border: 1px solid var(--line-subtle);
+      border-radius: 4px;
+      padding: 0.75rem;
+    }
+
+    .ratio-box h4 {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brass);
+      margin: 0 0 0.35rem;
+    }
+
+    .ratio-item {
+      font-size: 0.84rem;
+      color: var(--ink-parchment);
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed var(--line-subtle);
+    }
+
+    .ratio-item:last-child { border-bottom: 0; }
+    .ratio-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.1rem 0.38rem;
+      border-radius: 3px;
+      background: rgba(118, 197, 232, 0.14);
+      color: var(--seraph-cyan);
+      margin-right: 0.35rem;
+    }
+
+    .tone-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      margin-top: 0.4rem;
+    }
+
+    .tone-table th, .tone-table td {
+      padding: 0.48rem 0.5rem;
+      border-bottom: 1px solid var(--line-subtle);
+      text-align: left;
+    }
+
+    .tone-table th {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brass);
+    }
+
+    .tone-table tr { cursor: pointer; }
+    .tone-table tr:hover { background: var(--bg-slate); }
+    .tone-table tr.is-playing { background: rgba(223, 168, 88, 0.16); }
+
+    .mono { font-family: var(--font-mono); }
+
+    .elevate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .elevate-card {
+      background: var(--bg-abyss);
+      border: 1px solid var(--line-subtle);
+      border-radius: 4px;
+      padding: 0.7rem;
+      cursor: pointer;
+    }
+
+    .elevate-card:hover { border-color: var(--brass); background: var(--bg-slate); }
+    .elevate-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin: 0.15rem 0;
+      font-weight: 500;
+    }
+    .elevate-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .codex-footer {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    @media (max-width: 980px) {
+      .grid-2, .slot-grid, .ratio-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .elevate-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="codex-shell">
+    <header class="codex-header">
+      <div class="eyebrow">CODEX SERAPHIM · FRI ELEMENT- &amp; TONEPLACERING · F = 666,00 HZ &amp; A = 111,00 HZ</div>
+      <h1>Codex Seraphim — <em>Seksstjernens Frekvens- &amp; Ophøjelsesmotor</em></h1>
+      <div class="subtitle">PLACER DE 6 ELEMENTER OG TONER FRIT PÅ TREKANTERNE · MÅL (1:1), (2:1) OG HARMONISK OPHØJELSE</div>
+      <p class="lead">
+        Skalaen er opstillet i trinrækkefølgen med <strong>F = 666,00 Hz</strong> som første tone og <strong>A = 111,00 Hz</strong> som grundankeret (<code>666 / 6 = 111 Hz</code>). Placér de 4 klassiske elementer (<strong>Ild, Jord, Luft, Vand</strong>) samt <strong>Stemningen</strong> og <strong>Æterisk</strong> frit i de 6 hjørner af den opadvendte ($\Delta$) og nedadvendte ($
+abla$) trekant, og hør hvordan deres frekvensforhold og ophøjelser påvirker hinanden.
+      </p>
+      <div class="toolbar">
+        <button type="button" class="btn btn-brass" onclick="playTriangleChord('up')">Spil Opadvendt Trekant (Δ)</button>
+        <button type="button" class="btn btn-cyan" onclick="playTriangleChord('down')">Spil Nedadvendt Trekant (∇)</button>
+        <button type="button" class="btn btn-ghost" onclick="playBothTriangles()">Spil Hele Seksstjernen (6 Stemmer)</button>
+        <button type="button" class="btn btn-ghost" onclick="playScaleSequential()">Spil Skala (F 666 &rarr; A 111)</button>
+        <button type="button" class="btn btn-ghost" id="btn-drone" onclick="toggleDrone()">Basis-Drone: 111 / 666 Hz (Fra)</button>
+        <button type="button" class="btn btn-ghost" onclick="swapSpiritElements()">Byt Stemning &amp; Æterisk</button>
+        <button type="button" class="btn btn-ghost" onclick="rotateTriangles(60)">Rotér Stjerne +60°</button>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <div class="stack">
+        <section class="card" aria-labelledby="segl-heading">
+          <div class="card-head">
+            <h2 id="segl-heading">Spilbar Seksstjerne &amp; Samspils-Geometri</h2>
+            <span class="tag" id="active-readout">KLIK PÅ ET HJØRNE ELLER EN TREKANT</span>
+          </div>
+
+          <div class="stage-box">
+            <div class="stage-svg-wrap">
+              <svg id="seraph-svg" viewBox="-230 -230 460 460" role="img" aria-label="Spilbar seksstjerne med frit placerede elementer">
+                <defs>
+                  <radialGradient id="eye-halo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#dfa858" stop-opacity="0.34" />
+                    <stop offset="65%" stop-color="#76c5e8" stop-opacity="0.09" />
+                    <stop offset="100%" stop-color="#090d16" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Woodcut rings -->
+                <circle cx="0" cy="0" r="212" fill="none" stroke="#23324f" stroke-width="1.2" stroke-dasharray="4 4" />
+                <circle cx="0" cy="0" r="186" fill="none" stroke="#4a3d28" stroke-width="1.2" />
+                <circle cx="0" cy="0" r="148" fill="none" stroke="#23324f" stroke-width="1" />
+
+                <!-- Dynamic harmonic connection lines -->
+                <g id="resonance-lines"></g>
+
+                <g id="rotatable-segl">
+                  <polygon id="tri-up" points="" fill="rgba(232, 119, 54, 0.11)" stroke="#dfa858" stroke-width="2.2" style="cursor:pointer" onclick="playTriangleChord('up')" />
+                  <polygon id="tri-down" points="" fill="rgba(88, 166, 235, 0.11)" stroke="#76c5e8" stroke-width="2.2" style="cursor:pointer" onclick="playTriangleChord('down')" />
+                  <g id="segl-nodes"></g>
+                </g>
+
+                <!-- All-Seeing Eye Center: 111 Hz / 666 Hz Axis -->
+                <g style="cursor:pointer" onclick="playAxisPulse()">
+                  <circle cx="0" cy="0" r="46" fill="url(#eye-halo)" />
+                  <path d="M -35 0 Q 0 -24 35 0 Q 0 24 -35 0 Z" fill="#0f1624" stroke="#dfa858" stroke-width="1.8" />
+                  <circle id="eye-iris" cx="0" cy="0" r="11" fill="#1c2b45" stroke="#76c5e8" stroke-width="1.5" />
+                  <circle cx="0" cy="0" r="4.5" fill="#dfa858" />
+                  <circle cx="-1.5" cy="-1.5" r="1.4" fill="#f3ece0" />
+                  <text x="0" y="34" text-anchor="middle" fill="#dfa858" font-family="JetBrains Mono, monospace" font-size="8">AKSE 111 : 666</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="audio-controls">
+              <div class="control-group">
+                <label for="wave-select">Klangfarve:</label>
+                <select id="wave-select" class="codex-select">
+                  <option value="seraph">Serafisk Klokke + Overtoner</option>
+                  <option value="triangle">Varm Trekantbølge</option>
+                  <option value="sine">Ren Sinus (Kymatisk)</option>
+                  <option value="sawtooth">Mekanisk Messing (Sol-Mechanica)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="decay-range">Efterklang:</label>
+                <input id="decay-range" class="codex-range" type="range" min="0.5" max="3.4" step="0.1" value="1.8">
+              </div>
+              <button type="button" class="btn btn-ghost" onclick="stopAllSound()" style="min-height: 32px; padding: 0.3rem 0.65rem;">Stilhed</button>
+            </div>
+
+            <div class="codex-footer">
+              <span>TASTER: [1–6] SPIL HJØRNE 1–6 · [U] OPADVENDT Δ · [N] NEDADVENDT ∇</span>
+              <span id="rotation-status">ROTATION: 0°</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="slots-heading">
+          <div class="card-head">
+            <h2 id="slots-heading">Fri Placering af De 6 Elementer &amp; Toner</h2>
+            <span class="tag">VÆLG ELEMENT OG TONE I HVERT HJØRNE</span>
+          </div>
+
+          <div class="slot-grid">
+            <div>
+              <div class="slot-col-title" style="color: var(--brass);">Den Opadvendte Trekant (Δ · Aktiv / Transcenderende)</div>
+              <div id="slots-up"></div>
+            </div>
+            <div>
+              <div class="slot-col-title" style="color: var(--seraph-cyan);">Den Nedadvendte Trekant (∇ · Receptiv / Manifesterende)</div>
+              <div id="slots-down"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card" aria-labelledby="interaction-heading">
+          <div class="card-head">
+            <h2 id="interaction-heading">Indbyrdes Frekvenspåvirkning: (1:1), (2:1) &amp; Samspil</h2>
+            <span class="tag">LIVE BEREGNING UD FRA DIN OPSTILLING</span>
+          </div>
+
+          <div class="detail-box" style="margin-top:0;">
+            <div class="eyebrow">AKTIVT SAMSPIL MELLEM TREKANTER OG MODSTÅENDE SPIDSER</div>
+            <p id="interaction-summary" style="margin-top:0;"></p>
+          </div>
+
+          <div class="ratio-grid">
+            <div class="ratio-box">
+              <h4>1. Modstående Akser (Δ Spids &harr; ∇ Spids)</h4>
+              <div id="axis-ratios"></div>
+            </div>
+            <div class="ratio-box">
+              <h4>2. Interne Trekant-Forhold &amp; (1:1) / (2:1)</h4>
+              <div id="triangle-ratios"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="scale-heading">
+          <div class="card-head">
+            <h2 id="scale-heading">Skalaens Rækkefølge (F = 666 Hz &rarr; A = 111 Hz)</h2>
+            <span class="tag">KLIK PÅ EN TONE FOR AT HØRE DEN</span>
+          </div>
+
+          <table class="tone-table">
+            <thead>
+              <tr>
+                <th>Trin</th>
+                <th>Tone</th>
+                <th>Frekvens</th>
+                <th>Forhold til A (111 Hz)</th>
+                <th>Rolle i Skalaen</th>
+              </tr>
+            </thead>
+            <tbody id="scale-tbody"></tbody>
+          </table>
+
+          <div class="detail-box">
+            <div class="eyebrow">STRUKTUREL NOTE OM RÆKKEFØLGEN</div>
+            <p style="margin-top:0;">
+              Skalaen begynder i <strong>F (666,00 Hz)</strong> som det strålende udgangspunkt (6. harmoniske over 111 Hz), bevæger sig gennem <strong>G (747,56 Hz)</strong>, <strong>B/H (941,87 Hz)</strong>, <strong>C (997,88 Hz)</strong>, <strong>D (1120,08 Hz)</strong> og <strong>E (1257,25 Hz)</strong>, og lander i <strong>A (111,00 Hz)</strong> som den dybe grundrod (sub-oktav / 1:6-ankeret under 666 Hz).
+            </p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="elevation-heading">
+          <div class="card-head">
+            <h2 id="elevation-heading">Ophøjelse af De 6 Elementer ud fra Basis</h2>
+            <span class="tag">KLIK FOR AT UDLØSE ELEMENTETS OPHØJELSE</span>
+          </div>
+
+          <p style="color: var(--ink-muted); font-size: 0.9rem; margin-top: 0;">
+            Når hvert element har basis i den valgte tone på stjernen ($f_{	ext{basis}}$), løftes dets virkning gennem frekvens-ophøjelse: unison forankring (<strong>1:1</strong>), oktavisk klaring (<strong>2:1</strong>), kvint-bæring (<strong>3:2</strong>) eller den 6-foldige bro mellem <strong>111 Hz</strong> og <strong>666 Hz</strong> (<strong>6:1</strong>).
+          </p>
+
+          <div class="elevate-grid" id="elevation-grid"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="codex-footer">
+      <span>Codex Seraphim · F = 666,00 Hz &amp; A = 111,00 Hz</span>
+      <span>Fri Elementplacering · (1:1) Unison · (2:1) Oktav · (6:1) Serafisk Bro</span>
+    </footer>
+  </div>
+
+  <script>
+    // Skalaens nye rækkefølge: F starter i 666 Hz og A lander i 111 Hz
+    const SCALE_NOTES = [
+      { id: 'F',  symbol: 'f', label: 'F (666,00 Hz)',   short: 'F',   hz: 666.00,  ratioToA: '6 : 1 (6 × 111 Hz)', role: 'Udgangspunktet (Den 6. søjle / Strålende anker)' },
+      { id: 'G',  symbol: 'a', label: 'G (747,56 Hz)',   short: 'G',   hz: 747.56,  ratioToA: '≈ 6,73 : 1',         role: 'Porten (Stor sekund over F)' },
+      { id: 'BH', symbol: 'b', label: 'B/H (941,87 Hz)', short: 'B/H', hz: 941.87,  ratioToA: '≈ 8,49 : 1',         role: 'Spændingen (Tritonus mod F)' },
+      { id: 'C',  symbol: 'c', label: 'C (997,88 Hz)',   short: 'C',   hz: 997.88,  ratioToA: '≈ 8,99 : 1 (≈ 9:1)', role: 'Søjlen (Ren kvint over F)' },
+      { id: 'D',  symbol: 'd', label: 'D (1120,08 Hz)',  short: 'D',   hz: 1120.08, ratioToA: '≈ 10,09 : 1',        role: 'Løftet (Stor sekst over F)' },
+      { id: 'E',  symbol: 'e', label: 'E (1257,25 Hz)',  short: 'E',   hz: 1257.25, ratioToA: '≈ 11,33 : 1',        role: 'Horisonten (Stor septim over F)' },
+      { id: 'A',  symbol: 'A', label: 'A (111,00 Hz)',   short: 'A',   hz: 111.00,  ratioToA: '1 : 1 (Grundrod)',   role: 'Dybdens Rod (Sub-ankeret under 666 Hz)' }
+    ];
+
+    const ELEMENTS_META = {
+      ild: {
+        id: 'ild',
+        name: 'Orange (Ild)',
+        short: 'Ild',
+        color: '#e87736',
+        rim: '#e87736',
+        textCol: '#f3ece0',
+        basePrinciple: 'Drivkraft, vilje og rensende friktion',
+        elevationEffect: 'Når Ild ophøjes fra sin basisfrekvens, forvandles rå, brændende uro til ren skaberkraft og lysende vilje uden at fortære strukturen.'
+      },
+      jord: {
+        id: 'jord',
+        name: 'Sort (Jord)',
+        short: 'Jord',
+        color: '#141923',
+        rim: '#7788a8',
+        textCol: '#f3ece0',
+        basePrinciple: 'Fundament, rå materie og kropslig tyngde',
+        elevationEffect: 'Når Jord ophøjes fra sin basisfrekvens (f.eks. fra A 111 Hz mod F 666 Hz), bliver tung materie til et bærende tempelgulv, der kan rumme høj spænding.'
+      },
+      luft: {
+        id: 'luft',
+        name: 'Hvid (Luft)',
+        short: 'Luft',
+        color: '#efeae0',
+        rim: '#efeae0',
+        textCol: '#090d16',
+        basePrinciple: 'Intellektuel klarhed, struktur og retning',
+        elevationEffect: 'Når Luft ophøjes fra sin basisfrekvens, samles spredte tanker til skarp geometrisk orden og klar resonans.'
+      },
+      vand: {
+        id: 'vand',
+        name: 'Blå (Vand)',
+        short: 'Vand',
+        color: '#58a6eb',
+        rim: '#58a6eb',
+        textCol: '#f3ece0',
+        basePrinciple: 'Følelsesmæssig dybde, intuition og strømning',
+        elevationEffect: 'Når Vand ophøjes fra sin basisfrekvens, løftes bundne følelser og ubevidste mønstre til flydende intuition og rensende ro.'
+      },
+      stemning: {
+        id: 'stemning',
+        name: 'Gul (Stemningen)',
+        short: 'Stemning',
+        color: '#e5b84b',
+        rim: '#e5b84b',
+        textCol: '#090d16',
+        basePrinciple: 'Rummets atmosfære, nærvær og menneskelig form',
+        elevationEffect: 'Når Stemningen ophøjes fra sin basisfrekvens, forvandles flygtige indtryk til et varmt, samlende nærværsfelt mellem krop og ånd.'
+      },
+      aeter: {
+        id: 'aeter',
+        name: 'Grøn (Æterisk)',
+        short: 'Æterisk',
+        color: '#3ec488',
+        rim: '#3ec488',
+        textCol: '#090d16',
+        basePrinciple: 'Ånden, det usagte og kosmisk helhed',
+        elevationEffect: 'Når Æterisk ophøjes fra sin basisfrekvens, bindes alle fem øvrige elementer sammen i en overordnet, helhedsskabende klangbro.'
+      }
+    };
+
+    // 6 frit konfigurerbare hjørner (3 i Opadvendt Δ, 3 i Nedadvendt ∇)
+    let starSlots = [
+      { posId: 0, tri: 'up',   angle: 0,   label: 'Δ Top (Spids 1)',         elementId: 'aeter',    noteId: 'E' },
+      { posId: 1, tri: 'up',   angle: 120, label: 'Δ Højre Bund (Spids 2)',  elementId: 'luft',     noteId: 'C' },
+      { posId: 2, tri: 'up',   angle: 240, label: 'Δ Venstre Bund (Spids 3)',elementId: 'ild',      noteId: 'BH' },
+      { posId: 3, tri: 'down', angle: 180, label: '∇ Bund (Spids 4)',        elementId: 'jord',     noteId: 'A' },
+      { posId: 4, tri: 'down', angle: 300, label: '∇ Venstre Top (Spids 5)', elementId: 'stemning', noteId: 'F' },
+      { posId: 5, tri: 'down', angle: 60,  label: '∇ Højre Top (Spids 6)',   elementId: 'vand',     noteId: 'G' }
+    ];
+
+    let seglAngle = 0;
+    let activeSlotPos = 0;
+    let slotCoords = {};
+    let activeTimers = [];
+
+    // Web Audio API
+    let audioCtx = null;
+    let masterGain = null;
+    let droneOscA = null;
+    let droneOscF = null;
+    let droneGain = null;
+    let droneActive = false;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.28;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playFreq(hz, duration = null, gainScale = 1.0) {
+      ensureAudio();
+      const now = audioCtx.currentTime;
+      const decay = duration || parseFloat(document.getElementById('decay-range').value || '1.8');
+      const timbre = document.getElementById('wave-select').value;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const env = audioCtx.createGain();
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(Math.min(8000, hz * 5), now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(260, hz * 1.5), now + decay);
+
+      if (timbre === 'seraph') {
+        osc1.type = 'triangle';
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(hz, now);
+        osc2.frequency.setValueAtTime(hz * 2, now);
+      } else if (timbre === 'sawtooth') {
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(hz, now);
+        osc2.frequency.setValueAtTime(hz * 0.5, now);
+      } else {
+        osc1.type = timbre;
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(hz, now);
+        osc2.frequency.setValueAtTime(hz * 1.0015, now);
+      }
+
+      const subMix = audioCtx.createGain();
+      subMix.gain.value = 0.28;
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.45 * gainScale, now + 0.025);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+
+      osc1.connect(filter);
+      osc2.connect(subMix);
+      subMix.connect(filter);
+      filter.connect(env);
+      env.connect(masterGain);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + decay + 0.06);
+      osc2.stop(now + decay + 0.06);
+    }
+
+    function toggleDrone() {
+      ensureAudio();
+      const btn = document.getElementById('btn-drone');
+      if (!droneActive) {
+        const now = audioCtx.currentTime;
+        droneOscA = audioCtx.createOscillator();
+        droneOscF = audioCtx.createOscillator();
+        droneGain = audioCtx.createGain();
+
+        droneOscA.type = 'sine';
+        droneOscA.frequency.setValueAtTime(111.0, now);
+
+        droneOscF.type = 'triangle';
+        droneOscF.frequency.setValueAtTime(666.0, now);
+
+        const fMix = audioCtx.createGain();
+        fMix.gain.value = 0.14;
+
+        droneGain.gain.setValueAtTime(0.0001, now);
+        droneGain.gain.linearRampToValueAtTime(0.22, now + 0.45);
+
+        droneOscA.connect(droneGain);
+        droneOscF.connect(fMix);
+        fMix.connect(droneGain);
+        droneGain.connect(masterGain);
+
+        droneOscA.start(now);
+        droneOscF.start(now);
+        droneActive = true;
+        btn.classList.add('is-active');
+        btn.textContent = 'Basis-Drone: 111 / 666 Hz (Til)';
+      } else {
+        stopDrone();
+      }
+    }
+
+    function stopDrone() {
+      if (droneActive && droneOscA && audioCtx) {
+        const now = audioCtx.currentTime;
+        droneGain.gain.cancelScheduledValues(now);
+        droneGain.gain.setValueAtTime(droneGain.gain.value, now);
+        droneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+        droneOscA.stop(now + 0.3);
+        if (droneOscF) droneOscF.stop(now + 0.3);
+      }
+      droneActive = false;
+      const btn = document.getElementById('btn-drone');
+      btn.classList.remove('is-active');
+      btn.textContent = 'Basis-Drone: 111 / 666 Hz (Fra)';
+    }
+
+    function stopAllSound() {
+      activeTimers.forEach(t => clearTimeout(t));
+      activeTimers = [];
+      stopDrone();
+      document.getElementById('resonance-lines').innerHTML = '';
+    }
+
+    function getNote(noteId) {
+      return SCALE_NOTES.find(n => n.id === noteId) || SCALE_NOTES[0];
+    }
+
+    function flashLine(p1, p2, color) {
+      if (!p1 || !p2) return;
+      const layer = document.getElementById('resonance-lines');
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', p1.x);
+      line.setAttribute('y1', p1.y);
+      line.setAttribute('x2', p2.x);
+      line.setAttribute('y2', p2.y);
+      line.setAttribute('stroke', color);
+      line.setAttribute('stroke-width', '2.4');
+      line.setAttribute('stroke-opacity', '0.9');
+      layer.appendChild(line);
+      setTimeout(() => {
+        if (line.parentNode) line.parentNode.removeChild(line);
+      }, 700);
+    }
+
+    function triggerSlot(posId, silent = false) {
+      activeSlotPos = posId;
+      const slot = starSlots[posId];
+      const el = ELEMENTS_META[slot.elementId];
+      const note = getNote(slot.noteId);
+
+      document.getElementById('active-readout').textContent = `${el.short.toUpperCase()} · ${note.short} (${note.hz.toFixed(2)} HZ)`;
+      const iris = document.getElementById('eye-iris');
+      if (iris) iris.setAttribute('stroke', el.rim);
+
+      renderStar();
+      renderSlotControls();
+      renderElevationCards();
+
+      if (!silent) {
+        playFreq(note.hz);
+        flashLine({ x: 0, y: 0 }, slotCoords[posId], el.rim);
+      }
+    }
+
+    function playAxisPulse() {
+      playFreq(111.0, 2.0, 0.85);
+      setTimeout(() => playFreq(666.0, 2.0, 0.55), 80);
+      document.getElementById('active-readout').textContent = 'AKSE-RESONANS: A (111 HZ) + F (666 HZ) · 1:6';
+    }
+
+    function playTriangleChord(tri) {
+      const subset = starSlots.filter(s => s.tri === tri);
+      subset.forEach((slot, idx) => {
+        const note = getNote(slot.noteId);
+        const el = ELEMENTS_META[slot.elementId];
+        setTimeout(() => {
+          playFreq(note.hz, 2.3, 0.55);
+          flashLine({ x: 0, y: 0 }, slotCoords[slot.posId], el.rim);
+        }, idx * 65);
+      });
+      if (subset.length === 3) {
+        flashLine(slotCoords[subset[0].posId], slotCoords[subset[1].posId], '#dfa858');
+        flashLine(slotCoords[subset[1].posId], slotCoords[subset[2].posId], '#dfa858');
+        flashLine(slotCoords[subset[2].posId], slotCoords[subset[0].posId], '#dfa858');
+      }
+      document.getElementById('active-readout').textContent = tri === 'up'
+        ? 'OPADVENDT TREKANT (Δ) · SAMSPIL'
+        : 'NEDADVENDT TREKANT (∇) · SAMSPIL';
+    }
+
+    function playBothTriangles() {
+      starSlots.forEach((slot, idx) => {
+        const note = getNote(slot.noteId);
+        const el = ELEMENTS_META[slot.elementId];
+        setTimeout(() => {
+          playFreq(note.hz, 2.5, 0.36);
+          flashLine({ x: 0, y: 0 }, slotCoords[slot.posId], el.rim);
+        }, idx * 55);
+      });
+      document.getElementById('active-readout').textContent = 'ALLE 6 ELEMENTER · FULDT HEXAGRAM-SAMSPIL';
+    }
+
+    function playScaleSequential() {
+      activeTimers.forEach(t => clearTimeout(t));
+      activeTimers = [];
+      SCALE_NOTES.forEach((n, idx) => {
+        const id = setTimeout(() => {
+          playFreq(n.hz, 1.3, 0.75);
+          document.getElementById('active-readout').textContent = `SKALA TRIN ${idx + 1}: ${n.short} · ${n.hz.toFixed(2)} HZ`;
+          document.querySelectorAll('#scale-tbody tr').forEach((tr, rIdx) => {
+            tr.classList.toggle('is-playing', rIdx === idx);
+          });
+        }, idx * 340);
+        activeTimers.push(id);
+      });
+    }
+
+    function updateSlotElement(posId, newElementId) {
+      starSlots[posId].elementId = newElementId;
+      refreshAll();
+      triggerSlot(posId, false);
+    }
+
+    function updateSlotNote(posId, newNoteId) {
+      starSlots[posId].noteId = newNoteId;
+      refreshAll();
+      triggerSlot(posId, false);
+    }
+
+    function swapSpiritElements() {
+      const sIdx = starSlots.findIndex(s => s.elementId === 'stemning');
+      const aIdx = starSlots.findIndex(s => s.elementId === 'aeter');
+      if (sIdx !== -1 && aIdx !== -1) {
+        starSlots[sIdx].elementId = 'aeter';
+        starSlots[aIdx].elementId = 'stemning';
+      } else {
+        // Hvis brugeren har valgt andre kombinationer, byt hjørne 0 og hjørne 4
+        const tmp = starSlots[0].elementId;
+        starSlots[0].elementId = starSlots[4].elementId;
+        starSlots[4].elementId = tmp;
+      }
+      refreshAll();
+      playBothTriangles();
+    }
+
+    function rotateTriangles(delta) {
+      seglAngle = (seglAngle + delta) % 360;
+      document.getElementById('rotation-status').textContent = `ROTATION: ${seglAngle}°`;
+      renderStar();
+    }
+
+    function pt(r, deg) {
+      const rad = ((deg - 90) * Math.PI) / 180;
+      return { x: +(r * Math.cos(rad)).toFixed(1), y: +(r * Math.sin(rad)).toFixed(1) };
+    }
+
+    function renderStar() {
+      const R = 136;
+      const upSlots = starSlots.filter(s => s.tri === 'up');
+      const dnSlots = starSlots.filter(s => s.tri === 'down');
+
+      const upPts = upSlots.map(s => pt(R, s.angle + seglAngle));
+      const dnPts = dnSlots.map(s => pt(R, s.angle - seglAngle));
+
+      document.getElementById('tri-up').setAttribute('points', upPts.map(p => `${p.x},${p.y}`).join(' '));
+      document.getElementById('tri-down').setAttribute('points', dnPts.map(p => `${p.x},${p.y}`).join(' '));
+
+      slotCoords = {};
+      const nodesHtml = starSlots.map((slot) => {
+        const deg = slot.tri === 'up' ? (slot.angle + seglAngle) : (slot.angle - seglAngle);
+        const p = pt(R, deg);
+        slotCoords[slot.posId] = p;
+
+        const el = ELEMENTS_META[slot.elementId];
+        const note = getNote(slot.noteId);
+        const isSel = activeSlotPos === slot.posId;
+        const stroke = isSel ? '#dfa858' : el.rim;
+
+        return `
+          <g class="node-hit" onpointerdown="triggerSlot(${slot.posId})">
+            <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 24 : 20}" fill="${el.color}" stroke="${stroke}" stroke-width="${isSel ? 2.8 : 1.8}" />
+            <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="${el.textCol}" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11.5">${note.short}</text>
+            <text x="${p.x}" y="${p.y + 34}" text-anchor="middle" fill="#f3ece0" font-family="JetBrains Mono, monospace" font-size="8.2">${el.short.toUpperCase()} · ${note.hz.toFixed(0)}</text>
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById('segl-nodes').innerHTML = nodesHtml;
+    }
+
+    function renderSlotControls() {
+      const renderGroup = (tri) => starSlots.filter(s => s.tri === tri).map(slot => {
+        const el = ELEMENTS_META[slot.elementId];
+        const note = getNote(slot.noteId);
+        const elOptions = Object.values(ELEMENTS_META).map(e =>
+          `<option value="${e.id}" ${e.id === slot.elementId ? 'selected' : ''}>${e.name}</option>`
+        ).join('');
+        const noteOptions = SCALE_NOTES.map(n =>
+          `<option value="${n.id}" ${n.id === slot.noteId ? 'selected' : ''}>${n.label}</option>`
+        ).join('');
+
+        return `
+          <div class="slot-card ${activeSlotPos === slot.posId ? 'is-active' : ''}">
+            <div class="slot-header">
+              <span class="slot-pos">
+                <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${el.color};border:1px solid ${el.rim};margin-right:5px;"></span>
+                ${slot.label}
+              </span>
+              <button type="button" class="slot-play-btn" onclick="triggerSlot(${slot.posId})">${note.hz.toFixed(0)} Hz ▶</button>
+            </div>
+            <div class="slot-controls">
+              <select class="codex-select" aria-label="Element for ${slot.label}" onchange="updateSlotElement(${slot.posId}, this.value)">
+                ${elOptions}
+              </select>
+              <select class="codex-select" aria-label="Tone for ${slot.label}" onchange="updateSlotNote(${slot.posId}, this.value)">
+                ${noteOptions}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('slots-up').innerHTML = renderGroup('up');
+      document.getElementById('slots-down').innerHTML = renderGroup('down');
+    }
+
+    function classifyRatio(f1, f2) {
+      const hi = Math.max(f1, f2);
+      const lo = Math.min(f1, f2);
+      const ratio = hi / lo;
+      const cents = Math.round(1200 * Math.log2(ratio));
+
+      if (Math.abs(ratio - 1.0) < 0.01) {
+        return { tag: '1 : 1 (Unison)', text: 'Fuldkommen samklang: De to elementer smelter sammen i samme svingningstal og forstærker hinanden direkte.' };
+      }
+      if (Math.abs(ratio - 2.0) < 0.03) {
+        return { tag: '2 : 1 (Oktav)', text: 'Oktavisk spejling: Det øvre element løfter det nedre én oktav op i klarhed uden dissonans.' };
+      }
+      if (Math.abs(ratio - 6.0) < 0.05) {
+        return { tag: '6 : 1 (111 ↔ 666 Hz)', text: 'Den serafiske hovedakse: Jordens 111 Hz rod bærer den 6. harmoniske ved 666 Hz som en vertikal søjle.' };
+      }
+      if (Math.abs(ratio - 1.5) < 0.02) {
+        return { tag: '≈ 3 : 2 (Ren Kvint)', text: 'Stabiliserende bæreakse: Skaber åben balance og strukturel ro mellem de to elementer.' };
+      }
+      if (Math.abs(ratio - 1.414) < 0.025) {
+        return { tag: '≈ √2 : 1 (Tritonus)', text: 'Kreativ friktion: Maksimal spænding mellem polerne, som driver transformation og bevægelse.' };
+      }
+      if (Math.abs(ratio - 1.122) < 0.02) {
+        return { tag: '≈ 9 : 8 (Stor Sekund)', text: 'Åbnende skridt: Skubber energien fra hvile ind i bevægelse (port-effekt).' };
+      }
+      if (Math.abs(ratio - 1.888) < 0.03) {
+        return { tag: '≈ 15 : 8 (Stor Septim)', text: 'Høj opdrift mod oktaven: Trækker det lavere element op mod forløsning.' };
+      }
+      return { tag: `${ratio.toFixed(2)} : 1 (${cents} cent)`, text: 'Sammensat harmonisk spænding mellem de to elementers frekvenslag.' };
+    }
+
+    function renderInteractions() {
+      // Modstående par i hexagrammet: (0 <-> 3), (1 <-> 4), (2 <-> 5)
+      const pairs = [
+        [starSlots[0], starSlots[3]],
+        [starSlots[1], starSlots[4]],
+        [starSlots[2], starSlots[5]]
+      ];
+
+      let axisHtml = '';
+      let hasUnison = false;
+      let hasOctave = false;
+      let hasSixToOne = false;
+
+      pairs.forEach(([sA, sB]) => {
+        const elA = ELEMENTS_META[sA.elementId];
+        const elB = ELEMENTS_META[sB.elementId];
+        const nA = getNote(sA.noteId);
+        const nB = getNote(sB.noteId);
+        const info = classifyRatio(nA.hz, nB.hz);
+        if (info.tag.includes('1 : 1')) hasUnison = true;
+        if (info.tag.includes('2 : 1')) hasOctave = true;
+        if (info.tag.includes('6 : 1')) hasSixToOne = true;
+
+        axisHtml += `
+          <div class="ratio-item">
+            <div><span class="ratio-badge">${info.tag}</span><strong>${elA.short} (${nA.short} ${nA.hz.toFixed(0)})</strong> &harr; <strong>${elB.short} (${nB.short} ${nB.hz.toFixed(0)})</strong></div>
+            <div style="color:var(--ink-muted);font-size:0.8rem;margin-top:2px;">${info.text}</div>
+          </div>
+        `;
+      });
+      document.getElementById('axis-ratios').innerHTML = axisHtml;
+
+      // Indre trekant-forhold og generelle (1:1) / (2:1) regler
+      const allSelectedNotes = starSlots.map(s => getNote(s.noteId));
+      const sameNotes = [];
+      for (let i = 0; i < starSlots.length; i++) {
+        for (let j = i + 1; j < starSlots.length; j++) {
+          if (Math.abs(getNote(starSlots[i].noteId).hz - getNote(starSlots[j].noteId).hz) < 0.1) {
+            sameNotes.push(`${ELEMENTS_META[starSlots[i].elementId].short} + ${ELEMENTS_META[starSlots[j].elementId].short} (${getNote(starSlots[i].noteId).short})`);
+          }
+        }
+      }
+
+      document.getElementById('triangle-ratios').innerHTML = `
+        <div class="ratio-item">
+          <div><span class="ratio-badge">1 : 1 UNISON</span><strong>Sammenfald af frekvens</strong></div>
+          <div style="color:var(--ink-muted);font-size:0.8rem;margin-top:2px;">
+            ${sameNotes.length ? `Aktiv 1:1-kobling mellem: <strong>${sameNotes.join(', ')}</strong>. Elementerne deler samme bølgelængde og smelter sammen uden svævning.` : 'Ingen hjørner deler pt. nøjagtig samme tone (1:1). Vælg samme tone i to hjørner for at låse to elementer i unison.'}
+          </div>
+        </div>
+        <div class="ratio-item">
+          <div><span class="ratio-badge">2 : 1 OKTAV</span><strong>Ophøjelse i ren fordobling</strong></div>
+          <div style="color:var(--ink-muted);font-size:0.8rem;margin-top:2px;">
+            Når et element løftes i forholdet <strong>2:1</strong> (f.eks. A 111 Hz &rarr; 222 Hz eller F 666 Hz &rarr; 1332 Hz), bevarer det sin identitet, men skifter fra tung materie til lysende overblik.
+          </div>
+        </div>
+        <div class="ratio-item">
+          <div><span class="ratio-badge">6 : 1 AKSE</span><strong>A (111 Hz) &rarr; F (666 Hz)</strong></div>
+          <div style="color:var(--ink-muted);font-size:0.8rem;margin-top:2px;">
+            Forholdet mellem A (111 Hz) og F (666 Hz) er eksakt <strong>1 : 6</strong> — seks hele svingninger pr. grundsvingning, svarende til stjernens 6 spidser.
+          </div>
+        </div>
+      `;
+
+      const upNames = starSlots.filter(s => s.tri === 'up').map(s => `${ELEMENTS_META[s.elementId].short} (${getNote(s.noteId).short})`).join(', ');
+      const dnNames = starSlots.filter(s => s.tri === 'down').map(s => `${ELEMENTS_META[s.elementId].short} (${getNote(s.noteId).short})`).join(', ');
+
+      document.getElementById('interaction-summary').innerHTML =
+        `Den opadvendte trekant (Δ) bærer <strong>${upNames}</strong>, mens den nedadvendte trekant (∇) forankrer <strong>${dnNames}</strong>. ` +
+        (hasSixToOne ? 'Hovedaksen <strong>111 Hz : 666 Hz (1:6)</strong> spænder direkte gennem stjernens centrum.' : 'Tip: Sæt <strong>A (111 Hz)</strong> og <strong>F (666 Hz)</strong> over for hinanden på en akse for at aktivere den fulde 1:6-søjle.');
+    }
+
+    function renderScaleTable() {
+      document.getElementById('scale-tbody').innerHTML = SCALE_NOTES.map((n, idx) => `
+        <tr onclick="playFreq(${n.hz}, 1.5, 0.85); document.getElementById('active-readout').textContent='SKALA: ${n.short} · ${n.hz.toFixed(2)} HZ';">
+          <td class="mono">${idx + 1}</td>
+          <td class="mono" style="color:var(--seraph-cyan);font-weight:600;">${n.short} (${n.symbol})</td>
+          <td class="mono">${n.hz.toFixed(2)} Hz</td>
+          <td class="mono">${n.ratioToA}</td>
+          <td>${n.role}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderElevationCards() {
+      document.getElementById('elevation-grid').innerHTML = starSlots.map(slot => {
+        const el = ELEMENTS_META[slot.elementId];
+        const basis = getNote(slot.noteId);
+        const octHz = basis.hz * 2;
+        const fifthHz = basis.hz * 1.5;
+
+        return `
+          <div class="elevate-card" onclick="playElevation(${slot.posId})">
+            <div class="eyebrow" style="margin-bottom:2px;">
+              <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${el.color};border:1px solid ${el.rim};margin-right:4px;"></span>
+              ${el.name} · BASIS: ${basis.short} (${basis.hz.toFixed(2)} HZ)
+            </div>
+            <h4>Ophøjelse: ${basis.hz.toFixed(0)} &rarr; ${octHz.toFixed(0)} Hz (2:1)</h4>
+            <p>${el.elevationEffect} <em>(Kvint-løft 3:2 = ${fifthHz.toFixed(1)} Hz)</em></p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function playElevation(posId) {
+      const slot = starSlots[posId];
+      const basis = getNote(slot.noteId);
+      const el = ELEMENTS_META[slot.elementId];
+      activeSlotPos = posId;
+      renderStar();
+      renderSlotControls();
+
+      // Spil basis (1:1), derefter kvint (3:2) og oktav-ophøjelse (2:1)
+      playFreq(basis.hz, 1.6, 0.7);
+      setTimeout(() => playFreq(basis.hz * 1.5, 1.6, 0.55), 240);
+      setTimeout(() => playFreq(basis.hz * 2.0, 2.1, 0.65), 480);
+      flashLine({ x: 0, y: 0 }, slotCoords[posId], el.rim);
+      document.getElementById('active-readout').textContent = `OPHØJELSE (${el.short.toUpperCase()}): ${basis.hz.toFixed(0)} → ${(basis.hz * 2).toFixed(0)} HZ (2:1)`;
+    }
+
+    function refreshAll() {
+      renderStar();
+      renderSlotControls();
+      renderInteractions();
+      renderElevationCards();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+      const k = e.key.toLowerCase();
+      if (['1', '2', '3', '4', '5', '6'].includes(k)) {
+        e.preventDefault();
+        triggerSlot(parseInt(k, 10) - 1, false);
+      } else if (k === 'u') {
+        e.preventDefault();
+        playTriangleChord('up');
+      } else if (k === 'n') {
+        e.preventDefault();
+        playTriangleChord('down');
+      }
+    });
+
+    renderScaleTable();
+    refreshAll();
+  </script>
+</body>
+</html>

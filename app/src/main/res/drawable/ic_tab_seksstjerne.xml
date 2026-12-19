@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Outer Harmonic Ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,2.5 A9.5,9.5 0 1,0 12,21.5 A9.5,9.5 0 1,0 12,2.5 Z"
+        android:strokeWidth="1.4"
+        android:strokeColor="#FFFFFF" />
+    <!-- Six-Pointed Star Spokes -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,3.5 L12,20.5 M4.6,7.75 L19.4,16.25 M19.4,7.75 L4.6,16.25"
+        android:strokeWidth="1.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Center Resonance Eye / Tone Core -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,9.8 A2.2,2.2 0 1,0 12,14.2 A2.2,2.2 0 1,0 12,9.8 Z" />
+</vector>

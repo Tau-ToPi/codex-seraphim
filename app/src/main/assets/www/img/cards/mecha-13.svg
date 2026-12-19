@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Alpha-Omega">
+  <defs>
+    <radialGradient id="bgm13" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#173e34"/><stop offset="56%" stop-color="#111b2c"/><stop offset="100%" stop-color="#070c16"/>
+    </radialGradient>
+    <linearGradient id="bm13" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6dea2"/><stop offset="55%" stop-color="#c99646"/><stop offset="100%" stop-color="#6e5329"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgm13)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bm13)" stroke-width="1.2"/>
+  <path d="M14 22 L14 14 L22 14 M226 22 L226 14 L218 14 M14 134 L14 142 L22 142 M226 134 L226 142 L218 142" fill="none" stroke="#48b884" stroke-width="1.2"/>
+  <!-- Transhuman Cyber-Gate Halo -->
+  <circle cx="120" cy="68" r="40" fill="none" stroke="#48b884" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <!-- Interlocking Alpha (A) and Omega (Ω) -->
+  <path d="M90 102 L106 102 C92 92 86 78 86 64 A34 34 0 1 1 154 64 C154 78 148 92 134 102 L150 102" fill="none" stroke="url(#bm13)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="120,30 144,98 96,98" fill="#48b884" fill-opacity="0.16" stroke="#9be3be" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="104" y1="78" x2="136" y2="78" stroke="#9be3be" stroke-width="2"/>
+  <circle cx="120" cy="62" r="5" fill="#f6dea2"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.2" letter-spacing="1.7">III.13 · ALPHA-OMEGA · ÆTER</text>
+</svg>

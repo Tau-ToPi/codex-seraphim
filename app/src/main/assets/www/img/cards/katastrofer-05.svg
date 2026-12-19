@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Skovbrande">
+  <defs>
+    <radialGradient id="bgk05" cx="50%" cy="48%" r="64%">
+      <stop offset="0%" stop-color="#5e2612"/><stop offset="56%" stop-color="#1b1521"/><stop offset="100%" stop-color="#080a10"/>
+    </radialGradient>
+    <linearGradient id="bk05" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae29e"/><stop offset="55%" stop-color="#e3743b"/><stop offset="100%" stop-color="#7c3618"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgk05)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bk05)" stroke-width="1.2"/>
+  <!-- Roaring Amber Flames Behind Pine Silhouettes -->
+  <path d="M56 108 C54 74 72 52 84 36 C94 58 106 46 120 26 C134 46 146 58 156 36 C168 52 186 74 184 108 Z" fill="#e3743b" fill-opacity="0.46" stroke="#fae29e" stroke-width="1.2"/>
+  <polygon points="72,108 86,58 100,108" fill="#121017" stroke="url(#bk05)" stroke-width="1"/>
+  <polygon points="140,108 154,58 168,108" fill="#121017" stroke="url(#bk05)" stroke-width="1"/>
+  <!-- Rebirth Green Sprout Rising From Ash -->
+  <line x1="120" y1="110" x2="120" y2="76" stroke="#48b884" stroke-width="2" stroke-linecap="round"/>
+  <path d="M120 84 C110 78 106 68 114 64 C118 68 120 76 120 84 Z" fill="#48b884"/>
+  <path d="M120 84 C130 78 134 68 126 64 C122 68 120 76 120 84 Z" fill="#9be3be"/>
+  <line x1="42" y1="110" x2="198" y2="110" stroke="url(#bk05)" stroke-width="1.5"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.0">V.05 · SKOVBRANDE · ILD</text>
+</svg>

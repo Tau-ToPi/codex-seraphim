@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Chronos-Prime">
+  <defs>
+    <radialGradient id="bgm01" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#283242"/><stop offset="56%" stop-color="#111a29"/><stop offset="100%" stop-color="#070c16"/>
+    </radialGradient>
+    <radialGradient id="hm01" cx="50%" cy="44%" r="38%">
+      <stop offset="0%" stop-color="#b59a74" stop-opacity="0.4"/><stop offset="100%" stop-color="#7cc4e8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bm01" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d699"/><stop offset="55%" stop-color="#c49448"/><stop offset="100%" stop-color="#6e5329"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgm01)"/>
+  <circle cx="120" cy="66" r="64" fill="url(#hm01)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bm01)" stroke-width="1.2"/>
+  <path d="M14 22 L14 14 L22 14 M226 22 L226 14 L218 14 M14 134 L14 142 L22 142 M226 134 L226 142 L218 142" fill="none" stroke="#7cc4e8" stroke-width="1.2"/>
+  <!-- Astronomical Clockwork Gear Dial -->
+  <circle cx="120" cy="68" r="38" fill="#0d1522" stroke="url(#bm01)" stroke-width="1.8"/>
+  <circle cx="120" cy="68" r="31" fill="none" stroke="#7cc4e8" stroke-width="1" stroke-dasharray="3 4"/>
+  <g stroke="url(#bm01)" stroke-width="1.6">
+    <line x1="120" y1="30" x2="120" y2="38"/><line x1="120" y1="98" x2="120" y2="106"/>
+    <line x1="82" y1="68" x2="90" y2="68"/><line x1="150" y1="68" x2="158" y2="68"/>
+  </g>
+  <!-- Frozen Hands & Digital Time Visor -->
+  <line x1="120" y1="68" x2="120" y2="42" stroke="#f2d699" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="120" y1="68" x2="142" y2="68" stroke="#7cc4e8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="120" cy="68" r="5" fill="url(#bm01)"/>
+  <rect x="34" y="54" width="32" height="28" rx="3" fill="none" stroke="#7cc4e8" stroke-width="0.9" opacity="0.65"/>
+  <rect x="174" y="54" width="32" height="28" rx="3" fill="none" stroke="#7cc4e8" stroke-width="0.9" opacity="0.65"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.2" letter-spacing="1.8">III.01 · CHRONOS-PRIME · JORD</text>
+</svg>

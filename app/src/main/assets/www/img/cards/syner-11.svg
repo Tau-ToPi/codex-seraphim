@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Åbenbaringen af den Guddommelige Feminine Energi">
+  <defs>
+    <radialGradient id="bgs11" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#153c56"/><stop offset="56%" stop-color="#121c33"/><stop offset="100%" stop-color="#070c18"/>
+    </radialGradient>
+    <linearGradient id="bs11" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6dea2"/><stop offset="55%" stop-color="#c99646"/><stop offset="100%" stop-color="#7c5624"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgs11)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bs11)" stroke-width="1.2"/>
+  <!-- Triple Moon Goddess Crest over Starry Waters -->
+  <circle cx="120" cy="62" r="22" fill="#7cc4e8" fill-opacity="0.28" stroke="url(#bs11)" stroke-width="1.6"/>
+  <path d="M88 42 A22 22 0 1 0 88 82 A16 16 0 1 1 88 42 Z" fill="#dbeefa" opacity="0.88"/>
+  <path d="M152 42 A22 22 0 1 1 152 82 A16 16 0 1 0 152 42 Z" fill="#dbeefa" opacity="0.88"/>
+  <circle cx="120" cy="62" r="7" fill="#f6dea2"/>
+  <path d="M56 100 Q88 92 120 100 T184 100" fill="none" stroke="#7cc4e8" stroke-width="1.4"/>
+  <path d="M74 110 Q98 104 120 110 T166 110" fill="none" stroke="#4ba3d6" stroke-width="1.1"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="8.8" letter-spacing="1.4">IV.11 · FEMININ ENERGI · VAND</text>
+</svg>

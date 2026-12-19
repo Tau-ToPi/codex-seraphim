@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Synet af den Indre Sol">
+  <defs>
+    <radialGradient id="bgs07" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#5c2b12"/><stop offset="56%" stop-color="#191d30"/><stop offset="100%" stop-color="#070c18"/>
+    </radialGradient>
+    <radialGradient id="hs07" cx="50%" cy="44%" r="36%">
+      <stop offset="0%" stop-color="#fae4a4" stop-opacity="0.65"/><stop offset="55%" stop-color="#e3743b" stop-opacity="0.3"/><stop offset="100%" stop-color="#e3743b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bs07" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae4a4"/><stop offset="55%" stop-color="#e3743b"/><stop offset="100%" stop-color="#87421c"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgs07)"/>
+  <circle cx="120" cy="68" r="64" fill="url(#hs07)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bs07)" stroke-width="1.2"/>
+  <!-- Twelve-Rayed Inner Sun -->
+  <g stroke="url(#bs07)" stroke-width="1.6" stroke-linecap="round">
+    <line x1="120" y1="20" x2="120" y2="36"/><line x1="120" y1="100" x2="120" y2="116"/>
+    <line x1="72" y1="68" x2="88" y2="68"/><line x1="152" y1="68" x2="168" y2="68"/>
+    <line x1="86" y1="34" x2="98" y2="46"/><line x1="142" y1="90" x2="154" y2="102"/>
+    <line x1="154" y1="34" x2="142" y2="46"/><line x1="98" y1="90" x2="86" y2="102"/>
+  </g>
+  <circle cx="120" cy="68" r="24" fill="#e3743b" fill-opacity="0.55" stroke="#fae4a4" stroke-width="1.8"/>
+  <circle cx="120" cy="68" r="12" fill="#fae4a4"/>
+  <circle cx="120" cy="68" r="4" fill="#e3743b"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.2" letter-spacing="1.8">IV.07 · DEN INDRE SOL · ILD</text>
+</svg>

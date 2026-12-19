@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Silent-Link">
+  <defs>
+    <radialGradient id="bgm12" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#143b33"/><stop offset="56%" stop-color="#101a2a"/><stop offset="100%" stop-color="#070c16"/>
+    </radialGradient>
+    <linearGradient id="bm12" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d699"/><stop offset="55%" stop-color="#c49448"/><stop offset="100%" stop-color="#6e5329"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgm12)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bm12)" stroke-width="1.2"/>
+  <path d="M14 22 L14 14 L22 14 M226 22 L226 14 L218 14 M14 134 L14 142 L22 142 M226 134 L226 142 L218 142" fill="none" stroke="#48b884" stroke-width="1.2"/>
+  <!-- Telepathic Concentric Waves -->
+  <g fill="none" stroke="#48b884" stroke-width="1.1">
+    <path d="M72 44 C56 56 56 80 72 92" opacity="0.8"/><path d="M58 34 C38 52 38 84 58 102" opacity="0.5"/>
+    <path d="M168 44 C184 56 184 80 168 92" opacity="0.8"/><path d="M182 34 C202 52 202 84 182 102" opacity="0.5"/>
+  </g>
+  <!-- Serene Visor Mask with Silence Finger Emblem -->
+  <ellipse cx="120" cy="64" rx="22" ry="30" fill="#13222e" stroke="url(#bm12)" stroke-width="1.6"/>
+  <line x1="104" y1="54" x2="136" y2="54" stroke="#9be3be" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="112" y1="78" x2="128" y2="78" stroke="#48b884" stroke-width="1.2"/>
+  <rect x="117" y="72" width="6" height="36" rx="3" fill="url(#bm12)" stroke="#13222e" stroke-width="0.9"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.2" letter-spacing="1.7">III.12 · SILENT-LINK · ÆTER</text>
+</svg>

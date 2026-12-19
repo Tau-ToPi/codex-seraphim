@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Beelzebub">
+  <defs>
+    <radialGradient id="bgd04" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#4d1c16"/><stop offset="56%" stop-color="#19131c"/><stop offset="100%" stop-color="#080910"/>
+    </radialGradient>
+    <radialGradient id="hd04" cx="50%" cy="44%" r="38%">
+      <stop offset="0%" stop-color="#e3743b" stop-opacity="0.46"/><stop offset="100%" stop-color="#e3743b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bd04" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d18d"/><stop offset="55%" stop-color="#c47e36"/><stop offset="100%" stop-color="#6e321a"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgd04)"/>
+  <circle cx="120" cy="66" r="64" fill="url(#hd04)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bd04)" stroke-width="1.2" opacity="0.88"/>
+  <rect x="11" y="11" width="218" height="134" rx="4" fill="none" stroke="#e3743b" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.48"/>
+  <!-- Sovereign Scarab / Lord-of-Flies Winged Sigil -->
+  <g fill="#e3743b" fill-opacity="0.16" stroke="url(#bd04)" stroke-width="1.35">
+    <path d="M110 64 C84 44 50 42 36 58 C48 72 78 76 108 72 Z"/>
+    <path d="M130 64 C156 44 190 42 204 58 C192 72 162 76 132 72 Z"/>
+    <path d="M110 74 C86 78 62 88 54 100 C74 102 94 94 112 84 Z"/>
+    <path d="M130 74 C154 78 178 88 186 100 C166 102 146 94 128 84 Z"/>
+  </g>
+  <!-- Obsidian Sovereign Crown & Scarab Body -->
+  <path d="M104 38 L109 24 L116 33 L120 20 L124 33 L131 24 L136 38 Z" fill="url(#bd04)"/>
+  <ellipse cx="120" cy="74" rx="13" ry="26" fill="#18121a" stroke="url(#bd04)" stroke-width="1.6"/>
+  <line x1="120" y1="48" x2="120" y2="100" stroke="#e3743b" stroke-width="1.2"/>
+  <circle cx="120" cy="56" r="4" fill="#e3743b"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.0">II.04 · BEELZEBUB · ILD</text>
+</svg>

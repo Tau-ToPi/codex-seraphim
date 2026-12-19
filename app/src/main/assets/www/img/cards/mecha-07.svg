@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Sol-Mechanica">
+  <defs>
+    <radialGradient id="bgm07" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#572914"/><stop offset="56%" stop-color="#171e2f"/><stop offset="100%" stop-color="#070c16"/>
+    </radialGradient>
+    <linearGradient id="bm07" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae29e"/><stop offset="55%" stop-color="#e3743b"/><stop offset="100%" stop-color="#87421c"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgm07)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bm07)" stroke-width="1.2"/>
+  <path d="M14 22 L14 14 L22 14 M226 22 L226 14 L218 14 M14 134 L14 142 L22 142 M226 134 L226 142 L218 142" fill="none" stroke="#e3743b" stroke-width="1.2"/>
+  <!-- Giant Mechanical Sun Dynamo -->
+  <circle cx="120" cy="68" r="40" fill="none" stroke="url(#bm07)" stroke-width="3.5" stroke-dasharray="6 6"/>
+  <circle cx="120" cy="68" r="30" fill="#1b1822" stroke="#fae29e" stroke-width="1.4"/>
+  <g stroke="#e3743b" stroke-width="1.8" stroke-linecap="round">
+    <line x1="120" y1="20" x2="120" y2="30"/><line x1="120" y1="106" x2="120" y2="116"/>
+    <line x1="72" y1="68" x2="82" y2="68"/><line x1="158" y1="68" x2="168" y2="68"/>
+    <line x1="86" y1="34" x2="94" y2="42"/><line x1="154" y1="102" x2="146" y2="94"/>
+    <line x1="154" y1="34" x2="146" y2="42"/><line x1="86" y1="102" x2="94" y2="94"/>
+  </g>
+  <circle cx="120" cy="68" r="15" fill="#e3743b" fill-opacity="0.72" stroke="#fae29e" stroke-width="1.5"/>
+  <circle cx="120" cy="68" r="6" fill="#fae29e"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.2" letter-spacing="1.7">III.07 · SOL-MECHANICA · ILD</text>
+</svg>

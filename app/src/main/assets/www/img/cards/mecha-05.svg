@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Hephaestus-X">
+  <defs>
+    <radialGradient id="bgm05" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#4d2415"/><stop offset="56%" stop-color="#151b2a"/><stop offset="100%" stop-color="#070b14"/>
+    </radialGradient>
+    <linearGradient id="bm05" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5d590"/><stop offset="55%" stop-color="#c9883e"/><stop offset="100%" stop-color="#76421d"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgm05)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bm05)" stroke-width="1.2"/>
+  <path d="M14 22 L14 14 L22 14 M226 22 L226 14 L218 14 M14 134 L14 142 L22 142 M226 134 L226 142 L218 142" fill="none" stroke="#e3743b" stroke-width="1.2"/>
+  <!-- Interlocking Foundry Gears -->
+  <circle cx="96" cy="70" r="28" fill="#161d2c" stroke="url(#bm05)" stroke-width="3.5" stroke-dasharray="8 5"/>
+  <circle cx="96" cy="70" r="14" fill="none" stroke="#e3743b" stroke-width="1.6"/>
+  <circle cx="148" cy="60" r="22" fill="#161d2c" stroke="url(#bm05)" stroke-width="3" stroke-dasharray="6 4"/>
+  <circle cx="148" cy="60" r="9" fill="#e3743b" fill-opacity="0.55" stroke="#f5d590" stroke-width="1.2"/>
+  <!-- Precision Foundry Piston / Core -->
+  <circle cx="96" cy="70" r="5" fill="#f5d590"/>
+  <line x1="96" y1="70" x2="148" y2="60" stroke="#f5d590" stroke-width="2"/>
+  <path d="M130 98 L166 98 L160 110 L136 110 Z" fill="url(#bm05)"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.2" letter-spacing="1.7">III.05 · HEPHAESTUS-X · ILD</text>
+</svg>

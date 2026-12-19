@@ -1,0 +1,5 @@
+# Keep WebView JavaScript bridge class & @JavascriptInterface methods public and un-obfuscated
+-keep public class com.codexseraphim.oracle.CodexBridge {
+    @android.webkit.JavascriptInterface public <methods>;
+}
+-keepattributes *Annotation*

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Sitri">
+  <defs>
+    <radialGradient id="bgd13" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#4d2c1b"/><stop offset="56%" stop-color="#191625"/><stop offset="100%" stop-color="#080a12"/>
+    </radialGradient>
+    <radialGradient id="hd13" cx="50%" cy="44%" r="38%">
+      <stop offset="0%" stop-color="#e6ba4c" stop-opacity="0.48"/><stop offset="100%" stop-color="#e6ba4c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bd13" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae4a6"/><stop offset="55%" stop-color="#d49a42"/><stop offset="100%" stop-color="#7c471e"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgd13)"/>
+  <circle cx="120" cy="68" r="64" fill="url(#hd13)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bd13)" stroke-width="1.2" opacity="0.88"/>
+  <rect x="11" y="11" width="218" height="134" rx="4" fill="none" stroke="#e6ba4c" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.5"/>
+  <!-- Griffin Wings of Passion -->
+  <g fill="none" stroke="url(#bd13)" stroke-width="1.4" stroke-linecap="round">
+    <path d="M102 68 C76 44 48 44 32 58 C50 66 72 72 98 76"/>
+    <path d="M138 68 C164 44 192 44 208 58 C190 66 168 72 142 76"/>
+  </g>
+  <!-- Key of Secrets & Twin Entwined Desire Flames -->
+  <circle cx="120" cy="48" r="14" fill="#1c1622" stroke="url(#bd13)" stroke-width="2"/>
+  <path d="M120 38 C126 44 126 52 120 57 C114 52 114 44 120 38 Z" fill="#e6ba4c"/>
+  <line x1="120" y1="62" x2="120" y2="112" stroke="url(#bd13)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="120" y1="94" x2="132" y2="94" stroke="url(#bd13)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="120" y1="104" x2="129" y2="104" stroke="url(#bd13)" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.1">II.13 · SITRI · STEMNING</text>
+</svg>

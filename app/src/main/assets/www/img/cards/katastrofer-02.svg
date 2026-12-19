@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 156" width="240" height="156" role="img" aria-label="Tsunamier">
+  <defs>
+    <radialGradient id="bgk02" cx="50%" cy="44%" r="64%">
+      <stop offset="0%" stop-color="#143b54"/><stop offset="56%" stop-color="#0f192b"/><stop offset="100%" stop-color="#060b14"/>
+    </radialGradient>
+    <linearGradient id="bk02" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d699"/><stop offset="55%" stop-color="#c49448"/><stop offset="100%" stop-color="#6e4e22"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="156" fill="url(#bgk02)"/>
+  <rect x="6" y="6" width="228" height="144" rx="6" fill="none" stroke="url(#bk02)" stroke-width="1.2"/>
+  <!-- Monumental Cresting Tsunami Wave -->
+  <path d="M26 110 C42 64 78 28 124 30 C150 32 162 48 152 64 C144 54 128 52 118 64 C112 72 118 88 134 94 L214 110 Z" fill="#1d5678" fill-opacity="0.72" stroke="#7cc4e8" stroke-width="1.6"/>
+  <path d="M56 108 C72 78 96 52 126 50" fill="none" stroke="#dbeefa" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <!-- Spray Foam Arcs -->
+  <g fill="#dbeefa">
+    <circle cx="158" cy="48" r="2.2"/><circle cx="168" cy="56" r="1.8"/><circle cx="150" cy="36" r="1.6"/><circle cx="176" cy="68" r="1.5"/>
+  </g>
+  <path d="M26 112 Q84 102 120 112 T214 112" fill="none" stroke="url(#bk02)" stroke-width="1.4"/>
+  <text x="120" y="138" text-anchor="middle" fill="#dfaa5b" font-family="Georgia, serif" font-size="9.5" letter-spacing="2.0">V.02 · TSUNAMIER · VAND</text>
+</svg>

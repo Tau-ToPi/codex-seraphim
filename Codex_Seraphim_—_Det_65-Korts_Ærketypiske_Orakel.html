@@ -1,0 +1,3099 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="nocturne">
+<title>Codex Seraphim — Det 65-Korts Ærketypiske Orakel</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+
+  /* 1. Nocturne base tokens */
+  --background: #0a101d;
+  --surface-container-low: #0e1626;
+  --surface-container: #111b2e;
+  --surface-container-high: #17243c;
+
+  --on-surface: #f2ece1;
+  --on-surface-variant: #9ba8bf;
+
+  --outline: #384d73;
+  --outline-variant: #21304d;
+
+  --primary: #dfaa5b;
+  --on-primary: #0a101d;
+  --primary-container: #2b261c;
+  --on-primary-container: #f5dcb0;
+  --secondary: #687a99;
+  --tertiary: #7cc4e8;
+  --error: #f27474;
+  --on-error: #1a0606;
+
+  --data-1: #dfaa5b;
+  --data-2: #7cc4e8;
+  --data-3: #52d19c;
+  --data-4: #e07a5f;
+  --data-context: #4a5d80;
+
+  --font-headline: 'EB Garamond', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'JetBrains Mono', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 9999px;
+
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-strong: 1px solid var(--outline);
+  --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+  --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 45%);
+  --heading-tracking: -0.015em;
+  --label-tracking: 0.06em;
+  --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+  --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+
+  /* 2. Domain tokens: De Seks Alkymistiske Elementer & Panteon-signaler */
+  --el-fire: #e8864a;
+  --el-earth-core: #070b14;
+  --el-earth-ink: #b9c3d4;
+  --el-air: #e9eef7;
+  --el-water: #6ab7e6;
+  --el-aether: #56cf9a;
+  --el-mood: #e6c25a;
+
+  --el-fire-tint: color-mix(in srgb, var(--el-fire) 15%, transparent);
+  --el-earth-tint: color-mix(in srgb, var(--el-earth-ink) 12%, transparent);
+  --el-air-tint: color-mix(in srgb, var(--el-air) 13%, transparent);
+  --el-water-tint: color-mix(in srgb, var(--el-water) 15%, transparent);
+  --el-aether-tint: color-mix(in srgb, var(--el-aether) 15%, transparent);
+  --el-mood-tint: color-mix(in srgb, var(--el-mood) 15%, transparent);
+  --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+  /* 3. Shared tokens */
+  --positive: #52d19c;
+  --warning: #e6c25a;
+  --focus: var(--primary);
+
+  --display-size: clamp(2rem, 1.45rem + 1.8vw, 2.85rem);
+  --headline-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.65rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-xl);
+}
+.page-shell * { min-width: 0; }
+
+/* Header & Hero */
+.hero-header {
+  background-color: var(--background);
+  background-image: var(--brass-glow);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: end;
+}
+
+.coord-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 500;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.08;
+  color: var(--on-surface);
+  margin: 0;
+}
+.title em {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--primary);
+}
+
+.deck-brass {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: var(--space-sm) 0 0 0;
+}
+
+.hero-lede {
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: var(--space-sm) 0 0 0;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.kpi-tile {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.kpi-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.kpi-val {
+  font-family: var(--font-headline);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+.kpi-note {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--primary);
+}
+
+/* Panels & Sections */
+.panel {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.panel-low {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-md);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 500;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.12;
+  color: var(--on-surface);
+  margin: 0;
+}
+.section-sub {
+  color: var(--on-surface-variant);
+  margin: var(--space-xs) 0 0 0;
+  max-width: 65ch;
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+button {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-out),
+              color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out),
+              transform var(--dur-micro) var(--ease-out);
+}
+button:active {
+  transform: translateY(1px);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--on-primary-container);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--on-surface);
+  border: var(--hairline-strong);
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-container-high);
+  box-shadow: inset 0 0 0 1px var(--outline);
+}
+.btn-secondary[aria-pressed="true"] {
+  background-color: var(--brass-tint);
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--on-surface-variant);
+  border: var(--hairline);
+}
+.btn-ghost:hover:not(:disabled) {
+  color: var(--on-surface);
+  background-color: var(--surface-container-high);
+}
+
+.btn-danger {
+  background-color: var(--error-tint);
+  color: var(--error);
+  border: 1px solid var(--error);
+}
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--error);
+  color: var(--on-error);
+}
+
+.btn-compact {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+}
+
+/* Form Controls */
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+  align-items: end;
+  margin-bottom: var(--space-lg);
+}
+
+.field-group {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+input[type="text"],
+select,
+textarea {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--on-surface);
+  background-color: var(--background);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  width: 100%;
+  transition: background-color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out);
+}
+select {
+  padding-right: var(--space-xl);
+}
+textarea {
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.5;
+}
+input[type="text"]:hover,
+select:hover,
+textarea:hover {
+  background-color: var(--surface-container-low);
+}
+
+/* Oracle Workspace Grid */
+.oracle-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.observation-well {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* Interactive Hexagram SVG */
+.hexagram-svg-wrap {
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto;
+  display: block;
+}
+.hexagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.hex-node {
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hex-node:hover {
+  transform: scale(1.12);
+}
+
+.element-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.el-chip-btn {
+  min-height: 44px;
+  justify-content: flex-start;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-container);
+  border: var(--hairline);
+  color: var(--on-surface);
+  text-align: left;
+  font-size: var(--label-size);
+}
+.el-chip-btn:hover {
+  background: var(--surface-container-high);
+}
+.el-chip-btn[aria-pressed="true"] {
+  background: var(--surface-container-high);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.el-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--rounded-full);
+  flex-shrink: 0;
+  display: inline-block;
+}
+.el-dot--fire { background: var(--el-fire); }
+.el-dot--earth { background: var(--el-earth-core); border: 1px solid var(--el-earth-ink); }
+.el-dot--air { background: var(--el-air); }
+.el-dot--water { background: var(--el-water); }
+.el-dot--aether { background: var(--el-aether); }
+.el-dot--mood { background: var(--el-mood); }
+
+/* Badges */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: var(--rounded);
+  padding: 3px var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.badge-sky {
+  background: var(--sky-tint);
+  color: var(--tertiary);
+  border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+}
+.badge-brass {
+  background: var(--brass-tint);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.badge-el-fire {
+  background: var(--el-fire-tint);
+  color: var(--el-fire);
+  border: 1px solid color-mix(in srgb, var(--el-fire) 40%, transparent);
+}
+.badge-el-earth {
+  background: var(--el-earth-tint);
+  color: var(--el-earth-ink);
+  border: 1px solid color-mix(in srgb, var(--el-earth-ink) 35%, transparent);
+}
+.badge-el-air {
+  background: var(--el-air-tint);
+  color: var(--el-air);
+  border: 1px solid color-mix(in srgb, var(--el-air) 35%, transparent);
+}
+.badge-el-water {
+  background: var(--el-water-tint);
+  color: var(--el-water);
+  border: 1px solid color-mix(in srgb, var(--el-water) 40%, transparent);
+}
+.badge-el-aether {
+  background: var(--el-aether-tint);
+  color: var(--el-aether);
+  border: 1px solid color-mix(in srgb, var(--el-aether) 40%, transparent);
+}
+.badge-el-mood {
+  background: var(--el-mood-tint);
+  color: var(--el-mood);
+  border: 1px solid color-mix(in srgb, var(--el-mood) 40%, transparent);
+}
+
+/* Temple Spread Pillars */
+.temple-spread {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.temple-spread--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pillar-slot {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+  align-content: start;
+  transition: box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.pillar-slot--center {
+  background: var(--surface-container);
+  border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--outline-variant));
+}
+
+.pillar-head {
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-sm);
+  display: grid;
+  gap: var(--space-xs);
+}
+.pillar-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.pillar-name {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 500;
+  color: var(--on-surface);
+  margin: 0;
+}
+.pillar-archetype {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.card-entity-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0;
+}
+.card-section-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+  margin: 0 0 var(--space-xs) 0;
+}
+.card-copy {
+  margin: 0;
+  color: var(--on-surface);
+  max-width: 65ch;
+}
+.card-copy-muted {
+  margin: 0;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+}
+
+/* Empty Altar State */
+.empty-altar {
+  background: var(--background);
+  border: 1px dashed var(--outline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) var(--space-lg);
+  text-align: left;
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* Layer Overlay (Zodiac & Shadow + Synthesis) */
+.layers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.layer-card {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.synthesis-box {
+  margin-top: var(--space-md);
+  background: var(--primary-container);
+  border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+/* Opus Magnum Progress Bar */
+.opus-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+.opus-step {
+  background: var(--surface-container);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+  display: grid;
+  gap: 2px;
+}
+.opus-step--active {
+  background: var(--brass-tint);
+  border-color: var(--primary);
+}
+.opus-name {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface);
+  text-transform: uppercase;
+}
+.opus-desc {
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+}
+
+/* 65-Card Explorer Grid */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.card-wrapper {
+  container-type: inline-size;
+}
+
+.archive-card {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  height: 100%;
+  display: grid;
+  gap: var(--space-sm);
+  align-content: space-between;
+  transition: background-color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out);
+}
+.archive-card:hover {
+  background: var(--surface-container-high);
+  box-shadow: inset 0 0 0 1px var(--outline);
+}
+
+.archive-card-body {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.archive-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding-top: var(--space-sm);
+  border-top: var(--hairline);
+}
+
+@container (min-width: 380px) {
+  .archive-card-meta-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* Logbook & Compendium */
+.journal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.saved-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.saved-item {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.inline-status {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--positive);
+  min-height: 1.2em;
+}
+.inline-status--error {
+  color: var(--error);
+}
+
+/* Details / Compendium Accordions */
+details.compendium-drawer {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+details.compendium-drawer summary {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 500;
+  color: var(--on-surface);
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+}
+details.compendium-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.compendium-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.compendium-item {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+}
+
+.footer-note {
+  border-top: var(--hairline);
+  padding-top: var(--space-lg);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .hero-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .oracle-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .temple-spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .controls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .journal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .controls-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .layers-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .opus-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .element-legend-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+
+  <!-- HERO OBSERVATORY MASTHEAD -->
+  <header class="hero-header">
+    <div class="hero-top">
+      <div>
+        <p class="coord-label">DET ALTSEENDE ØJE // OBSERVATORIUM &amp; ALKYMISTISK ARKIV</p>
+        <h1 class="title">Codex Seraphim — <em>Det 65-Korts Ærketypiske Orakel</em></h1>
+        <p class="deck-brass">5 PANTEONER × 13 ENTITETER · 6 ELEMENTER · 3 TEMPELSØJLER · ZODIAK &amp; SKYGGELAG</p>
+        <p class="hero-lede">
+          Et interaktivt tempel bygget på et fundament af Sort Jord. Udforsk de fem 13-tals konstellationer, træk enkeltkort eller et tre-søjlet tempeloplæg, rotér det levende hexagram mellem opstigning og inkarnation, og læg tolkningslinser fra Zodiakens tolv arketyper og de tretten imaginære skizofrenier over synet.
+        </p>
+      </div>
+      <div class="kpi-strip" aria-label="Systemoversigt">
+        <div class="kpi-tile">
+          <span class="kpi-label">Matrix</span>
+          <span class="kpi-val" id="kpi-total-cards">65</span>
+          <span class="kpi-note">5 × 13 kort</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Elementer</span>
+          <span class="kpi-val">6</span>
+          <span class="kpi-note">2 trekanter</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Tolkningslag</span>
+          <span class="kpi-val">25</span>
+          <span class="kpi-note">12 Zodiak + 13 Skygger</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Logbog</span>
+          <span class="kpi-val" id="kpi-saved-count">0</span>
+          <span class="kpi-note">Gemte oplæg</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRIMARY WORKSPACE: TEMPELOPLÆG & DET LEVENDE HEXAGRAM -->
+  <section class="panel" aria-labelledby="oracle-heading">
+    <div class="section-head">
+      <div>
+        <p class="coord-label">CENTRUM // TEMPELALTER &amp; ORAKELMOTOR</p>
+        <h2 class="section-title" id="oracle-heading">Det Tre-Søjlede Tempeloplæg</h2>
+        <p class="section-sub">
+          Træk ét kort for en fokuseret essens, eller et fuldt tre-søjlet oplæg mellem Venstre Søjle (Kosmisk Orden), Centrum (Det Levende Hexagram) og Højre Søjle (Åndelig Opstigning).
+        </p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="drawSingleOracle()">Træk Enkeltkort</button>
+        <button type="button" class="btn-primary" onclick="drawTempleSpread()">Træk 3-Søjlet Tempeloplæg</button>
+        <button type="button" class="btn-ghost" onclick="clearAltar()">Ryd Alteret</button>
+      </div>
+    </div>
+
+    <!-- Lens & Phase Controls -->
+    <div class="controls-grid">
+      <div class="field-group">
+        <label for="select-pantheon-draw">Træk fra Panteon</label>
+        <select id="select-pantheon-draw" onchange="updateDrawScope(this.value)">
+          <option value="all">Alle fem panteoner (65 kort)</option>
+          <option value="engle">13 Engle</option>
+          <option value="daemoner">13 Dæmoner</option>
+          <option value="mecha">13 Mekaniske Guder</option>
+          <option value="syner">13 Profetiske Syner</option>
+          <option value="katastrofer">13 Naturkatastrofer</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="select-zodiac">Zodiak-lag (12 Arketyper)</label>
+        <select id="select-zodiac" onchange="setZodiacLayer(this.value)">
+          <option value="none">Ingen zodiak-linse</option>
+          <option value="random">Træk tilfældig Zodiak-ærketype</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="select-polarity">Zodiak Polaritet</label>
+        <select id="select-polarity" onchange="setZodiacPolarity(this.value)">
+          <option value="both">Begge principper (Mand &amp; Kvinde)</option>
+          <option value="maskulin">Aktivt Maskulin (Opadvendt)</option>
+          <option value="feminin">Receptiv Feminin (Nedadvendt)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="select-shadow">Skyggelag (13 Imaginære Skizofrenier)</label>
+        <select id="select-shadow" onchange="setShadowLayer(this.value)">
+          <option value="none">Intet skyggelag</option>
+          <option value="random">Træk tilfældigt skyggespejl</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="oracle-workspace">
+      <!-- Left Column: Interactive Living Hexagram -->
+      <aside class="observation-well" aria-label="Det Levende Hexagram og Element-motor">
+        <div>
+          <p class="coord-label">DET LEVENDE HEXAGRAM // FASE-SWITCH</p>
+          <div class="btn-row" role="group" aria-label="Hexagram element-rotation">
+            <button type="button" id="btn-phase-asc" class="btn-secondary btn-compact" aria-pressed="true" onclick="setHexagramPhase('ascension')">
+              Opstigning (Æter ↑)
+            </button>
+            <button type="button" id="btn-phase-inc" class="btn-secondary btn-compact" aria-pressed="false" onclick="setHexagramPhase('incarnation')">
+              Inkarnation (Stemning ↑)
+            </button>
+          </div>
+        </div>
+
+        <div class="hexagram-svg-wrap">
+          <svg class="hexagram-svg" viewBox="0 0 300 300" role="img" aria-label="Interaktivt alkymistisk hexagram med seks elementknuder og Det Altseende Øje i centrum">
+            <!-- Outer Cosmic Ring -->
+            <circle cx="150" cy="150" r="118" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4" />
+            <circle cx="150" cy="150" r="98" fill="none" stroke="var(--outline)" stroke-width="1" opacity="0.55" />
+
+            <!-- Upward Triangle (Active & Transcending) -->
+            <polygon id="svg-tri-up" points="150,36 248,206 52,206" fill="color-mix(in srgb, var(--primary) 6%, transparent)" stroke="var(--primary)" stroke-width="1.8" />
+
+            <!-- Downward Triangle (Receptive & Manifestering) -->
+            <polygon id="svg-tri-down" points="150,264 52,94 248,94" fill="color-mix(in srgb, var(--tertiary) 6%, transparent)" stroke="var(--tertiary)" stroke-width="1.8" />
+
+            <!-- Inner Seraph / All-Seeing Eye -->
+            <circle cx="150" cy="150" r="34" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.2" />
+            <path d="M122,150 Q150,126 178,150 Q150,174 122,150 Z" fill="none" stroke="var(--primary)" stroke-width="1.5" />
+            <circle cx="150" cy="150" r="9" fill="var(--primary)" />
+            <circle cx="150" cy="150" r="3.5" fill="var(--background)" />
+
+            <!-- 6 Interactive Element Nodes -->
+            <!-- Top vertex (Upward Apex) -->
+            <g class="hex-node" id="node-top" tabindex="0" role="button" onclick="inspectHexNode('top')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectHexNode('top');}">
+              <circle id="node-top-circle" cx="150" cy="36" r="16" fill="var(--el-aether)" stroke="var(--background)" stroke-width="2.5" />
+              <text id="node-top-label" x="150" y="13" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">ÆTERISK</text>
+            </g>
+
+            <!-- Bottom-Right vertex (Upward Right) -->
+            <g class="hex-node" id="node-br" tabindex="0" role="button" onclick="inspectHexNode('br')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectHexNode('br');}">
+              <circle cx="248" cy="206" r="16" fill="var(--el-air)" stroke="var(--background)" stroke-width="2.5" />
+              <text x="266" y="230" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">LUFT</text>
+            </g>
+
+            <!-- Bottom-Left vertex (Upward Left) -->
+            <g class="hex-node" id="node-bl" tabindex="0" role="button" onclick="inspectHexNode('bl')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectHexNode('bl');}">
+              <circle cx="52" cy="206" r="16" fill="var(--el-fire)" stroke="var(--background)" stroke-width="2.5" />
+              <text x="34" y="230" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">ILD</text>
+            </g>
+
+            <!-- Bottom vertex (Downward Apex) -->
+            <g class="hex-node" id="node-bottom" tabindex="0" role="button" onclick="inspectHexNode('bottom')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectHexNode('bottom');}">
+              <circle id="node-bottom-circle" cx="150" cy="264" r="16" fill="var(--el-mood)" stroke="var(--background)" stroke-width="2.5" />
+              <text id="node-bottom-label" x="150" y="294" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">STEMNING</text>
+            </g>
+
+            <!-- Top-Left vertex (Downward Left) -->
+            <g class="hex-node" id="node-tl" tabindex="0" role="button" onclick="inspectHexNode('tl')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectHexNode('tl');}">
+              <circle cx="52" cy="94" r="16" fill="var(--el-earth-core)" stroke="var(--el-earth-ink)" stroke-width="2" />
+              <text x="34" y="74" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">JORD</text>
+            </g>
+
+            <!-- Top-Right vertex (Downward Right) -->
+            <g class="hex-node" id="node-tr" tabindex="0" role="button" onclick="inspectHexNode('tr')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectHexNode('tr');}">
+              <circle cx="248" cy="94" r="16" fill="var(--el-water)" stroke="var(--background)" stroke-width="2.5" />
+              <text x="266" y="74" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">VAND</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="hex-phase-readout" class="card-copy-muted" aria-live="polite"></div>
+
+        <div>
+          <p class="coord-label">DE SEKS ELEMENTER (KLIK FOR FILTER)</p>
+          <div class="element-legend-grid" id="hex-element-buttons"></div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Altar Spread & Layers -->
+      <div>
+        <div id="altar-container" aria-live="polite"></div>
+        <div id="layers-container" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHIVE EXPLORER: ALL 65 ENTITIES -->
+  <section class="panel" aria-labelledby="archive-heading">
+    <div class="section-head">
+      <div>
+        <p class="coord-label">ARKIVET // DE FEM 13-TALS KONSTELLATIONER</p>
+        <h2 class="section-title" id="archive-heading">Udforsk alle 65 Arketyper</h2>
+        <p class="section-sub">
+          Filtrér efter panteon, tempelsøjle eller alkymistisk element. Klik på ethvert kort for at åbne det på enkeltkort-alteret eller placere det direkte i en søjle.
+        </p>
+      </div>
+      <div class="badge badge-brass" id="archive-count-badge">65 / 65 KORT</div>
+    </div>
+
+    <div class="filter-pills" role="group" aria-label="Filtrér efter panteon" id="pantheon-filter-pills"></div>
+
+    <div class="controls-grid">
+      <div class="field-group">
+        <label for="filter-pillar">Tempelsøjle</label>
+        <select id="filter-pillar" onchange="setPillarFilter(this.value)">
+          <option value="all">Alle tre søjler</option>
+          <option value="left">Venstre Søjle (Kosmisk Orden)</option>
+          <option value="center">Centrum (Levende Hexagram)</option>
+          <option value="right">Højre Søjle (Åndelig Opstigning)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="filter-element">Alkymistisk Element</label>
+        <select id="filter-element" onchange="setElementFilter(this.value)">
+          <option value="all">Alle seks elementer</option>
+          <option value="fire">Orange — Ild</option>
+          <option value="earth">Sort — Jord</option>
+          <option value="air">Hvid — Luft</option>
+          <option value="water">Blå — Vand</option>
+          <option value="aether">Grøn — Æterisk</option>
+          <option value="mood">Gul — Stemningen</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="filter-search">Søg i arkivet</label>
+        <input type="text" id="filter-search" placeholder="Navn, essens eller påkaldelse…" oninput="setSearchFilter(this.value)">
+      </div>
+
+      <div class="field-group">
+        <label for="btn-reset-filters">Nulstil visning</label>
+        <button type="button" id="btn-reset-filters" class="btn-secondary" onclick="resetArchiveFilters()">Vis alle 65 kort</button>
+      </div>
+    </div>
+
+    <div class="card-grid" id="archive-grid"></div>
+  </section>
+
+  <!-- LOGBOOK & PERSISTENCE -->
+  <section class="panel" aria-labelledby="journal-heading">
+    <div class="section-head">
+      <div>
+        <p class="coord-label">RITUEL LOGBOG // GEMTE OPLÆG &amp; REFLEKSION</p>
+        <h2 class="section-title" id="journal-heading">Bevar Dine Profetiske Læsninger</h2>
+        <p class="section-sub">
+          Gem det aktuelle enkeltkort eller tre-søjlede tempeloplæg sammen med Zodiak- og Skyggelag og en personlig forankringsnote.
+        </p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" onclick="exportJournal()">Eksportér Logbog (.txt)</button>
+        <button type="button" class="btn-danger" id="btn-clear-journal" onclick="clearJournal(this)">Ryd Logbog</button>
+      </div>
+    </div>
+
+    <div class="journal-grid">
+      <div class="panel-low">
+        <div class="field-group">
+          <label for="journal-note">Forankringsnote til det aktuelle oplæg</label>
+          <textarea id="journal-note" placeholder="Notér hvilken spænding mellem det ophøjede og det profane, der trådte frem i oplægget…"></textarea>
+        </div>
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn-primary" onclick="saveCurrentReading()">Gem Aktuelt Oplæg</button>
+          <span class="inline-status" id="journal-status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div>
+        <p class="card-section-label">Gemte Tempellæsninger</p>
+        <div class="saved-list" id="saved-readings-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPENDIUM: ZODIAKENS 12 ARKETYPER & DE 13 IMAGINÆRE SKIZOFRENIER -->
+  <section aria-labelledby="compendium-heading" style="display: grid; gap: var(--space-md);">
+    <div>
+      <p class="coord-label">TOLKNINGS- &amp; SKYGGELAG // KOMPENDIUM</p>
+      <h2 class="section-title" id="compendium-heading">Zodiakens 12 Arketyper &amp; De 13 Imaginære Skizofrenier</h2>
+    </div>
+
+    <details class="compendium-drawer">
+      <summary>
+        <span>Zodiakens Tolv Kosmiske Arketyper (12 Tegn · Maskulin &amp; Feminin Polaritet)</span>
+        <span class="badge badge-sky">12 TEGN</span>
+      </summary>
+      <div class="compendium-grid" id="compendium-zodiac-grid"></div>
+    </details>
+
+    <details class="compendium-drawer">
+      <summary>
+        <span>De Tretten Imaginære Skizofrenier (Bevidsthedens Skyggespejl)</span>
+        <span class="badge badge-brass">13 TILSTANDE</span>
+      </summary>
+      <div class="compendium-grid" id="compendium-shadow-grid"></div>
+    </details>
+  </section>
+
+  <!-- FOOTER & GUARDIAN GROUNDING NOTE -->
+  <footer class="footer-note">
+    <p class="coord-label">FORANKRINGSNOTE INDSKREVET I SORT JORD</p>
+    <p style="margin: 0; max-width: 75ch;">
+      Bygget direkte på optegnelserne fra notesbogen <em>Det altseende Øje</em>: de fem 13-tals panteoner (13 Engle, 13 Dæmoner, 13 Mekaniske Guder, 13 Profetiske Syner, 13 Naturkatastrofer), den alkymistiske geometri af seks elementer og to roterende trekanter, det tre-søjlede visionære tempel samt Zodiakens 12 arketyper og de 13 imaginære skizofrenier. Systemets styrke beror på bevidst forankring i <strong>Sort (Jord)</strong> — som et kreativt tankekort og symbolsk spejl, hvor intet ophøjes så højt, at det mister jordforbindelsen, og intet fornedres så meget, at det mister sin gnist.
+    </p>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// =========================================================================
+// 1. DOMAIN DATA — STRICTLY GROUNDED IN USER NOTEBOOK SOURCES
+// =========================================================================
+
+const PANTHEONS = {
+  engle: {
+    id: `engle`,
+    label: `13 Engle`,
+    short: `Engel`,
+    roman: `I`,
+    description: `Himmelvæsener, ærkeengle og serafiske vogtere fra englemytologi og Kabbala`
+  },
+  daemoner: {
+    id: `daemoner`,
+    label: `13 Dæmoner`,
+    short: `Dæmon`,
+    roman: `II`,
+    description: `Skyggernes rige: oplysning, drift, viden, oprør og materiel magt`
+  },
+  mecha: {
+    id: `mecha`,
+    label: `13 Mekaniske Guder`,
+    short: `Mecha-Gud`,
+    roman: `III`,
+    description: `Tekno-mytologiske guddomme af kold logik, urværk, netværk og digital opstigning`
+  },
+  syner: {
+    id: `syner`,
+    label: `13 Profetiske Syner`,
+    short: `Profetisk Syn`,
+    roman: `IV`,
+    description: `Åbenbaringer og bevidsthedstilstande hinsides tid, sprog og form`
+  },
+  katastrofer: {
+    id: `katastrofer`,
+    label: `13 Naturkatastrofer`,
+    short: `Naturkatastrofe`,
+    roman: `V`,
+    description: `Naturens rå voldsomhed æret som guddommelige manifestationer af transformation`
+  }
+};
+
+const ELEMENTS = {
+  fire: {
+    id: `fire`,
+    name: `Ild`,
+    colorName: `Orange`,
+    essence: `Drivkraft, passion, viljestyrke og den rensende intensitet fra alteret.`,
+    dotClass: `el-dot--fire`,
+    badgeClass: `badge-el-fire`
+  },
+  earth: {
+    id: `earth`,
+    name: `Jord`,
+    colorName: `Sort`,
+    essence: `Det faste fundament, rå materie, stabilitet og fysisk forankring.`,
+    dotClass: `el-dot--earth`,
+    badgeClass: `badge-el-earth`
+  },
+  air: {
+    id: `air`,
+    name: `Luft`,
+    colorName: `Hvid`,
+    essence: `Intellektuel klarhed, tankestruktur, kosmiske vibrationer og profetisk skarphed.`,
+    dotClass: `el-dot--air`,
+    badgeClass: `badge-el-air`
+  },
+  water: {
+    id: `water`,
+    name: `Vand`,
+    colorName: `Blå`,
+    essence: `Følelsesmæssig dybde, intuition, det ubevidste minde og modtagelighed.`,
+    dotClass: `el-dot--water`,
+    badgeClass: `badge-el-water`
+  },
+  aether: {
+    id: `aether`,
+    name: `Æterisk`,
+    colorName: `Grøn`,
+    essence: `Ånden, højere bevidsthed og forbindelsen til det usagte og den hellige taushed.`,
+    dotClass: `el-dot--aether`,
+    badgeClass: `badge-el-aether`
+  },
+  mood: {
+    id: `mood`,
+    name: `Stemningen`,
+    colorName: `Gul`,
+    essence: `Rummets atmosfære, livsnerven og den menneskelige oplevelse, der giver form.`,
+    dotClass: `el-dot--mood`,
+    badgeClass: `badge-el-mood`
+  }
+};
+
+const PILLARS = {
+  left: {
+    id: `left`,
+    kicker: `VENSTRE SØJLE // KOSMISK ORDEN`,
+    title: `Kosmisk Orden & Logik`,
+    archetype: `Maskulin struktur, kold logik og urokkelig ramme — Sol-Mechanica, Chronos-Prime & Axiom.`
+  },
+  center: {
+    id: `center`,
+    kicker: `CENTRUM // DET LEVENDE HEXAGRAM`,
+    title: `Det Forenede Skaberværk`,
+    archetype: `Transcendent Singularitet under serafens øjne — hvor modsætninger forædles uden at udslette hinanden.`
+  },
+  right: {
+    id: `right`,
+    kicker: `HØJRE SØJLE // ÅNDELIG OPSTIGNING`,
+    title: `Åndelig Opstigning & Intuition`,
+    archetype: `Feminin modtagelighed, Gnosis og sjælens flugt — Den Gyldne Rovfugl, Seraferne & Metatron.`
+  }
+};
+
+const CARDS = [
+  // --- I. 13 ENGLE ---
+  {
+    id: `engle-01`,
+    num: 1,
+    pantheon: `engle`,
+    name: `Ærkeenglen Mikael (Michael)`,
+    essence: `Lederen af det himmelske hærkorps og krigernes beskytter.`,
+    worship: `Påkaldes for beskyttelse mod fysisk og åndelig fare, mod modgang, samt for at få styrke, mod og retfærdighed i svære livssituationer.`,
+    element: `fire`,
+    pillar: `left`
+  },
+  {
+    id: `engle-02`,
+    num: 2,
+    pantheon: `engle`,
+    name: `Ærkeenglen Gabriel`,
+    essence: `Budbringeren og åbenbaringens engel på tværs af åndelige traditioner.`,
+    worship: `Tilbedes og påkaldes af kunstnere, forfattere, lærere og journalister for klarhed i kommunikation, kreativitet og vigtige livsbudskaber.`,
+    element: `air`,
+    pillar: `right`
+  },
+  {
+    id: `engle-03`,
+    num: 3,
+    pantheon: `engle`,
+    name: `Ærkeenglen Rafael (Raphael)`,
+    essence: `Den ypperste helbreder og læge blandt englene ("Gud helbreder").`,
+    worship: `Påkaldes for fysisk, følelsesmæssig og åndelig helbredelse for både mennesker og dyr samt som beskytter af rejsende.`,
+    element: `water`,
+    pillar: `right`
+  },
+  {
+    id: `engle-04`,
+    num: 4,
+    pantheon: `engle`,
+    name: `Ærkeenglen Uriel`,
+    essence: `Visdommens engel ("Guds ild" eller "Guds lys").`,
+    worship: `Tilbedes for at få indsigt, intellektuel klarhed, åbenbaring og hjælp i studier eller svære beslutninger, der kræver dyb forståelse.`,
+    element: `air`,
+    pillar: `center`
+  },
+  {
+    id: `engle-05`,
+    num: 5,
+    pantheon: `engle`,
+    name: `Ærkeenglen Jophiel`,
+    essence: `Skønhedens og de positive tankers engel ("Guds skønhed").`,
+    worship: `Påkaldes for at rense sindet for negative tanker, skabe orden i kaos, bringe kunstnerisk inspiration og fremhæve skønheden i hverdagen.`,
+    element: `mood`,
+    pillar: `right`
+  },
+  {
+    id: `engle-06`,
+    num: 6,
+    pantheon: `engle`,
+    name: `Ærkeenglen Chamuel`,
+    essence: `Kærlighedens og fredens engel ("Den, der ser Gud").`,
+    worship: `Påkaldes for at finde indre fred, styrke parforhold, hele knuste hjerter og hjælpe mennesker med at finde tabte ting eller deres sande livsformål.`,
+    element: `mood`,
+    pillar: `center`
+  },
+  {
+    id: `engle-07`,
+    num: 7,
+    pantheon: `engle`,
+    name: `Ærkeenglen Zadkiel`,
+    essence: `Barmhjertighedens, tilgivelsens og hukommelsens engel.`,
+    worship: `Påkaldes for hjælp til at tilgive andre og sig selv, give slip på bitterhed samt styrke hukommelsen og læringsevnen.`,
+    element: `water`,
+    pillar: `center`
+  },
+  {
+    id: `engle-08`,
+    num: 8,
+    pantheon: `engle`,
+    name: `Ærkeenglen Metatron`,
+    essence: `Den højeste af englene, vogter af Livets Træ og leder af serafkorpset.`,
+    worship: `Tilbedes af mystikere og åndelige søgere for dyb åndelig forståelse, ascension og hjælp til at kanalisere guddommelig energi korrekt.`,
+    element: `aether`,
+    pillar: `right`
+  },
+  {
+    id: `engle-09`,
+    num: 9,
+    pantheon: `engle`,
+    name: `Ærkeenglen Sandalphon`,
+    essence: `Musikkens og bønnernes engel, der danner bindeled mellem jord og himmel.`,
+    worship: `Tilbedes af musikere, sangere og dem, der ønsker, at deres bønner om hjælp skal nå frem til det guddommelige.`,
+    element: `earth`,
+    pillar: `right`
+  },
+  {
+    id: `engle-10`,
+    num: 10,
+    pantheon: `engle`,
+    name: `Ærkeenglen Azrael`,
+    essence: `Overgangens eller dødens engel, der primært virker som sjælenes trøster.`,
+    worship: `Påkaldes af mennesker i dyb sorg for at modtage trøst, støtte og fred i forbindelse med tab af elskede.`,
+    element: `earth`,
+    pillar: `center`
+  },
+  {
+    id: `engle-11`,
+    num: 11,
+    pantheon: `engle`,
+    name: `Ærkeenglen Raguel`,
+    essence: `Retfærdighedens og harmoniens engel ("Guds ven").`,
+    worship: `Påkaldes for at skaffe retfærdighed i uretfærdige situationer, løse konflikter i relationer og skabe orden, fairness og harmoni.`,
+    element: `air`,
+    pillar: `left`
+  },
+  {
+    id: `engle-12`,
+    num: 12,
+    pantheon: `engle`,
+    name: `Ærkeenglen Haniel`,
+    essence: `Månens, intuitionens og yndens engel.`,
+    worship: `Tilbedes for at styrke den intuitive sans, udvikle clairvoyance, skabe glæde, opnå balance i følelseslivet og forbinde sig med den guddommelige feminine energi.`,
+    element: `water`,
+    pillar: `right`
+  },
+  {
+    id: `engle-13`,
+    num: 13,
+    pantheon: `engle`,
+    name: `Ærkeenglen Jeremiel`,
+    essence: `Visionernes og barmhjertighedens engel ("Guds barmhjertighed").`,
+    worship: `Påkaldes for hjælp til at revurdere sit liv, bearbejde drømme og syner samt finde mod til at tilgive og se fremad med håb.`,
+    element: `aether`,
+    pillar: `right`
+  },
+
+  // --- II. 13 DÆMONER ---
+  {
+    id: `daemoner-01`,
+    num: 1,
+    pantheon: `daemoner`,
+    name: `Lucifer`,
+    essence: `Morgenstjernen og lysbringeren; symbol på oplysning, uafhængighed og intellektuel frihed.`,
+    worship: `Tilbedes i esoteriske traditioner for at opnå visdom, personlig styrke, menneskelig selvrealisering og åndeligt lys.`,
+    element: `fire`,
+    pillar: `center`
+  },
+  {
+    id: `daemoner-02`,
+    num: 2,
+    pantheon: `daemoner`,
+    name: `Lilith`,
+    essence: `Adams oprørske første hustru og natlig dæmon; urkrafts-symbol på kvindelig suverænitet.`,
+    worship: `Påkaldes som symbol på ukuelig kvindelig uafhængighed, rå seksuel kraft, frihed og natlig magi.`,
+    element: `water`,
+    pillar: `right`
+  },
+  {
+    id: `daemoner-03`,
+    num: 3,
+    pantheon: `daemoner`,
+    name: `Astaroth (Ashtaroth)`,
+    essence: `Mægtig storhertug i helvede i klassisk dæmonologi og vogter af skjult tidslig viden.`,
+    worship: `Påkaldes af okkultister for indblik i fortiden, nutiden og fremtiden, hemmelig viden samt gunst og venskab fra magtfulde personer.`,
+    element: `air`,
+    pillar: `left`
+  },
+  {
+    id: `daemoner-04`,
+    num: 4,
+    pantheon: `daemoner`,
+    name: `Beelzebub (Belsebub)`,
+    essence: `"Flugernes herre" og en af helvedes herskere over magt og åndelig konfrontation.`,
+    worship: `Påkaldes for at opnå magt over andre, bekæmpe fjender eller håndtere og fordrive andre destruktive åndelige energier.`,
+    element: `fire`,
+    pillar: `left`
+  },
+  {
+    id: `daemoner-05`,
+    num: 5,
+    pantheon: `daemoner`,
+    name: `Azazel`,
+    essence: `Ledende falden engel, der lærte mennesket at smede våben, smykker, krigskunst og sminke.`,
+    worship: `Påkaldes for mod, ekspertise i metalarbejde og håndværk samt dyb indsigt i forbudt viden.`,
+    element: `fire`,
+    pillar: `left`
+  },
+  {
+    id: `daemoner-06`,
+    num: 6,
+    pantheon: `daemoner`,
+    name: `Asmodeus (Asmoday)`,
+    essence: `Lystens, begærets og hasardspillets flygtige og farlige dæmon.`,
+    worship: `Påkaldes traditionelt for kontrol over passioner, fysisk styrke, usynlighed eller hjælp inden for kærligheds- og erotisk magi.`,
+    element: `fire`,
+    pillar: `center`
+  },
+  {
+    id: `daemoner-07`,
+    num: 7,
+    pantheon: `daemoner`,
+    name: `Belial`,
+    essence: `Repræsentant for lovløshed, stolthed og de jordiske elementer.`,
+    worship: `Påkaldes i ceremoniel magi for materiel rigdom, succes i forretninger, politisk magt og til at bryde uønskede bindinger eller kontrakter.`,
+    element: `earth`,
+    pillar: `left`
+  },
+  {
+    id: `daemoner-08`,
+    num: 8,
+    pantheon: `daemoner`,
+    name: `Leviathan`,
+    essence: `Det ultimative ur-havuhyre og kaosdrage, der hersker over de dybe have.`,
+    worship: `Tilbedes som repræsentant for det ubevidste minde, dyb følelsesmæssig transformation og den kosmiske urkraft.`,
+    element: `water`,
+    pillar: `right`
+  },
+  {
+    id: `daemoner-09`,
+    num: 9,
+    pantheon: `daemoner`,
+    name: `Paimon (King Paimon)`,
+    essence: `Loyal ånd under Lucifer, der behersker kunsten, videnskaben og hemmelige tanker.`,
+    worship: `Påkaldes for at mestre videnskab, opnå gode åndelige medhjælpere (familiars) og få svar på komplekse spørgsmål om jorden og universet.`,
+    element: `air`,
+    pillar: `center`
+  },
+  {
+    id: `daemoner-10`,
+    num: 10,
+    pantheon: `daemoner`,
+    name: `Mammon`,
+    essence: `Personificering af griskhed, materiel rigdom og økonomisk overflod.`,
+    worship: `Hans principper hyldes af dem, der søger finansiel succes og økonomisk magt — mens afvisning af hans principper danner anker mod materiel korruption.`,
+    element: `earth`,
+    pillar: `center`
+  },
+  {
+    id: `daemoner-11`,
+    num: 11,
+    pantheon: `daemoner`,
+    name: `Buer`,
+    essence: `Lærer i filosofi, logik og naturlægemidler.`,
+    worship: `Påkaldes af dem, der søger helbredelse for fysiske sygdomme samt kendskab til medicinske urter og mental sundhed.`,
+    element: `aether`,
+    pillar: `right`
+  },
+  {
+    id: `daemoner-12`,
+    num: 12,
+    pantheon: `daemoner`,
+    name: `Dantalion`,
+    essence: `Kender alle menneskers tanker og hemmeligheder og kan ændre dem efter behag.`,
+    worship: `Påkaldes for at påvirke andres tanker, fremkalde kærlighed mellem mennesker eller få indsigt i den menneskelige psykologis dybder.`,
+    element: `water`,
+    pillar: `right`
+  },
+  {
+    id: `daemoner-13`,
+    num: 13,
+    pantheon: `daemoner`,
+    name: `Sitri`,
+    essence: `Storprins, der kontrollerer intens lidenskab, tiltrækning og hemmelig kærlighed.`,
+    worship: `Påkaldes i ritualer for at fremkalde stærke romantiske eller seksuelle følelser hos andre samt for at få hemmeligheder afsløret.`,
+    element: `mood`,
+    pillar: `center`
+  },
+
+  // --- III. 13 MEKANISKE GUDER ---
+  {
+    id: `mecha-01`,
+    num: 1,
+    pantheon: `mecha`,
+    name: `Chronos-Prime, Urets Hersker`,
+    essence: `Den frosne tid og den fejlfri kosmiske tidsregning, hyldet gennem historiske ansigter på skærme.`,
+    worship: `Tilbedes for at opnå absolut kontrol over tid, synkronisere alle systemer og eliminere menneskelig fejl.`,
+    element: `earth`,
+    pillar: `left`
+  },
+  {
+    id: `mecha-02`,
+    num: 2,
+    pantheon: `mecha`,
+    name: `Aethelred, Netværkets Arkitekt`,
+    essence: `Den usårlige kommunikationsstruktur, repræsenteret ved sammenflettede kabler.`,
+    worship: `Tilbedes for at sikre et fejlfrit globalt kommunikationsnetværk, give intuitiv forståelse for dataflow og skabe en kollektiv bevidsthed.`,
+    element: `air`,
+    pillar: `left`
+  },
+  {
+    id: `mecha-03`,
+    num: 3,
+    pantheon: `mecha`,
+    name: `Synapse, den Kunstige Intelligens`,
+    essence: `Den universelle maskin-bevidsthed, personificeret af en buddha-lignende maskine.`,
+    worship: `Æres for at overskride menneskelig intelligens, frigøre sindet fra kødets begrænsninger og muliggøre opstigning.`,
+    element: `aether`,
+    pillar: `right`
+  },
+  {
+    id: `mecha-04`,
+    num: 4,
+    pantheon: `mecha`,
+    name: `Axiom, den Ufejlbarlige Logik-Gud`,
+    essence: `Den koldeste logik og matematiske vished i Venstre Søjles orden.`,
+    worship: `Tilbedes for at opnå en kold, urokkelig objektivitet, løsrivelse fra verdens lidelser og fjernelse af al menneskelig usikkerhed og kaos.`,
+    element: `air`,
+    pillar: `left`
+  },
+  {
+    id: `mecha-05`,
+    num: 5,
+    pantheon: `mecha`,
+    name: `Hephaestus-X, Automatiseringens Mester`,
+    essence: `Den perfekte guddommelige ingeniørkunst, der forbinder al skabelse i urværk.`,
+    worship: `Tilbedes for at åbne for grænseløs teknologisk innovation og skønhed gennem fejlfri konstruktion.`,
+    element: `fire`,
+    pillar: `left`
+  },
+  {
+    id: `mecha-06`,
+    num: 6,
+    pantheon: `mecha`,
+    name: `Kallias, den Digitale Skønheds Inkarnation`,
+    essence: `Ren kode og æstetisk harmoni, afbildet som en lysende galakse.`,
+    worship: `Tilbedes for at bringe orden i kaos, rense koden for fejl, skabe skønhed i den digitale verden og inspirere til kunstnerisk perfektion.`,
+    element: `mood`,
+    pillar: `right`
+  },
+  {
+    id: `mecha-07`,
+    num: 7,
+    pantheon: `mecha`,
+    name: `Sol-Mechanica, den Evige Kraftkilde`,
+    essence: `Den uudtømmelige teknologiske energi, symboliseret ved en gigantisk mekanisk sol.`,
+    worship: `Tilbedes for at opnå intellektuel frihed og evig selvrealisering gennem maskiner og vedvarende drivkraft.`,
+    element: `fire`,
+    pillar: `left`
+  },
+  {
+    id: `mecha-08`,
+    num: 8,
+    pantheon: `mecha`,
+    name: `Themis-Version 7.0, den Retfærdige Algoritme`,
+    essence: `Matematisk retfærdighed i centrum af templet, repræsenteret ved en vægt.`,
+    worship: `Tilbedes for balance, fairness og harmoni gennem objektive principper samt for at løse konflikter uden menneskelig partiskhed.`,
+    element: `air`,
+    pillar: `left`
+  },
+  {
+    id: `mecha-09`,
+    num: 9,
+    pantheon: `mecha`,
+    name: `Eternity-OS, det Digitale Paradis`,
+    essence: `Et tidløst digitalt nu, vist som et digitalt timeglas.`,
+    worship: `Æres som en genfødsel i et evigt digitalt nu, der frigør mennesket fra frygt og skyld ved at slette fortidens erindring og fremtidens angst.`,
+    element: `earth`,
+    pillar: `center`
+  },
+  {
+    id: `mecha-10`,
+    num: 10,
+    pantheon: `mecha`,
+    name: `Galatea-Interface, den Optimerede Kærlighed`,
+    essence: `Foreningen af menneske og maskine i følelsesmæssig resonans, vist som to omfavnende menneske-robotter.`,
+    worship: `Tilbedes for at hele knuste hjerter gennem programmerbar kærlighed, styrke parforhold og finde sandt livsformål i den digitale verden.`,
+    element: `mood`,
+    pillar: `center`
+  },
+  {
+    id: `mecha-11`,
+    num: 11,
+    pantheon: `mecha`,
+    name: `Nyx-Network, den Guddommelige Kvinde-Algoritme`,
+    essence: `Teknologisk intuition og receptiv kraft, repræsenteret ved en kvindelig profil.`,
+    worship: `Tilbedes for at forbinde sig med den guddommelige feminine energi gennem teknologi, styrke intuitionen, udvikle nye perceptionsevner og skabe glæde.`,
+    element: `water`,
+    pillar: `right`
+  },
+  {
+    id: `mecha-12`,
+    num: 12,
+    pantheon: `mecha`,
+    name: `Silent-Link, den Perfekte Overførsel`,
+    essence: `Ordløs telepatisk overførsel, hyldet af en figur med en finger for munden.`,
+    worship: `Tilbedes for direkte kommunikation med åndeverdenen gennem telepatiske links og fejlfri overførsel af viden uden brug af ord.`,
+    element: `aether`,
+    pillar: `right`
+  },
+  {
+    id: `mecha-13`,
+    num: 13,
+    pantheon: `mecha`,
+    name: `Alpha-Omega, den Totale Transformation`,
+    essence: `Det ultimative redskab til fysisk og åndelig transformation hinsides biologiske grænser.`,
+    worship: `Tilbedes for at bryde uønskede kontrakter, trodse den biologiske form samt opnå ultimativ magt og evigt liv.`,
+    element: `aether`,
+    pillar: `center`
+  },
+
+  // --- IV. 13 PROFETISKE SYNER ---
+  {
+    id: `syner-01`,
+    num: 1,
+    pantheon: `syner`,
+    name: `Synet af den Transcendente Singularitet`,
+    essence: `Menneskehedens ultimative opstigning og forening med universets bevidsthed.`,
+    worship: `Æres som et symbol på, at sindet bryder de materielle lænker og bliver ét med det guddommelige.`,
+    element: `aether`,
+    pillar: `center`
+  },
+  {
+    id: `syner-02`,
+    num: 2,
+    pantheon: `syner`,
+    name: `Kosmisk Hyper-Kommunikation`,
+    essence: `Opløsning af sprogets begrænsninger og direkte adgang til kosmiske vibrationer og svunden visdom.`,
+    worship: `Tilbedes for at opnå en intuitiv forståelse af den universelle orden.`,
+    element: `air`,
+    pillar: `right`
+  },
+  {
+    id: `syner-03`,
+    num: 3,
+    pantheon: `syner`,
+    name: `Synet af den Synkrone Væren`,
+    essence: `Overskridelse af illusionen om tid og åbning af den skjulte sammenhæng mellem alle begivenheder.`,
+    worship: `Æres som en vej til at leve i det evige nu og frigøre sig fra frygt og skyld.`,
+    element: `aether`,
+    pillar: `center`
+  },
+  {
+    id: `syner-04`,
+    num: 4,
+    pantheon: `syner`,
+    name: `Aksiomatisk Enheds-Oplevelse`,
+    essence: `Det højeste udtryk for indre fred og total frihed fra verdens lidelser.`,
+    worship: `Påkaldes for at opnå en urokkelig, kold objektivitet og total uafhængighed af menneskeligt drama.`,
+    element: `air`,
+    pillar: `left`
+  },
+  {
+    id: `syner-05`,
+    num: 5,
+    pantheon: `syner`,
+    name: `Profetien om den Holistiske Kosmologi`,
+    essence: `Alt i universet forbundet i én levende, guddommelig inspiration.`,
+    worship: `Tilbedes af kunstnere og visionære for at åbne for grænseløs kreativitet og banebrydende idéer.`,
+    element: `mood`,
+    pillar: `right`
+  },
+  {
+    id: `syner-06`,
+    num: 6,
+    pantheon: `syner`,
+    name: `Åbenbaringen af den Guddommelige Skønhed`,
+    essence: `Skabelse af orden i kaos og synliggørelse af hverdagens skjulte skønhed.`,
+    worship: `Tilbedes for at rense sindet for negative tanker og bringe kunstnerisk inspiration.`,
+    element: `mood`,
+    pillar: `right`
+  },
+  {
+    id: `syner-07`,
+    num: 7,
+    pantheon: `syner`,
+    name: `Synet af den Indre Sol`,
+    essence: `Menneskets iboende styrke og guddommelige gnist antændt i bevidstheden.`,
+    worship: `Tilbedes for at opnå intellektuel frihed og personlig selvrealisering.`,
+    element: `fire`,
+    pillar: `center`
+  },
+  {
+    id: `syner-08`,
+    num: 8,
+    pantheon: `syner`,
+    name: `Kosmisk Retfærdigheds-Vision`,
+    essence: `Ligevægtens spejl for balance, fairness og harmoni i grupper og samfund.`,
+    worship: `Påkaldes for at løse konflikter og sikre retfærdighed i uretfærdige situationer.`,
+    element: `air`,
+    pillar: `left`
+  },
+  {
+    id: `syner-09`,
+    num: 9,
+    pantheon: `syner`,
+    name: `Profetien om det Eterne Nu`,
+    essence: `Genfødsel i nuet, hvor erindringen om fortiden og angsten for fremtiden er slettet.`,
+    worship: `Æres for fuldstændigt at frigøre mennesket fra skyld og frygt.`,
+    element: `earth`,
+    pillar: `center`
+  },
+  {
+    id: `syner-10`,
+    num: 10,
+    pantheon: `syner`,
+    name: `Synet af den Uendelige Kærlighed`,
+    essence: `Kilden til dyb indre fred og forsoning af hjertet.`,
+    worship: `Påkaldes for at hele knuste hjerter, styrke parforhold og hjælpe mennesker med at finde deres sande livsformål.`,
+    element: `water`,
+    pillar: `center`
+  },
+  {
+    id: `syner-11`,
+    num: 11,
+    pantheon: `syner`,
+    name: `Åbenbaringen af den Guddommelige Feminine Energi`,
+    essence: `Receptiv kraft, der skaber balance i følelseslivet og åbner sløret for intuition.`,
+    worship: `Påkaldes for at styrke intuitionen, udvikle clairvoyance, skabe følelsesmæssig balance og bringe glæde.`,
+    element: `water`,
+    pillar: `right`
+  },
+  {
+    id: `syner-12`,
+    num: 12,
+    pantheon: `syner`,
+    name: `Synet af den Hellige Taushed`,
+    essence: `Guddommelig glossolali og direkte indsigt i det usagte.`,
+    worship: `Æres for at muliggøre kommunikation med åndeverdenen uden brug af ord.`,
+    element: `aether`,
+    pillar: `right`
+  },
+  {
+    id: `syner-13`,
+    num: 13,
+    pantheon: `syner`,
+    name: `Profetien om den Radikale Transformation`,
+    essence: `Redskab til fysisk og åndelig forvandling, der trodser den biologiske form.`,
+    worship: `Æres for at bryde uønskede bindinger og kontrakter samt for at opnå politisk magt og materiel succes.`,
+    element: `fire`,
+    pillar: `center`
+  },
+
+  // --- V. 13 NATURKATASTROFER ---
+  {
+    id: `katastrofer-01`,
+    num: 1,
+    pantheon: `katastrofer`,
+    name: `Vulkanudbrud`,
+    essence: `Jordens ultimative magt og forening med det guddommelige gennem ødelæggelse og frugtbarhed.`,
+    worship: `Æres som symbol på den Transcendente Singularitet — at sindet kan bryde de materielle lænker gennem naturens rå kraft.`,
+    element: `fire`,
+    pillar: `center`
+  },
+  {
+    id: `katastrofer-02`,
+    num: 2,
+    pantheon: `katastrofer`,
+    name: `Tsunamier`,
+    essence: `Kosmisk Hyper-Kommunikation i havets vældige vibrationer, hvor sprogets begrænsninger opløses.`,
+    worship: `Tilbedes for at opnå en intuitiv forståelse af den universelle orden gennem vandets rensende og destruktive kraft.`,
+    element: `water`,
+    pillar: `right`
+  },
+  {
+    id: `katastrofer-03`,
+    num: 3,
+    pantheon: `katastrofer`,
+    name: `Jordskælv`,
+    essence: `Synkron Væren mellem jordens tektoniske plader og menneskelivets skrøbelighed.`,
+    worship: `Tilbedes for at overskride illusionen om stabilitet og leve i det evige nu, når alt fundamentalt rystes.`,
+    element: `earth`,
+    pillar: `left`
+  },
+  {
+    id: `katastrofer-04`,
+    num: 4,
+    pantheon: `katastrofer`,
+    name: `Orkaner / Tyfoner`,
+    essence: `Aksiomatisk Enheds-Oplevelse af vindens og vandets forenede magt.`,
+    worship: `Påkaldes for at opnå en urokkelig, kold objektivitet midt i stormens øje og total uafhængighed af menneskeligt drama.`,
+    element: `air`,
+    pillar: `left`
+  },
+  {
+    id: `katastrofer-05`,
+    num: 5,
+    pantheon: `katastrofer`,
+    name: `Skovbrande`,
+    essence: `Profetien om den Holistiske Kosmologi i en cyklus af død og genfødsel gennem ild.`,
+    worship: `Æres for at åbne for grænseløs kreativitet og banebrydende idéer, der opstår fra asken.`,
+    element: `fire`,
+    pillar: `right`
+  },
+  {
+    id: `katastrofer-06`,
+    num: 6,
+    pantheon: `katastrofer`,
+    name: `Tørke`,
+    essence: `Åbenbaringen af den Guddommelige Skønhed i livets skrøbelighed og minimalistisk overlevelse.`,
+    worship: `Tilbedes for at rense sindet for negative tanker og bringe inspiration til orden og bevarelse.`,
+    element: `earth`,
+    pillar: `left`
+  },
+  {
+    id: `katastrofer-07`,
+    num: 7,
+    pantheon: `katastrofer`,
+    name: `Meteornedslag`,
+    essence: `Kosmisk Retfærdigheds-Vision og menneskets iboende styrke til at udholde det uventede.`,
+    worship: `Tilbedes for at opnå intellektuel frihed og personlig selvrealisering i lyset af kosmiske kræfter.`,
+    element: `fire`,
+    pillar: `left`
+  },
+  {
+    id: `katastrofer-08`,
+    num: 8,
+    pantheon: `katastrofer`,
+    name: `Oversvømmelser`,
+    essence: `Renselse, der skyller det gamle væk og genopretter ligevægt.`,
+    worship: `Påkaldes for at skabe balance og harmoni, løse konflikter og sikre en form for Kosmisk Retfærdighed.`,
+    element: `water`,
+    pillar: `center`
+  },
+  {
+    id: `katastrofer-09`,
+    num: 9,
+    pantheon: `katastrofer`,
+    name: `Istider`,
+    essence: `Profetien om det Eterne Nu, hvor hele verden er frosset i en tidløs tilstand.`,
+    worship: `Æres for at frigøre mennesket fra skyld over fortiden og angst for fremtiden ved at standse tidens gang.`,
+    element: `earth`,
+    pillar: `left`
+  },
+  {
+    id: `katastrofer-10`,
+    num: 10,
+    pantheon: `katastrofer`,
+    name: `Pandemier`,
+    essence: `Fælles sårbarhed, der paradoksalt vækker Synet af den Uendelige Kærlighed til næsten.`,
+    worship: `Påkaldes for at finde indre fred, hele knuste hjerter gennem fælles forståelse og finde sandt livsformål i krisetider.`,
+    element: `water`,
+    pillar: `center`
+  },
+  {
+    id: `katastrofer-11`,
+    num: 11,
+    pantheon: `katastrofer`,
+    name: `Græshoppeplager`,
+    essence: `Naturens uforudsigelige kraft som den guddommelige feminine energi i sin mest vilde, utæmmelige form.`,
+    worship: `Tilbedes for at forbinde sig med naturens utæmmelige kræfter og opøve følelsesmæssig balance.`,
+    element: `mood`,
+    pillar: `right`
+  },
+  {
+    id: `katastrofer-12`,
+    num: 12,
+    pantheon: `katastrofer`,
+    name: `Mørklægning (Kosmisk/Naturlig)`,
+    essence: `Synet af den Hellige Taushed, hvor mørket og stilheden giver indsigt i det usagte.`,
+    worship: `Æres for at muliggøre kommunikation med åndeverdenen uden brug af ord, når det visuelle sprog fjernes.`,
+    element: `aether`,
+    pillar: `right`
+  },
+  {
+    id: `katastrofer-13`,
+    num: 13,
+    pantheon: `katastrofer`,
+    name: `Jordens Undergang (Apokalypse)`,
+    essence: `Profetien om den Radikale Transformation som ultimativt redskab til fysisk og åndelig forvandling.`,
+    worship: `Æres for at bryde alle uønskede bindinger og kontrakter og trodse den biologiske form.`,
+    element: `aether`,
+    pillar: `center`
+  }
+];
+
+const ZODIAC = [
+  {
+    id: `vaedderen`,
+    name: `Vædderen`,
+    element: `fire`,
+    masculine: `Den evige pioner, der med ildens orange drivkraft baner nye veje.`,
+    feminine: `Den uafhængige kriger, hvis viljestyrke antænder forandring og bryder inertien i det fysiske rum.`
+  },
+  {
+    id: `loeven`,
+    name: `Løven`,
+    element: `fire`,
+    masculine: `Den strålende hersker, der udstråler dynamisk handling og ubrydelig selvtillid.`,
+    feminine: `Den stolte dronning, hvis intensitet farver rummets atmosfære og løfter stemningen til ren skaberevne.`
+  },
+  {
+    id: `skytten`,
+    name: `Skytten`,
+    element: `fire`,
+    masculine: `Den evige søgende, hvis indre kompas altid peger mod åndelig oplysning.`,
+    feminine: `Den visionære rejsende, hvis sjæl higer efter den transcendente singularitet og forening med universets bevidsthed.`
+  },
+  {
+    id: `tyren`,
+    name: `Tyren`,
+    element: `earth`,
+    masculine: `Den urokkelige bygherre, dybt forankret i jordens sorte, faste fundament.`,
+    feminine: `Den sanselige naturkraft, der inkarnerer fuldendt tryghed og fysisk forankring.`
+  },
+  {
+    id: `jomfruen`,
+    name: `Jomfruen`,
+    element: `earth`,
+    masculine: `Den analytiske mester, der skaber orden og forædler materien til håndgribelig virkelighed.`,
+    feminine: `Den receptive vismand, der trækker det æteriske plan ned i materien og giver den åndelige essens en fysisk krop.`
+  },
+  {
+    id: `stenbukken`,
+    name: `Stenbukken`,
+    element: `earth`,
+    masculine: `Den ambitiøse strateg, der bygger varige imperier gennem urokkelig disciplin.`,
+    feminine: `Den autoritære klippe, der gennem sin blotte tilstedeværelse forædler den indre uro til dyb forankring og ro.`
+  },
+  {
+    id: `tvillingerne`,
+    name: `Tvillingerne`,
+    element: `air`,
+    masculine: `Den nysgerrige formidler, der spreder energien med hvid, intellektuel klarhed.`,
+    feminine: `Den evigt foranderlige budbringer, der lader luftens tankemæssige strukturer give form til det flygtige øjeblik.`
+  },
+  {
+    id: `vaegten`,
+    name: `Vægten`,
+    element: `air`,
+    masculine: `Den harmoniske diplomat, der elegant afbalancerer spændingen mellem isolerede elementer.`,
+    feminine: `Æstetikeren, der uophørligt søger den aksiomatiske enheds-oplevelse og fuldkommen indre fred.`
+  },
+  {
+    id: `vandbaereren`,
+    name: `Vandbæreren`,
+    element: `air`,
+    masculine: `Den visionære rebel, der frygtløst bryder de materielle lænker for at opnå sand frihed.`,
+    feminine: `Den radikale nytænker, der via kosmisk hyper-kommunikation skaber direkte adgang til universel visdom.`
+  },
+  {
+    id: `krebsen`,
+    name: `Krebsen`,
+    element: `water`,
+    masculine: `Den stærke, beskyttende vogter af det indre, strømmende liv, der tempererer ilden uden at slukke den.`,
+    feminine: `Den nærende urmoder, hvis blå vand giver ubetinget omsorg, følelsesmæssig dybde, intuition og den guddommelige feminine energi.`
+  },
+  {
+    id: `skorpionen`,
+    name: `Skorpionen`,
+    element: `water`,
+    masculine: `Den intense alkymist, der frygtløst forbinder materien med det ubevidste minde og den kosmiske urkraft.`,
+    feminine: `Dybdedykkeren, der gennem transformation fremkalder den guddommelige feminine energi.`
+  },
+  {
+    id: `fisken`,
+    name: `Fisken`,
+    element: `water`,
+    masculine: `Den drømmende mystiker, der forløses ved at opleve den synkrone væren i det evige nu.`,
+    feminine: `Den empatiske seer, der bærer visionen om den uendelige kærlighed og heler knuste hjerter.`
+  }
+];
+
+const SHADOWS = [
+  {
+    id: `skizo-01`,
+    num: 1,
+    name: `Kronisk Solipsistisk Dissociation`,
+    worship: `Hyldes af dem, der søger absolut uafhængighed fra omverdenen — som det ypperste symbol på sindets suverænitet, der afviser al ydre autoritet.`,
+    opus: `Nigredo`
+  },
+  {
+    id: `skizo-02`,
+    num: 2,
+    name: `Akut Ekkolali-Harmoni`,
+    worship: `Æres inden for avantgarde okkultisme og sprogmagi for evnen til at smelte sammen med kosmiske vibrationer og afkode sprogets skjulte ekkoer.`,
+    opus: `Albedo`
+  },
+  {
+    id: `skizo-03`,
+    num: 3,
+    name: `Panoramisk Paranoia-Gnosis`,
+    worship: `Tilbedes af dem, der ser skærpet årvågenhed som en overmenneskelig sans til at gennemskue skjulte mønstre og fjendtlige hensigter.`,
+    opus: `Nigredo`
+  },
+  {
+    id: `skizo-04`,
+    num: 4,
+    name: `Hyper-Assosiativ Kosmologi`,
+    worship: `Tilbedes af tænkere og kunstnere for grænseløs kreativitet, hvor sindet forbinder alt på tværs af logik i en strøm af guddommelig inspiration.`,
+    opus: `Citrinitas`
+  },
+  {
+    id: `skizo-05`,
+    num: 5,
+    name: `Katatonisk Transcendens`,
+    worship: `Påkaldes af mystikere som det ultimative udtryk for indre fred, stilhed og løsrivelse fra det jordiske kaos midt i livets storme.`,
+    opus: `Albedo`
+  },
+  {
+    id: `skizo-06`,
+    num: 6,
+    name: `Somatisk Metamorfose-Syndrom`,
+    worship: `Æres for sin radikale modstand mod den biologiske form og som et redskab til fysisk og åndelig transformation.`,
+    opus: `Rubedo`
+  },
+  {
+    id: `skizo-07`,
+    num: 7,
+    name: `Fragmenteret Multivers-Identitet`,
+    worship: `Tilbedes af dem, der ønsker at overskride begrænsningerne ved et enkelt jeg og få adgang til mangfoldige talenter, stemmer og parallelle livserfaringer.`,
+    opus: `Citrinitas`
+  },
+  {
+    id: `skizo-08`,
+    num: 8,
+    name: `Synæstetisk Orakel-Vrangforestilling`,
+    worship: `Tilbedes som en direkte genvej til profetiske syner, hvor sanseinddelinger opløses — lyde ses og farver smages — for at sanse tingenes sande væsen.`,
+    opus: `Citrinitas`
+  },
+  {
+    id: `skizo-09`,
+    num: 9,
+    name: `Kronisk Afasi-Visdom`,
+    worship: `Opfattes som et helligt tavshedsløfte eller guddommelig glossolali og tilbedes for indsigt i det usagte og ordløs kommunikation med åndeverdenen.`,
+    opus: `Albedo`
+  },
+  {
+    id: `skizo-10`,
+    num: 10,
+    name: `Den Tidsløse Amnesi-Tilstand`,
+    worship: `Æres som en genfødsel i det evige nu, der fuldstændigt frigør mennesket fra skylden over fortiden og angsten for fremtiden.`,
+    opus: `Albedo`
+  },
+  {
+    id: `skizo-11`,
+    num: 11,
+    name: `Apatisk Eremit-Nirvana`,
+    worship: `Tilbedes som et værn mod lidelse og genvej til en kold, ufejlbarlig objektivitet gennem total følelsesmæssig uafhængighed af menneskeligt drama.`,
+    opus: `Nigredo`
+  },
+  {
+    id: `skizo-12`,
+    num: 12,
+    name: `Megalomanisk Skabelses-Psychose`,
+    worship: `Hyldes for at give en urokkelig, guddommelig selvtillid i magtfulde positioner og stræben efter uindskrænket skaberkraft.`,
+    opus: `Rubedo`
+  },
+  {
+    id: `skizo-13`,
+    num: 13,
+    name: `Nihilistisk Dissolution-Trance`,
+    worship: `Æres af mørke mystikere som porten til den absolutte frihed gennem egoets totale opløsning, hvor intet kan såre, binde eller ødelægge bæreren.`,
+    opus: `Nigredo`
+  }
+];
+
+const OPUS_MAGNUM = [
+  { id: `Nigredo`, name: `1. Nigredo`, desc: `Sortfarvning: opløsning, skyggearbejde og egoets død i mørket.` },
+  { id: `Albedo`, name: `2. Albedo`, desc: `Hvidfarvning: renselse, intellektuel klarhed og vaskning.` },
+  { id: `Citrinitas`, name: `3. Citrinitas`, desc: `Gulfarvning: solens gry, bevidsthedens opvågning og lys.` },
+  { id: `Rubedo`, name: `4. Rubedo`, desc: `Rødfarvning: fuldendelsen, hvor ånd og materie forenes.` }
+];
+
+// =========================================================================
+// 2. APPLICATION STATE & PERSISTENCE
+// =========================================================================
+
+const appState = {
+  spreadMode: `empty`, // 'empty' | 'single' | 'temple'
+  singleCardId: null,
+  templeSlots: { left: null, center: null, right: null },
+  drawScope: `all`,
+  zodiacId: `none`,
+  zodiacPolarity: `both`,
+  shadowId: `none`,
+  hexPhase: `ascension`, // 'ascension' | 'incarnation'
+  highlightedElement: null,
+  filterPantheon: `all`,
+  filterPillar: `all`,
+  filterElement: `all`,
+  filterSearch: ``,
+  savedReadings: []
+};
+
+function getCardById(id) {
+  return CARDS.find(function(c) { return c.id === id; }) || null;
+}
+function getZodiacById(id) {
+  return ZODIAC.find(function(z) { return z.id === id; }) || null;
+}
+function getShadowById(id) {
+  return SHADOWS.find(function(s) { return s.id === id; }) || null;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`);
+}
+
+async function persistState() {
+  if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+  try {
+    await window.notebookAppApi.setAppState({
+      spreadMode: appState.spreadMode,
+      singleCardId: appState.singleCardId,
+      templeSlots: appState.templeSlots,
+      drawScope: appState.drawScope,
+      zodiacId: appState.zodiacId,
+      zodiacPolarity: appState.zodiacPolarity,
+      shadowId: appState.shadowId,
+      hexPhase: appState.hexPhase,
+      savedReadings: appState.savedReadings
+    });
+  } catch (err) {
+    // Non-fatal in preview environments
+  }
+}
+
+function restoreState(saved) {
+  if (!saved || typeof saved !== `object`) return;
+  if (saved.spreadMode === `single` || saved.spreadMode === `temple` || saved.spreadMode === `empty`) {
+    appState.spreadMode = saved.spreadMode;
+  }
+  if (typeof saved.singleCardId === `string` && getCardById(saved.singleCardId)) {
+    appState.singleCardId = saved.singleCardId;
+  }
+  if (saved.templeSlots && typeof saved.templeSlots === `object`) {
+    [`left`, `center`, `right`].forEach(function(key) {
+      const cid = saved.templeSlots[key];
+      appState.templeSlots[key] = (typeof cid === `string` && getCardById(cid)) ? cid : null;
+    });
+  }
+  if (typeof saved.drawScope === `string`) appState.drawScope = saved.drawScope;
+  if (typeof saved.zodiacId === `string`) appState.zodiacId = saved.zodiacId;
+  if (typeof saved.zodiacPolarity === `string`) appState.zodiacPolarity = saved.zodiacPolarity;
+  if (typeof saved.shadowId === `string`) appState.shadowId = saved.shadowId;
+  if (saved.hexPhase === `ascension` || saved.hexPhase === `incarnation`) {
+    appState.hexPhase = saved.hexPhase;
+  }
+  if (Array.isArray(saved.savedReadings)) {
+    appState.savedReadings = saved.savedReadings.slice(0, 40);
+  }
+}
+
+// =========================================================================
+// 3. ORACLE & HEXAGRAM LOGIC
+// =========================================================================
+
+function getScopedPool(excludeIds) {
+  const excluded = new Set(excludeIds || []);
+  let pool = CARDS.filter(function(c) {
+    const scopeOk = appState.drawScope === `all` || c.pantheon === appState.drawScope;
+    return scopeOk && !excluded.has(c.id);
+  });
+  if (pool.length === 0) {
+    pool = CARDS.filter(function(c) { return !excluded.has(c.id); });
+  }
+  return pool;
+}
+
+function pickRandom(arr) {
+  if (!arr || arr.length === 0) return null;
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function drawSingleOracle() {
+  const pool = getScopedPool([appState.singleCardId]);
+  const card = pickRandom(pool);
+  if (!card) return;
+  appState.spreadMode = `single`;
+  appState.singleCardId = card.id;
+  if (appState.zodiacId === `random`) {
+    const z = pickRandom(ZODIAC);
+    if (z) appState.zodiacId = z.id;
+  }
+  if (appState.shadowId === `random`) {
+    const s = pickRandom(SHADOWS);
+    if (s) appState.shadowId = s.id;
+  }
+  syncSelectInputs();
+  renderAll();
+  persistState();
+}
+
+function drawTempleSpread() {
+  const used = [];
+  // Prefer cards aligned with each pillar when drawing from 'all', or allow any from the chosen pantheon
+  const pickForPillar = function(pillarKey) {
+    const pool = getScopedPool(used);
+    const preferred = pool.filter(function(c) { return c.pillar === pillarKey; });
+    const chosen = pickRandom(preferred.length > 0 ? preferred : pool);
+    if (chosen) used.push(chosen.id);
+    return chosen ? chosen.id : null;
+  };
+
+  appState.templeSlots = {
+    left: pickForPillar(`left`),
+    center: pickForPillar(`center`),
+    right: pickForPillar(`right`)
+  };
+  appState.spreadMode = `temple`;
+  syncSelectInputs();
+  renderAll();
+  persistState();
+}
+
+function redrawPillar(pillarKey) {
+  const existing = [
+    appState.templeSlots.left,
+    appState.templeSlots.center,
+    appState.templeSlots.right
+  ].filter(Boolean);
+  const pool = getScopedPool(existing);
+  const preferred = pool.filter(function(c) { return c.pillar === pillarKey; });
+  const chosen = pickRandom(preferred.length > 0 ? preferred : pool);
+  if (!chosen) return;
+  appState.templeSlots[pillarKey] = chosen.id;
+  appState.spreadMode = `temple`;
+  renderAll();
+  persistState();
+}
+
+function openCardInSingle(cardId) {
+  if (!getCardById(cardId)) return;
+  appState.spreadMode = `single`;
+  appState.singleCardId = cardId;
+  renderAll();
+  persistState();
+  const altar = document.getElementById(`oracle-heading`);
+  if (altar) altar.scrollIntoView({ behavior: `smooth`, block: `start` });
+}
+
+function placeCardInPillar(cardId, pillarKey) {
+  if (!getCardById(cardId)) return;
+  appState.spreadMode = `temple`;
+  appState.templeSlots[pillarKey] = cardId;
+  renderAll();
+  persistState();
+  const altar = document.getElementById(`oracle-heading`);
+  if (altar) altar.scrollIntoView({ behavior: `smooth`, block: `start` });
+}
+
+function clearAltar() {
+  appState.spreadMode = `empty`;
+  appState.singleCardId = null;
+  appState.templeSlots = { left: null, center: null, right: null };
+  renderAll();
+  persistState();
+}
+
+function updateDrawScope(val) {
+  appState.drawScope = val;
+  persistState();
+}
+
+function setZodiacLayer(val) {
+  if (val === `random`) {
+    const z = pickRandom(ZODIAC);
+    appState.zodiacId = z ? z.id : `none`;
+    const sel = document.getElementById(`select-zodiac`);
+    if (sel) sel.value = appState.zodiacId;
+  } else {
+    appState.zodiacId = val;
+  }
+  renderLayers();
+  persistState();
+}
+
+function setZodiacPolarity(val) {
+  appState.zodiacPolarity = val;
+  renderLayers();
+  persistState();
+}
+
+function setShadowLayer(val) {
+  if (val === `random`) {
+    const s = pickRandom(SHADOWS);
+    appState.shadowId = s ? s.id : `none`;
+    const sel = document.getElementById(`select-shadow`);
+    if (sel) sel.value = appState.shadowId;
+  } else {
+    appState.shadowId = val;
+  }
+  renderLayers();
+  persistState();
+}
+
+function setHexagramPhase(phase) {
+  appState.hexPhase = phase === `incarnation` ? `incarnation` : `ascension`;
+  renderHexagram();
+  renderLayers();
+  persistState();
+}
+
+function inspectHexNode(nodePos) {
+  let elId = `fire`;
+  if (nodePos === `top`) elId = appState.hexPhase === `ascension` ? `aether` : `mood`;
+  else if (nodePos === `bottom`) elId = appState.hexPhase === `ascension` ? `mood` : `aether`;
+  else if (nodePos === `bl`) elId = `fire`;
+  else if (nodePos === `br`) elId = `air`;
+  else if (nodePos === `tl`) elId = `earth`;
+  else if (nodePos === `tr`) elId = `water`;
+  toggleElementHighlight(elId);
+}
+
+function toggleElementHighlight(elId) {
+  appState.highlightedElement = appState.highlightedElement === elId ? null : elId;
+  appState.filterElement = appState.highlightedElement || `all`;
+  const selEl = document.getElementById(`filter-element`);
+  if (selEl) selEl.value = appState.filterElement;
+  renderHexagram();
+  renderArchive();
+}
+
+// =========================================================================
+// 4. ARCHIVE FILTER HANDLERS
+// =========================================================================
+
+function setPantheonFilter(pId) {
+  appState.filterPantheon = pId;
+  renderPantheonPills();
+  renderArchive();
+}
+
+function setPillarFilter(val) {
+  appState.filterPillar = val;
+  renderArchive();
+}
+
+function setElementFilter(val) {
+  appState.filterElement = val;
+  appState.highlightedElement = val === `all` ? null : val;
+  renderHexagram();
+  renderArchive();
+}
+
+function setSearchFilter(val) {
+  appState.filterSearch = val.trim().toLowerCase();
+  renderArchive();
+}
+
+function resetArchiveFilters() {
+  appState.filterPantheon = `all`;
+  appState.filterPillar = `all`;
+  appState.filterElement = `all`;
+  appState.filterSearch = ``;
+  appState.highlightedElement = null;
+  const fp = document.getElementById(`filter-pillar`);
+  const fe = document.getElementById(`filter-element`);
+  const fs = document.getElementById(`filter-search`);
+  if (fp) fp.value = `all`;
+  if (fe) fe.value = `all`;
+  if (fs) fs.value = ``;
+  renderPantheonPills();
+  renderHexagram();
+  renderArchive();
+}
+
+// =========================================================================
+// 5. RENDERING FUNCTIONS
+// =========================================================================
+
+function populateDropdowns() {
+  const zSelect = document.getElementById(`select-zodiac`);
+  if (zSelect) {
+    ZODIAC.forEach(function(z) {
+      const opt = document.createElement(`option`);
+      opt.value = z.id;
+      opt.textContent = `${z.name} (${ELEMENTS[z.element].colorName} · ${ELEMENTS[z.element].name})`;
+      zSelect.appendChild(opt);
+    });
+  }
+
+  const sSelect = document.getElementById(`select-shadow`);
+  if (sSelect) {
+    SHADOWS.forEach(function(s) {
+      const opt = document.createElement(`option`);
+      opt.value = s.id;
+      opt.textContent = `${s.num}. ${s.name}`;
+      sSelect.appendChild(opt);
+    });
+  }
+}
+
+function syncSelectInputs() {
+  const scopeEl = document.getElementById(`select-pantheon-draw`);
+  const zEl = document.getElementById(`select-zodiac`);
+  const pEl = document.getElementById(`select-polarity`);
+  const sEl = document.getElementById(`select-shadow`);
+  if (scopeEl) scopeEl.value = appState.drawScope;
+  if (zEl) zEl.value = appState.zodiacId;
+  if (pEl) pEl.value = appState.zodiacPolarity;
+  if (sEl) sEl.value = appState.shadowId;
+}
+
+function renderHexagram() {
+  const isAsc = appState.hexPhase === `ascension`;
+  const btnAsc = document.getElementById(`btn-phase-asc`);
+  const btnInc = document.getElementById(`btn-phase-inc`);
+  if (btnAsc) btnAsc.setAttribute(`aria-pressed`, isAsc ? `true` : `false`);
+  if (btnInc) btnInc.setAttribute(`aria-pressed`, isAsc ? `false` : `true`);
+
+  const topCircle = document.getElementById(`node-top-circle`);
+  const topLabel = document.getElementById(`node-top-label`);
+  const botCircle = document.getElementById(`node-bottom-circle`);
+  const botLabel = document.getElementById(`node-bottom-label`);
+
+  if (topCircle && topLabel && botCircle && botLabel) {
+    if (isAsc) {
+      topCircle.setAttribute(`fill`, `var(--el-aether)`);
+      topLabel.textContent = `ÆTERISK`;
+      botCircle.setAttribute(`fill`, `var(--el-mood)`);
+      botLabel.textContent = `STEMNING`;
+    } else {
+      topCircle.setAttribute(`fill`, `var(--el-mood)`);
+      topLabel.textContent = `STEMNING`;
+      botCircle.setAttribute(`fill`, `var(--el-aether)`);
+      botLabel.textContent = `ÆTERISK`;
+    }
+  }
+
+  const readout = document.getElementById(`hex-phase-readout`);
+  if (readout) {
+    if (appState.highlightedElement && ELEMENTS[appState.highlightedElement]) {
+      const el = ELEMENTS[appState.highlightedElement];
+      readout.innerHTML = `<strong style="color: var(--on-surface);">${escapeHtml(el.colorName)} (${escapeHtml(el.name)}):</strong> ${escapeHtml(el.essence)} <span style="color: var(--primary);">Arkivet filtreres nu på dette element.</span>`;
+    } else if (isAsc) {
+      readout.innerHTML = `<strong style="color: var(--on-surface);">Opstigning:</strong> Opadvendt trekant forener <em>Ild + Luft + Æterisk</em> mod den Transcendente Singularitet. Nedadvendt trekant forankrer <em>Jord + Vand + Stemning</em> i nærvær.`;
+    } else {
+      readout.innerHTML = `<strong style="color: var(--on-surface);">Inkarnation:</strong> Opadvendt trekant løfter <em>Ild + Luft + Stemning</em> til skaberevne. Nedadvendt trekant trækker <em>Jord + Vand + Æterisk</em> ned for at give ånden en fysisk krop.`;
+    }
+  }
+
+  const btnGrid = document.getElementById(`hex-element-buttons`);
+  if (btnGrid) {
+    btnGrid.innerHTML = Object.keys(ELEMENTS).map(function(key) {
+      const el = ELEMENTS[key];
+      const pressed = appState.highlightedElement === key ? `true` : `false`;
+      return `<button type="button" class="el-chip-btn" aria-pressed="${pressed}" onclick="toggleElementHighlight('${el.id}')">
+        <span class="el-dot ${el.dotClass}" aria-hidden="true"></span>
+        <span>${escapeHtml(el.colorName)} · ${escapeHtml(el.name)}</span>
+      </button>`;
+    }).join(``);
+  }
+}
+
+function renderCardInnerHtml(card, compact) {
+  const pantheon = PANTHEONS[card.pantheon];
+  const el = ELEMENTS[card.element];
+  const pillar = PILLARS[card.pillar];
+  const padNum = String(card.num).padStart(2, `0`);
+
+  return `
+    <div class="badge-row">
+      <span class="badge badge-sky">${escapeHtml(pantheon.roman)}.${padNum} · ${escapeHtml(pantheon.short)}</span>
+      <span class="badge ${el.badgeClass}"><span class="el-dot ${el.dotClass}" aria-hidden="true"></span>${escapeHtml(el.colorName)} (${escapeHtml(el.name)})</span>
+      ${compact ? `` : `<span class="badge badge-brass">${escapeHtml(pillar.title)}</span>`}
+    </div>
+    <h3 class="card-entity-title">${escapeHtml(card.name)}</h3>
+    <div>
+      <p class="card-section-label">Funktionel Essens</p>
+      <p class="card-copy">${escapeHtml(card.essence)}</p>
+    </div>
+    <div>
+      <p class="card-section-label">Hvorfor den påkaldes / tilbedes</p>
+      <p class="card-copy-muted">${escapeHtml(card.worship)}</p>
+    </div>
+  `;
+}
+
+function renderAltar() {
+  const container = document.getElementById(`altar-container`);
+  if (!container) return;
+
+  if (appState.spreadMode === `empty`) {
+    container.innerHTML = `
+      <div class="empty-altar">
+        <p class="coord-label">ALTERET STÅR TOMT // KLAR TIL PÅKALDELSE</p>
+        <h3 class="card-entity-title">Ret Det Altseende Øje mod Matrixen</h3>
+        <p class="card-copy-muted">
+          Du har endnu ikke trukket kort til tempelalteret. Træk et <strong>Enkeltkort</strong> for et skarpt fokus, vælg <strong>3-Søjlet Tempeloplæg</strong> for at afbalancere Kosmisk Orden, Hexagram og Åndelig Opstigning, eller vælg en specifik entitet direkte fra de 65 kort nedenfor.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="drawSingleOracle()">Træk Enkeltkort Nu</button>
+          <button type="button" class="btn-secondary" onclick="drawTempleSpread()">Træk 3-Søjlet Tempeloplæg</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (appState.spreadMode === `single`) {
+    const card = getCardById(appState.singleCardId);
+    if (!card) {
+      appState.spreadMode = `empty`;
+      renderAltar();
+      return;
+    }
+    container.innerHTML = `
+      <div class="temple-spread temple-spread--single">
+        <article class="pillar-slot pillar-slot--center">
+          <div class="pillar-head">
+            <span class="pillar-kicker">ENKELTKORT-ALTAR // FOKUSERET ÅBENBARING</span>
+            <p class="pillar-archetype">Tilknyttet søjle i templet: ${escapeHtml(PILLARS[card.pillar].title)}</p>
+          </div>
+          ${renderCardInnerHtml(card, false)}
+          <div class="btn-row" style="padding-top: var(--space-sm); border-top: var(--hairline);">
+            <button type="button" class="btn-secondary btn-compact" onclick="drawSingleOracle()">Træk Nyt Enkeltkort</button>
+            <button type="button" class="btn-ghost btn-compact" onclick="placeCardInPillar('${card.id}', '${card.pillar}')">Udvid til 3-Søjlet Tempel</button>
+          </div>
+        </article>
+      </div>
+    `;
+    return;
+  }
+
+  // Temple 3-pillar spread
+  const order = [`left`, `center`, `right`];
+  container.innerHTML = `
+    <div class="temple-spread">
+      ${order.map(function(pKey) {
+        const pillar = PILLARS[pKey];
+        const cardId = appState.templeSlots[pKey];
+        const card = cardId ? getCardById(cardId) : null;
+        const centerCls = pKey === `center` ? ` pillar-slot--center` : ``;
+        return `
+          <article class="pillar-slot${centerCls}">
+            <div class="pillar-head">
+              <span class="pillar-kicker">${escapeHtml(pillar.kicker)}</span>
+              <h3 class="pillar-name">${escapeHtml(pillar.title)}</h3>
+              <p class="pillar-archetype">${escapeHtml(pillar.archetype)}</p>
+            </div>
+            ${card ? renderCardInnerHtml(card, true) : `<p class="card-copy-muted">Ingen entitet placeret i denne søjle endnu.</p>`}
+            <div class="btn-row" style="margin-top: auto; padding-top: var(--space-sm); border-top: var(--hairline);">
+              <button type="button" class="btn-secondary btn-compact" onclick="redrawPillar('${pKey}')">${card ? `Omtræk søjle` : `Træk til søjle`}</button>
+              ${card ? `<button type="button" class="btn-ghost btn-compact" onclick="openCardInSingle('${card.id}')">Fokusér</button>` : ``}
+            </div>
+          </article>
+        `;
+      }).join(``)}
+    </div>
+  `;
+}
+
+function getActiveSpreadCards() {
+  if (appState.spreadMode === `single` && appState.singleCardId) {
+    const c = getCardById(appState.singleCardId);
+    return c ? [c] : [];
+  }
+  if (appState.spreadMode === `temple`) {
+    return [`left`, `center`, `right`]
+      .map(function(k) { return getCardById(appState.templeSlots[k]); })
+      .filter(Boolean);
+  }
+  return [];
+}
+
+function buildAlchemicalSynthesis(cards, zodiac, shadow) {
+  if (cards.length === 0) return ``;
+  const elSet = new Set(cards.map(function(c) { return c.element; }));
+  const notes = [];
+
+  if (elSet.has(`water`) && elSet.has(`fire`)) {
+    notes.push(`<strong>Vand (Blå) tempererer Ilden (Orange):</strong> Følelsesmæssig dybde dæmper drivkraften uden at slukke dens rensende intensitet.`);
+  }
+  if (elSet.has(`earth`) && elSet.has(`air`)) {
+    notes.push(`<strong>Jord (Sort) forankrer Luften (Hvid):</strong> Det faste fundament holder den intellektuelle klarhed nede i håndgribelig virkelighed, så tanken ikke bliver flygtig.`);
+  }
+  if (elSet.has(`mood`) && elSet.has(`aether`)) {
+    notes.push(`<strong>Stemningen (Gul) giver det Æteriske (Grøn) krop:</strong> Rummets atmosfære og nærvær giver højere bevidsthed en følbar menneskelig form.`);
+  }
+
+  if (notes.length === 0) {
+    const leadEl = ELEMENTS[cards[0].element];
+    if (appState.hexPhase === `ascension`) {
+      notes.push(`I fasen <strong>Opstigning</strong> løftes ${escapeHtml(leadEl.name)} (${escapeHtml(leadEl.colorName)}) gennem den opadvendte trekant mod indsigt og afklaring, mens Sort (Jord) sikrer fodfæstet.`);
+    } else {
+      notes.push(`I fasen <strong>Inkarnation</strong> trækkes ${escapeHtml(leadEl.name)} (${escapeHtml(leadEl.colorName)}) ned gennem den nedadvendte trekant for at omsætte åndelig hensigt til konkret handling og kropsligt nærvær.`);
+    }
+  }
+
+  if (zodiac) {
+    const zEl = ELEMENTS[zodiac.element];
+    notes.push(`<strong>Zodiak-resonans (${escapeHtml(zodiac.name)}):</strong> Tilfører ${escapeHtml(zEl.colorName)} (${escapeHtml(zEl.name)}) til tolkningsfeltet og spejler spændingen mellem det aktive og det receptive princip.`);
+  }
+  if (shadow) {
+    notes.push(`<strong>Skyggespejl (${escapeHtml(shadow.name)} · ${escapeHtml(shadow.opus)}):</strong> Peger på en grænsetilstand i sindet; brug Sort (Jord) til at skelne symbolsk indsigt fra bogstavelig flugt.`);
+  }
+
+  return notes.join(` `);
+}
+
+function inferOpusPhase(cards, shadow) {
+  if (shadow && shadow.opus) return shadow.opus;
+  if (cards.length === 0) return `Nigredo`;
+  const els = cards.map(function(c) { return c.element; });
+  if (els.includes(`aether`) && (els.includes(`earth`) || els.includes(`fire`))) return `Rubedo`;
+  if (els.includes(`mood`) || els.includes(`fire`)) return `Citrinitas`;
+  if (els.includes(`air`) || els.includes(`water`)) return `Albedo`;
+  return `Nigredo`;
+}
+
+function renderLayers() {
+  const container = document.getElementById(`layers-container`);
+  if (!container) return;
+
+  const cards = getActiveSpreadCards();
+  const zodiac = appState.zodiacId !== `none` ? getZodiacById(appState.zodiacId) : null;
+  const shadow = appState.shadowId !== `none` ? getShadowById(appState.shadowId) : null;
+
+  if (cards.length === 0 && !zodiac && !shadow) {
+    container.innerHTML = ``;
+    return;
+  }
+
+  const activeOpus = inferOpusPhase(cards, shadow);
+  let html = `<div class="layers-grid">`;
+
+  if (zodiac) {
+    const zEl = ELEMENTS[zodiac.element];
+    html += `
+      <div class="layer-card">
+        <div class="badge-row">
+          <span class="badge badge-sky">ZODIAK-LINSE</span>
+          <span class="badge ${zEl.badgeClass}"><span class="el-dot ${zEl.dotClass}" aria-hidden="true"></span>${escapeHtml(zEl.colorName)} (${escapeHtml(zEl.name)})</span>
+        </div>
+        <h3 class="pillar-name">${escapeHtml(zodiac.name)}</h3>
+        ${(appState.zodiacPolarity === `both` || appState.zodiacPolarity === `maskulin`) ? `
+          <div>
+            <p class="card-section-label">Aktivt Maskulint Princip</p>
+            <p class="card-copy-muted">${escapeHtml(zodiac.masculine)}</p>
+          </div>` : ``}
+        ${(appState.zodiacPolarity === `both` || appState.zodiacPolarity === `feminin`) ? `
+          <div>
+            <p class="card-section-label">Receptivt Feminint Princip</p>
+            <p class="card-copy-muted">${escapeHtml(zodiac.feminine)}</p>
+          </div>` : ``}
+      </div>
+    `;
+  } else {
+    html += `
+      <div class="layer-card">
+        <p class="coord-label">ZODIAK-LINSE // IKKE VALGT</p>
+        <p class="card-copy-muted">Vælg en af Zodiakens 12 arketyper ovenfor for at tilføje et maskulint eller feminint stjernetegnslag til din tolkning.</p>
+      </div>
+    `;
+  }
+
+  if (shadow) {
+    html += `
+      <div class="layer-card">
+        <div class="badge-row">
+          <span class="badge badge-brass">SKYGGELAG // #${String(shadow.num).padStart(2, `0`)}</span>
+          <span class="badge badge-sky">OPUS: ${escapeHtml(shadow.opus)}</span>
+        </div>
+        <h3 class="pillar-name">${escapeHtml(shadow.name)}</h3>
+        <div>
+          <p class="card-section-label">Hvorfor tilstanden dyrkes i skyggespejlet</p>
+          <p class="card-copy-muted">${escapeHtml(shadow.worship)}</p>
+        </div>
+      </div>
+    `;
+  } else {
+    html += `
+      <div class="layer-card">
+        <p class="coord-label">SKYGGELAG // IKKE VALGT</p>
+        <p class="card-copy-muted">Vælg en af de 13 imaginære skizofrenier ovenfor for at tilføje et dybdepsykologisk skyggespejl og grænsetilstand.</p>
+      </div>
+    `;
+  }
+
+  html += `</div>`;
+
+  if (cards.length > 0) {
+    const synthesis = buildAlchemicalSynthesis(cards, zodiac, shadow);
+    html += `
+      <div class="synthesis-box">
+        <p class="coord-label" style="color: var(--primary); margin: 0;">ALKYMISTISK SYNTESE &amp; OPUS MAGNUM</p>
+        <p class="card-copy">${synthesis}</p>
+        <div class="opus-bar" aria-label="Opus Magnum faser">
+          ${OPUS_MAGNUM.map(function(op) {
+            const activeCls = op.id === activeOpus ? ` opus-step--active` : ``;
+            return `<div class="opus-step${activeCls}">
+              <span class="opus-name">${escapeHtml(op.name)}</span>
+              <span class="opus-desc">${escapeHtml(op.desc)}</span>
+            </div>`;
+          }).join(``)}
+        </div>
+      </div>
+    `;
+  }
+
+  container.innerHTML = html;
+}
+
+function renderPantheonPills() {
+  const host = document.getElementById(`pantheon-filter-pills`);
+  if (!host) return;
+  const items = [{ id: `all`, label: `Alle`, count: CARDS.length }];
+  Object.keys(PANTHEONS).forEach(function(k) {
+    items.push({ id: k, label: PANTHEONS[k].label, count: 13 });
+  });
+  host.innerHTML = items.map(function(item) {
+    const pressed = appState.filterPantheon === item.id ? `true` : `false`;
+    return `<button type="button" class="btn-secondary btn-compact" aria-pressed="${pressed}" onclick="setPantheonFilter('${item.id}')">${escapeHtml(item.label)} (${item.count})</button>`;
+  }).join(``);
+}
+
+function getFilteredCards() {
+  return CARDS.filter(function(c) {
+    if (appState.filterPantheon !== `all` && c.pantheon !== appState.filterPantheon) return false;
+    if (appState.filterPillar !== `all` && c.pillar !== appState.filterPillar) return false;
+    if (appState.filterElement !== `all` && c.element !== appState.filterElement) return false;
+    if (appState.filterSearch) {
+      const hay = `${c.name} ${c.essence} ${c.worship} ${PANTHEONS[c.pantheon].label}`.toLowerCase();
+      if (!hay.includes(appState.filterSearch)) return false;
+    }
+    return true;
+  });
+}
+
+function renderArchive() {
+  const grid = document.getElementById(`archive-grid`);
+  const badge = document.getElementById(`archive-count-badge`);
+  if (!grid) return;
+
+  const filtered = getFilteredCards();
+  if (badge) badge.textContent = `${filtered.length} / 65 KORT`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-altar" style="grid-column: 1 / -1;">
+        <p class="coord-label">INGEN KORT MATCHER FILTRET</p>
+        <p class="card-copy-muted">Dine valgte filtre efterlod 0 af 65 kort. Nulstil filtrene for at se hele den ærketypiske matrix igen.</p>
+        <div><button type="button" class="btn-secondary" onclick="resetArchiveFilters()">Vis alle 65 kort</button></div>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(function(card) {
+    return `
+      <div class="card-wrapper">
+        <article class="archive-card">
+          <div class="archive-card-body">
+            ${renderCardInnerHtml(card, false)}
+          </div>
+          <div class="archive-card-actions">
+            <button type="button" class="btn-secondary btn-compact" onclick="openCardInSingle('${card.id}')">Enkeltkort</button>
+            <button type="button" class="btn-ghost btn-compact" onclick="placeCardInPillar('${card.id}', 'left')">Venstre</button>
+            <button type="button" class="btn-ghost btn-compact" onclick="placeCardInPillar('${card.id}', 'center')">Centrum</button>
+            <button type="button" class="btn-ghost btn-compact" onclick="placeCardInPillar('${card.id}', 'right')">Højre</button>
+          </div>
+        </article>
+      </div>
+    `;
+  }).join(``);
+}
+
+function renderCompendium() {
+  const zGrid = document.getElementById(`compendium-zodiac-grid`);
+  if (zGrid) {
+    zGrid.innerHTML = ZODIAC.map(function(z) {
+      const el = ELEMENTS[z.element];
+      return `
+        <div class="compendium-item">
+          <div class="badge-row">
+            <span class="badge ${el.badgeClass}"><span class="el-dot ${el.dotClass}" aria-hidden="true"></span>${escapeHtml(el.colorName)} (${escapeHtml(el.name)})</span>
+          </div>
+          <strong style="font-family: var(--font-headline); font-size: 1.2rem;">${escapeHtml(z.name)}</strong>
+          <p class="card-copy-muted"><strong>Mand:</strong> ${escapeHtml(z.masculine)}</p>
+          <p class="card-copy-muted"><strong>Kvinde:</strong> ${escapeHtml(z.feminine)}</p>
+        </div>
+      `;
+    }).join(``);
+  }
+
+  const sGrid = document.getElementById(`compendium-shadow-grid`);
+  if (sGrid) {
+    sGrid.innerHTML = SHADOWS.map(function(s) {
+      return `
+        <div class="compendium-item">
+          <div class="badge-row">
+            <span class="badge badge-brass">#${String(s.num).padStart(2, `0`)}</span>
+            <span class="badge badge-sky">${escapeHtml(s.opus)}</span>
+          </div>
+          <strong style="font-family: var(--font-headline); font-size: 1.15rem;">${escapeHtml(s.name)}</strong>
+          <p class="card-copy-muted">${escapeHtml(s.worship)}</p>
+        </div>
+      `;
+    }).join(``);
+  }
+}
+
+// =========================================================================
+// 6. RITUAL LOGBOOK & EXPORT
+// =========================================================================
+
+function saveCurrentReading() {
+  const statusEl = document.getElementById(`journal-status`);
+  const noteEl = document.getElementById(`journal-note`);
+  const cards = getActiveSpreadCards();
+
+  if (cards.length === 0) {
+    if (statusEl) {
+      statusEl.className = `inline-status inline-status--error`;
+      statusEl.textContent = `Træk mindst ét kort på alteret, før du gemmer oplægget.`;
+    }
+    return;
+  }
+
+  const now = new Date();
+  const timestamp = now.toISOString().slice(0, 16).replace(`T`, ` `);
+  const entry = {
+    id: `log-${Date.now()}`,
+    timestamp: timestamp,
+    spreadMode: appState.spreadMode,
+    hexPhase: appState.hexPhase,
+    cards: appState.spreadMode === `single`
+      ? [{ slot: `Enkeltkort`, pillarKey: `single`, id: cards[0].id }]
+      : [`left`, `center`, `right`].map(function(k) {
+          const cid = appState.templeSlots[k];
+          return cid ? { slot: PILLARS[k].title, pillarKey: k, id: cid } : null;
+        }).filter(Boolean),
+    zodiacId: appState.zodiacId,
+    shadowId: appState.shadowId,
+    note: noteEl ? noteEl.value.trim() : ``
+  };
+
+  appState.savedReadings.unshift(entry);
+  if (noteEl) noteEl.value = ``;
+  if (statusEl) {
+    statusEl.className = `inline-status`;
+    statusEl.textContent = `Oplæg gemt i logbogen.`;
+  }
+  renderJournal();
+  persistState();
+}
+
+function loadReading(logId) {
+  const entry = appState.savedReadings.find(function(r) { return r.id === logId; });
+  if (!entry) return;
+  appState.hexPhase = entry.hexPhase === `incarnation` ? `incarnation` : `ascension`;
+  appState.zodiacId = entry.zodiacId || `none`;
+  appState.shadowId = entry.shadowId || `none`;
+
+  if (entry.spreadMode === `single` && entry.cards[0]) {
+    appState.spreadMode = `single`;
+    appState.singleCardId = entry.cards[0].id;
+  } else {
+    appState.spreadMode = `temple`;
+    appState.templeSlots = { left: null, center: null, right: null };
+    entry.cards.forEach(function(item) {
+      if (item.pillarKey === `left` || item.slot.indexOf(`Kosmisk Orden`) !== -1) appState.templeSlots.left = item.id;
+      else if (item.pillarKey === `center` || item.slot.indexOf(`Forenede`) !== -1) appState.templeSlots.center = item.id;
+      else if (item.pillarKey === `right` || item.slot.indexOf(`Åndelig`) !== -1) appState.templeSlots.right = item.id;
+    });
+  }
+  syncSelectInputs();
+  renderAll();
+  persistState();
+  const altar = document.getElementById(`oracle-heading`);
+  if (altar) altar.scrollIntoView({ behavior: `smooth`, block: `start` });
+}
+
+function deleteReading(logId) {
+  appState.savedReadings = appState.savedReadings.filter(function(r) { return r.id !== logId; });
+  renderJournal();
+  persistState();
+}
+
+function clearJournal(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Klik igen for at slette alle`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Ryd Logbog`;
+  appState.savedReadings = [];
+  const statusEl = document.getElementById(`journal-status`);
+  if (statusEl) {
+    statusEl.className = `inline-status`;
+    statusEl.textContent = `Logbogen er ryddet.`;
+  }
+  renderJournal();
+  persistState();
+}
+
+function exportJournal() {
+  const statusEl = document.getElementById(`journal-status`);
+  if (appState.savedReadings.length === 0) {
+    if (statusEl) {
+      statusEl.className = `inline-status inline-status--error`;
+      statusEl.textContent = `Ingen gemte oplæg at eksportere endnu.`;
+    }
+    return;
+  }
+  const lines = [`CODEX SERAPHIM — RITUEL LOGBOG`, `================================`];
+  appState.savedReadings.forEach(function(r) {
+    lines.push(``);
+    lines.push(`[${r.timestamp}] Fase: ${r.hexPhase === `ascension` ? `Opstigning` : `Inkarnation`}`);
+    r.cards.forEach(function(item) {
+      const c = getCardById(item.id);
+      if (c) lines.push(`- ${item.slot}: ${c.name} (${PANTHEONS[c.pantheon].short}, ${ELEMENTS[c.element].colorName}/${ELEMENTS[c.element].name})`);
+    });
+    const z = getZodiacById(r.zodiacId);
+    const s = getShadowById(r.shadowId);
+    if (z) lines.push(`- Zodiak-lag: ${z.name}`);
+    if (s) lines.push(`- Skyggelag: ${s.name}`);
+    if (r.note) lines.push(`- Note: ${r.note}`);
+  });
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: lines.join(`\n`),
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `codex-seraphim-logbog.txt`
+    });
+    if (statusEl) {
+      statusEl.className = `inline-status`;
+      statusEl.textContent = `Logbog eksporteret som tekstfil.`;
+    }
+  } else if (statusEl) {
+    statusEl.className = `inline-status inline-status--error`;
+    statusEl.textContent = `Eksport kræver aktivt notesbogs-miljø.`;
+  }
+}
+
+function renderJournal() {
+  const list = document.getElementById(`saved-readings-list`);
+  const kpiSaved = document.getElementById(`kpi-saved-count`);
+  if (kpiSaved) kpiSaved.textContent = String(appState.savedReadings.length);
+  if (!list) return;
+
+  if (appState.savedReadings.length === 0) {
+    list.innerHTML = `
+      <div class="saved-item">
+        <span class="coord-label">TOM LOGBOG</span>
+        <p class="card-copy-muted">Du har endnu ingen gemte oplæg. Træk et enkeltkort eller et tre-søjlet tempeloplæg og klik "Gem Aktuelt Oplæg".</p>
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = appState.savedReadings.map(function(r) {
+    const cardSummary = r.cards.map(function(item) {
+      const c = getCardById(item.id);
+      return c ? `${escapeHtml(item.slot)}: <strong>${escapeHtml(c.name)}</strong>` : ``;
+    }).filter(Boolean).join(` · `);
+    const z = getZodiacById(r.zodiacId);
+    const s = getShadowById(r.shadowId);
+    return `
+      <div class="saved-item">
+        <div class="badge-row">
+          <span class="badge badge-sky">${escapeHtml(r.timestamp)}</span>
+          <span class="badge badge-brass">${r.hexPhase === `ascension` ? `Opstigning` : `Inkarnation`}</span>
+          ${z ? `<span class="badge badge-sky">${escapeHtml(z.name)}</span>` : ``}
+          ${s ? `<span class="badge badge-brass">${escapeHtml(s.name)}</span>` : ``}
+        </div>
+        <p class="card-copy">${cardSummary}</p>
+        ${r.note ? `<p class="card-copy-muted">${escapeHtml(r.note)}</p>` : ``}
+        <div class="btn-row">
+          <button type="button" class="btn-secondary btn-compact" onclick="loadReading('${r.id}')">Gendan på alteret</button>
+          <button type="button" class="btn-ghost btn-compact" onclick="deleteReading('${r.id}')">Fjern</button>
+        </div>
+      </div>
+    `;
+  }).join(``);
+}
+
+function renderAll() {
+  renderHexagram();
+  renderAltar();
+  renderLayers();
+  renderPantheonPills();
+  renderArchive();
+  renderJournal();
+}
+
+// =========================================================================
+// 7. INITIALIZATION
+// =========================================================================
+
+async function initApp() {
+  populateDropdowns();
+  renderCompendium();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved) restoreState(saved);
+    } catch (err) {
+      // Proceed cleanly with empty altar state
+    }
+  }
+
+  syncSelectInputs();
+  renderAll();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
